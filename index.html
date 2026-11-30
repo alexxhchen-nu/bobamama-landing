@@ -79,7 +79,7 @@
           <img class="shop-art" src="assets/bobamama-characters.jpg" alt="Grandma, a learner, and a shop cat at the boba counter" width="1280" height="720" loading="lazy" decoding="async">
         </picture>
         <div class="cast" role="group" aria-label="People you can meet in the shop">
-          <button type="button" class="cast-btn" data-who="grandma" data-open="true">
+          <button type="button" class="cast-btn" data-who="grandma" data-open="true" aria-pressed="true">
             <span class="cast-avatar cast-avatar-open" aria-hidden="true">
               <img class="cast-frame" src="assets/avatars/avatar-frame.svg" alt="" width="44" height="44" decoding="async">
               <span class="cast-monogram">B</span>
@@ -89,7 +89,7 @@
               <span class="cast-state">Open</span>
             </span>
           </button>
-          <button type="button" class="cast-btn" data-who="learner" data-open="true">
+          <button type="button" class="cast-btn" data-who="learner" data-open="true" aria-pressed="false">
             <span class="cast-avatar cast-avatar-open" aria-hidden="true">
               <img class="cast-frame" src="assets/avatars/avatar-frame.svg" alt="" width="44" height="44" decoding="async">
               <span class="cast-monogram">A</span>
@@ -159,6 +159,17 @@
           <button type="button" class="chip" data-try="fall" aria-pressed="false">Falling</button>
         </div>
         <svg class="chart" viewBox="0 0 360 180" aria-hidden="true">
+          <g stroke="#7A5649" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="5 5">
+            <line x1="56" y1="44" x2="328" y2="44"></line>
+            <line x1="56" y1="92" x2="328" y2="92"></line>
+            <line x1="56" y1="140" x2="328" y2="140"></line>
+          </g>
+          <g fill="#7A5649" fill-opacity="0.62" font-family="Balsamiq Sans, ui-rounded, sans-serif" font-size="11" font-weight="700">
+            <text x="16" y="48">High</text>
+            <text x="16" y="96">Mid</text>
+            <text x="16" y="144">Low</text>
+          </g>
+          <path d="M70,50 C150,56 220,128 300,154" fill="none" stroke="#739D5B" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8" opacity="0.28"></path>
           <path id="try-path" d="" fill="none" stroke="#5B3F34" stroke-width="6" stroke-linecap="round" opacity="0"></path>
         </svg>
         <div class="verdict" id="verdict" data-state="idle">

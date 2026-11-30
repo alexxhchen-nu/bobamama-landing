@@ -66,7 +66,8 @@
     }
   }
 
-  document.querySelectorAll(".cast-btn").forEach(function (btn) {
+  var castBtns = document.querySelectorAll(".cast-btn");
+  castBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-who");
       if (typeof key !== "string" || !Object.hasOwn(lines, key)) return;
@@ -75,6 +76,11 @@
         speak(key);
         return;
       }
+      castBtns.forEach(function (other) {
+        if (other.getAttribute("data-open") === "true") {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        }
+      });
       speak(key);
       addPearls(1);
     });
