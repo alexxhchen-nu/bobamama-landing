@@ -109,8 +109,8 @@ img{max-width:100%;height:auto;display:block}
 .hero-veil{
   position:absolute;inset:0;
   background:
-    linear-gradient(90deg, rgba(250,237,213,.94) 0%, rgba(250,237,213,.84) 32%, rgba(250,237,213,.22) 52%, rgba(250,237,213,0) 68%),
-    linear-gradient(180deg, rgba(250,237,213,.04) 0%, rgba(250,237,213,0) 76%, rgba(244,228,200,.42) 100%);
+    linear-gradient(90deg, rgba(250,237,213,.93) 0%, rgba(250,237,213,.80) 27%, rgba(250,237,213,.16) 46%, rgba(250,237,213,0) 60%),
+    linear-gradient(180deg, rgba(250,237,213,.04) 0%, rgba(250,237,213,0) 78%, rgba(244,228,200,.36) 100%);
 }
 .hero-in{
   position:relative;z-index:1;
