@@ -321,6 +321,28 @@ function renderHub() {
     bubbleActions.hidden = !(auntieOpen && activeCastId === 'auntie');
   }
 
+  const due = getDueReviews(state.profile, { limit: 10 });
+  const primaryHubBtn = $('btn-start-placement');
+  const secondaryHubBtn = $('btn-start-ch1');
+  if (primaryHubBtn && secondaryHubBtn) {
+    if (!state.placementResult) {
+      primaryHubBtn.textContent = 'Take Heritage Ear Check';
+      primaryHubBtn.onclick = () => { sfx.unlock(); sfx.play('sfx_tap_wood'); setView('placement'); };
+      secondaryHubBtn.textContent = 'Play Chapter 1';
+      secondaryHubBtn.onclick = () => { sfx.unlock(); sfx.play('sfx_cup_clink'); setView('chapter1'); };
+    } else if (auntieOpen) {
+      primaryHubBtn.textContent = "Play Chapter 2 · Auntie Lin's Stall";
+      primaryHubBtn.onclick = () => { sfx.unlock(); sfx.play('sfx_cup_clink'); setView('chapter2'); };
+      secondaryHubBtn.textContent = due.length > 0 ? `Daily Review (${due.length} due)` : 'Daily Review';
+      secondaryHubBtn.onclick = () => { sfx.unlock(); sfx.play('sfx_pearl_pop'); setView('review'); };
+    } else {
+      primaryHubBtn.textContent = 'Continue Chapter 1';
+      primaryHubBtn.onclick = () => { sfx.unlock(); sfx.play('sfx_cup_clink'); setView('chapter1'); };
+      secondaryHubBtn.textContent = due.length > 0 ? `Daily Review (${due.length} due)` : 'Retake Ear Check';
+      secondaryHubBtn.onclick = () => { sfx.unlock(); sfx.play('sfx_tap_wood'); setView(due.length > 0 ? 'review' : 'placement'); };
+    }
+  }
+
   $('stat-tier').textContent = state.placementResult
     ? `${state.placementResult.tier} (${state.placementResult.listeningScore}%)`
     : 'Not taken';
@@ -331,8 +353,7 @@ function renderHub() {
   if (statCh2) {
     statCh2.textContent = auntieOpen ? `${doneTurnsByChapter.ch2.size} / ${ch2Total} turns` : 'Locked';
   }
-  const due = getDueReviews(state.profile, { limit: 10 });
-  $('stat-due').textContent = `${due.length} items`;
+  $('stat-due').textContent = `${due.length} ${due.length === 1 ? 'item' : 'items'}`;
 
   const masteryWrap = $('mastery-list');
   const entries = [
@@ -346,7 +367,7 @@ function renderHub() {
     ...Object.entries(state.profile.sandhiStats || {})
       .filter(([, v]) => (v.attempts || 0) > 0)
       .map(([k, v]) => ({
-        label: `Sandhi ${k}`,
+        label: `Sandhi ${k.replace('->', '→')}`,
         emaAccuracy: v.emaAccuracy,
         attempts: v.attempts,
       })),
@@ -544,6 +565,9 @@ function renderLockedGate() {
   const s21 = state.profile.sandhiStats?.['2->1'] || { attempts: 0, emaAccuracy: 0.5 };
   const s17 = state.profile.sandhiStats?.['1->7'] || { attempts: 0, emaAccuracy: 0.5 };
 
+  const fmtStat = (s) =>
+    s.attempts === 0 ? 'Not tried yet (0/2)' : `${Math.round((s.emaAccuracy || 0) * 100)}% (${s.attempts}/2)`;
+
   const criteria = [
     {
       label: 'Complete Chapter 1 (≥70% accuracy)',
@@ -553,17 +577,17 @@ function renderLockedGate() {
     {
       label: 'Tone 2 (T2) mastery (≥2 tries, ≥65%)',
       met: t2.attempts >= 2 && t2.emaAccuracy >= 0.65,
-      status: `${Math.round((t2.emaAccuracy || 0) * 100)}% (${t2.attempts}/2)`,
+      status: fmtStat(t2),
     },
     {
       label: 'Sandhi 2→1 mastery (≥2 tries, ≥65%)',
       met: s21.attempts >= 2 && s21.emaAccuracy >= 0.65,
-      status: `${Math.round((s21.emaAccuracy || 0) * 100)}% (${s21.attempts}/2)`,
+      status: fmtStat(s21),
     },
     {
       label: 'Sandhi 1→7 mastery (≥2 tries, ≥65%)',
       met: s17.attempts >= 2 && s17.emaAccuracy >= 0.65,
-      status: `${Math.round((s17.emaAccuracy || 0) * 100)}% (${s17.attempts}/2)`,
+      status: fmtStat(s17),
     },
   ];
 
@@ -1051,23 +1075,24 @@ function renderReviewCard() {
   fillEl.style.width = `${Math.round(((reviewIndex + 1) / reviewDeck.length) * 100)}%`;
   pulseProgressBar(fillEl);
 
-  $('rev-rule-kicker').textContent = sandhiRule
-    ? `Target sandhi · ${sandhiRule}`
-    : `Target tone · T${expectedTone}`;
-  $('rev-phrase-tailo').textContent = `${target.text}  (${card.tailo})`;
+  $('rev-rule-kicker').textContent = sandhiRule ? 'Tone shift challenge' : 'Final-position tone';
+  $('rev-phrase-tailo').textContent = target.text;
+  $('rev-context-sentence').textContent = card.tailo;
   $('rev-phrase-gloss').textContent = `${card.englishGloss}${card.mandarinGloss ? ` · ${card.mandarinGloss}` : ''}`;
   $('rev-target-prompt').textContent = sandhiRule
-    ? `Citation T${target.citationTone} shifts before the next word (${sandhiRule}) — pick the spoken pitch.`
-    : `Final syllable keeps citation T${target.citationTone} — pick the matching pitch contour.`;
+    ? `Alone it's Tone ${target.citationTone} — before the next word it shifts. Which pitch do you say?`
+    : `At the end of a phrase, Tone ${target.citationTone} keeps its pitch. Which contour matches?`;
 
-  $('rev-guide-path').setAttribute('d', (TONE_META[expectedTone] || TONE_META[1]).path);
+  const guidePath = $('rev-guide-path');
+  guidePath.setAttribute('d', (TONE_META[expectedTone] || TONE_META[1]).path);
+  guidePath.style.opacity = '0';
   const tryPath = $('rev-try-path');
   tryPath.style.opacity = '0';
 
   const verdict = $('rev-verdict');
   verdict.setAttribute('data-state', 'idle');
-  $('rev-v-title').textContent = 'Match the dashed pitch contour above.';
-  $('rev-v-body').textContent = 'No audio required — compare the shape and sandhi rule, then tap your answer.';
+  $('rev-v-title').textContent = 'Which pitch do you say out loud?';
+  $('rev-v-body').textContent = 'Tap a tone contour to check your answer and see the pitch curve compared.';
 
   const nextBtn = $('rev-next-btn');
   nextBtn.hidden = true;
@@ -1101,8 +1126,12 @@ function renderReviewCard() {
           .querySelectorAll('.chip')
           .forEach((c) => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
         playToneContour(toneNum);
+        guidePath.style.opacity = '0.85';
         tryPath.setAttribute('d', (TONE_META[toneNum] || TONE_META[7]).path);
         tryPath.style.opacity = '1';
+        if (sandhiRule) {
+          $('rev-rule-kicker').textContent = `Shift revealed · ${sandhiRule.replace('->', '→')}`;
+        }
 
         const isCorrect = toneNum === expectedTone;
         const fb = resolveFeedback(
@@ -1352,27 +1381,7 @@ async function init() {
     });
   });
 
-  // Hub actions
-  $('btn-start-placement').addEventListener('click', () => {
-    sfx.unlock();
-    sfx.play('sfx_tap_wood');
-    setView('placement');
-  });
-  $('btn-start-ch1').addEventListener('click', () => {
-    sfx.unlock();
-    sfx.play('sfx_cup_clink');
-    setView('chapter1');
-  });
-  $('btn-start-ch2')?.addEventListener('click', () => {
-    sfx.unlock();
-    sfx.play('sfx_cup_clink');
-    setView('chapter2');
-  });
-  $('btn-start-review')?.addEventListener('click', () => {
-    sfx.unlock();
-    sfx.play('sfx_pearl_pop');
-    setView('review');
-  });
+  // Hub actions (primary & secondary CTAs are dynamically bound in renderHub)
   $('stat-due-btn')?.addEventListener('click', () => {
     sfx.unlock();
     sfx.play('sfx_pearl_pop');
