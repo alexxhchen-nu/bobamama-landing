@@ -159,6 +159,12 @@ img{max-width:100%;height:auto;display:block}
 }
 .cast-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .cast-avatar-open .cast-frame{position:absolute;inset:0;width:100%;height:100%}
+.cast-avatar-open .cast-photo{
+  position:relative;z-index:1;
+  width:80%;height:80%;
+  border-radius:50%;object-fit:cover;
+  transform:translateY(-1px);
+}
 .cast-monogram{
   position:relative;z-index:1;
   font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1;
