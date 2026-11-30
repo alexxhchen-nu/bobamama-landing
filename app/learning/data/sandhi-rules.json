@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0.0",
+  "language": "nan-TW",
+  "romanization": "Tai-lo",
+  "defaultAccent": "general",
+  "citationTones": {
+    "1": {
+      "tone": 1,
+      "key": "T1",
+      "nameZh": "陰平",
+      "nameEn": "High Level",
+      "tailoMark": "unmarked (a)",
+      "chaoPitch": "55",
+      "contour": "high-flat",
+      "checked": false,
+      "audioId": "aud_tone_1",
+      "heritageCue": "High, steady, flat — like singing one clear high note.",
+      "examples": [
+        { "tailo": "tinn", "hanzi": "甜", "gloss": "sweet" },
+        { "tailo": "lim", "hanzi": "啉", "gloss": "drink" },
+        { "tailo": "ping", "hanzi": "冰", "gloss": "ice" }
+      ]
+    },
+    "2": {
+      "tone": 2,
+      "key": "T2",
+      "nameZh": "陰上",
+      "nameEn": "High Falling",
+      "tailoMark": "acute (á)",
+      "chaoPitch": "53",
+      "contour": "high-fall",
+      "checked": false,
+      "audioId": "aud_tone_2",
+      "heritageCue": "Starts high and slides sharply down — like a tired sigh.",
+      "examples": [
+        { "tailo": "má", "hanzi": "嬤", "gloss": "grandma" },
+        { "tailo": "hó", "hanzi": "好", "gloss": "good" },
+        { "tailo": "pá", "hanzi": "飽", "gloss": "full" }
+      ]
+    },
+    "3": {
+      "tone": 3,
+      "key": "T3",
+      "nameZh": "陰去",
+      "nameEn": "Low Falling",
+      "tailoMark": "grave (à)",
+      "chaoPitch": "21",
+      "contour": "low-fall",
+      "checked": false,
+      "audioId": "aud_tone_3",
+      "heritageCue": "Starts low and drops gently — relaxed, quiet voice.",
+      "examples": [
+        { "tailo": "mài", "hanzi": "莫", "gloss": "don't" },
+        { "tailo": "iàu", "hanzi": "要", "gloss": "important" }
+      ]
+    },
+    "4": {
+      "tone": 4,
+      "key": "T4",
+      "nameZh": "陰入",
+      "nameEn": "Low Checked",
+      "tailoMark": "unmarked + -p/-t/-k/-h",
+      "chaoPitch": "32",
+      "contour": "low-short",
+      "checked": true,
+      "codas": ["p", "t", "k", "h"],
+      "audioId": "aud_tone_4",
+      "heritageCue": "Short, crisp low stop — cut off cleanly.",
+      "examples": [
+        { "tailo": "beh", "hanzi": "欲", "gloss": "want" },
+        { "tailo": "mih", "hanzi": "物", "gloss": "thing" }
+      ]
+    },
+    "5": {
+      "tone": 5,
+      "key": "T5",
+      "nameZh": "陽平",
+      "nameEn": "Rising",
+      "tailoMark": "circumflex (â)",
+      "chaoPitch": "24",
+      "contour": "rise",
+      "checked": false,
+      "audioId": "aud_tone_5",
+      "heritageCue": "Starts low-mid and rises — like asking a question.",
+      "examples": [
+        { "tailo": "tê", "hanzi": "茶", "gloss": "tea" },
+        { "tailo": "lâi", "hanzi": "來", "gloss": "come" },
+        { "tailo": "înn", "hanzi": "圓", "gloss": "ball / pearl" }
+      ]
+    },
+    "7": {
+      "tone": 7,
+      "key": "T7",
+      "nameZh": "陽去",
+      "nameEn": "Mid Level",
+      "tailoMark": "macron (ā)",
+      "chaoPitch": "33",
+      "contour": "mid-flat",
+      "checked": false,
+      "audioId": "aud_tone_7",
+      "heritageCue": "Calm, medium flat — right in the middle of your voice.",
+      "examples": [
+        { "tailo": "tsē", "hanzi": "坐", "gloss": "sit" },
+        { "tailo": "siā", "hanzi": "謝", "gloss": "thank" },
+        { "tailo": "bān", "hanzi": "慢", "gloss": "slow" }
+      ]
+    },
+    "8": {
+      "tone": 8,
+      "key": "T8",
+      "nameZh": "陽入",
+      "nameEn": "High Checked",
+      "tailoMark": "vertical (a̍) + -p/-t/-k/-h",
+      "chaoPitch": "54",
+      "contour": "high-short",
+      "checked": true,
+      "codas": ["p", "t", "k", "h"],
+      "audioId": "aud_tone_8",
+      "heritageCue": "Short, crisp high stop — quick tap at the top.",
+      "examples": [
+        { "tailo": "tsia̍h", "hanzi": "食", "gloss": "eat" },
+        { "tailo": "tsi̍t", "hanzi": "一", "gloss": "one" },
+        { "tailo": "ji̍p", "hanzi": "入", "gloss": "enter" }
+      ]
+    },
+    "0": {
+      "tone": 0,
+      "key": "T0",
+      "nameZh": "輕聲",
+      "nameEn": "Neutral",
+      "tailoMark": "double hyphen prefix (--)",
+      "chaoPitch": "11",
+      "contour": "neutral-low",
+      "checked": false,
+      "audioId": null,
+      "heritageCue": "Very light, low, unstressed; the syllable right before -- keeps its citation tone.",
+      "examples": [
+        { "tailo": "--bē", "hanzi": "未", "gloss": "not yet (question particle)" },
+        { "tailo": "--ê", "hanzi": "的", "gloss": "nominalizer" },
+        { "tailo": "--ah", "hanzi": "矣", "gloss": "sentence-final particle" }
+      ]
+    }
+  },
+  "sandhiTransitions": {
+    "nonChecked": {
+      "1": { "primary": 7, "accepted": [7], "ruleKey": "1->7" },
+      "7": { "primary": 3, "accepted": [3], "ruleKey": "7->3" },
+      "3": { "primary": 2, "accepted": [2], "ruleKey": "3->2" },
+      "2": { "primary": 1, "accepted": [1], "ruleKey": "2->1" },
+      "5": {
+        "general": { "primary": 7, "accepted": [7, 3], "ruleKey": "5->7" },
+        "northern": { "primary": 3, "accepted": [3, 7], "ruleKey": "5->3" }
+      }
+    },
+    "checked": {
+      "4": {
+        "ptk": { "codas": ["p", "t", "k"], "primary": 8, "accepted": [8], "ruleKey": "4p->8" },
+        "h": { "codas": ["h"], "primary": 2, "accepted": [2], "ruleKey": "4h->2" }
+      },
+      "8": {
+        "ptk": { "codas": ["p", "t", "k"], "primary": 4, "accepted": [4], "ruleKey": "8p->4" },
+        "h": { "codas": ["h"], "primary": 3, "accepted": [3], "ruleKey": "8h->3" }
+      }
+    },
+    "boundaryRules": {
+      "final": {
+        "ruleKey": "final",
+        "preservesCitation": true,
+        "description": "The final syllable of a tone group keeps its citation tone."
+      },
+      "pre-neutral": {
+        "ruleKey": "pre-neutral",
+        "preservesCitation": true,
+        "description": "The syllable immediately preceding a neutral-tone (--) syllable keeps its citation tone."
+      },
+      "neutral": {
+        "ruleKey": "neutral",
+        "preservesCitation": true,
+        "description": "Neutral-tone syllables (--) remain light and unstressed (tone 0)."
+      }
+    }
+  },
+  "trackedToneKeys": ["T1", "T2", "T3", "T4", "T5", "T7", "T8"],
+  "trackedSandhiKeys": [
+    "1->7",
+    "7->3",
+    "3->2",
+    "2->1",
+    "5->7",
+    "4p->8",
+    "4h->2",
+    "8p->4",
+    "8h->3",
+    "pre-neutral"
+  ]
+}

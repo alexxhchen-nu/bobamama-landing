@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "placement-v1",
+  "title": "Walking into Bobamama's Shop",
+  "estimatedDurationSeconds": 105,
+  "zeroHanzi": true,
+  "axes": {
+    "listening": {
+      "min": 0,
+      "max": 100,
+      "description": "Receptive listening comprehension + tone/sandhi ear check score"
+    },
+    "gapProfile": {
+      "values": ["high_gap", "mid_gap", "beginner_ear"],
+      "description": "Passive-to-active speaking gap profile"
+    }
+  },
+  "branchingRules": [
+    {
+      "id": "skip_pl4_on_low_listening",
+      "condition": {
+        "allIncorrect": ["P-L1", "P-L2"]
+      },
+      "action": "skip",
+      "targetItemId": "P-L4",
+      "reason": "Avoid frustration when learner misses both foundational listening prompts; route straight to Tone Ear Check."
+    }
+  ],
+  "items": [
+    {
+      "id": "P-W1",
+      "step": "welcome",
+      "type": "listening_meaning",
+      "points": 0,
+      "required": true,
+      "spriteId": "spr_bobamama_warm",
+      "audioId": "aud_place_welcome",
+      "spokenTailo": "Tsia̍h-pá--bē?",
+      "promptEn": "Bobamama waves you over as you walk in. What did she just ask?",
+      "showHanzi": false,
+      "options": [
+        { "id": "a", "label": "Have you eaten yet?", "icon": "icon-boba-cup" },
+        { "id": "b", "label": "What is your name?", "icon": "icon-teacup" },
+        { "id": "c", "label": "How much is this?", "icon": "icon-pearl" }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "P-L1",
+      "step": "listening_ladder",
+      "difficulty": 1,
+      "type": "listening_meaning",
+      "points": 15,
+      "required": true,
+      "spriteId": "spr_bobamama_listen",
+      "audioId": "aud_place_l1",
+      "spokenTailo": "Beh lim siánn?",
+      "promptEn": "Listen to Bobamama behind the counter. What is she asking?",
+      "showHanzi": false,
+      "options": [
+        { "id": "a", "label": "What do you want to drink?" },
+        { "id": "b", "label": "Where are you going?" },
+        { "id": "c", "label": "Are you tired today?" }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "P-L2",
+      "step": "listening_ladder",
+      "difficulty": 2,
+      "type": "listening_meaning",
+      "points": 15,
+      "required": true,
+      "spriteId": "spr_bobamama_listen",
+      "audioId": "aud_place_l2",
+      "spokenTailo": "Mài siunn tinn, mài ping.",
+      "promptEn": "A customer orders a drink. What did they ask for?",
+      "showHanzi": false,
+      "options": [
+        { "id": "a", "label": "Extra sweet with lots of ice." },
+        { "id": "b", "label": "Not too sweet, no ice." },
+        { "id": "c", "label": "Hot tea with extra pearls." }
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "id": "P-L3",
+      "step": "listening_ladder",
+      "difficulty": 3,
+      "type": "listening_meaning",
+      "points": 15,
+      "required": true,
+      "spriteId": "spr_bobamama_warm",
+      "audioId": "aud_place_l3",
+      "spokenTailo": "A-má kā lí kóng, bān-bān-á lim, mài kín.",
+      "promptEn": "Bobamama hands over a cup at natural speed. What is she telling you?",
+      "showHanzi": false,
+      "options": [
+        { "id": "a", "label": "Drink slowly, don't rush." },
+        { "id": "b", "label": "Finish it fast before the ice melts." },
+        { "id": "c", "label": "Bring a cup home for your mom." }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "P-L4",
+      "step": "listening_ladder",
+      "difficulty": 4,
+      "type": "listening_meaning",
+      "points": 15,
+      "required": false,
+      "skipRuleId": "skip_pl4_on_low_listening",
+      "spriteId": "spr_bobamama_proud",
+      "audioId": "aud_place_l4",
+      "spokenTailo": "Tsit pue gû-ling-tê tsin hó-lim, lí beh koh tsi̍t pue--bô?",
+      "promptEn": "You hear this at the counter. What is the speaker offering?",
+      "showHanzi": false,
+      "options": [
+        { "id": "a", "label": "This milk tea is really good — want another cup?" },
+        { "id": "b", "label": "We ran out of milk tea — want green tea instead?" },
+        { "id": "c", "label": "This cup is too bitter — let me remake it." }
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "id": "P-T1",
+      "step": "tone_ear_check",
+      "type": "tone_discrimination",
+      "points": 20,
+      "required": true,
+      "spriteId": "spr_bobamama_listen",
+      "audioIds": ["aud_place_t1_a", "aud_place_t1_b"],
+      "spokenPair": ["má (Tone 2, high falling)", "mâ (Tone 5, rising)"],
+      "promptEn": "Listen to Clip A ('má'). Which pitch shape matches what you heard?",
+      "showHanzi": false,
+      "options": [
+        { "id": "fall", "label": "Starts high and slides down (like a sigh)", "tone": 2 },
+        { "id": "rise", "label": "Starts low and rises up (like a question)", "tone": 5 },
+        { "id": "flat", "label": "Stays high and flat", "tone": 1 }
+      ],
+      "correctOptionId": "fall"
+    },
+    {
+      "id": "P-T2",
+      "step": "tone_ear_check",
+      "type": "sandhi_awareness",
+      "points": 20,
+      "required": true,
+      "spriteId": "spr_bobamama_encourage",
+      "audioIds": ["aud_place_t2_a", "aud_place_t2_b"],
+      "spokenPair": ["hó (Tone 2 alone)", "hó-lim (hó shifts 2->1)"],
+      "promptEn": "Listen to 'hó' alone, then 'hó-lim'. Did the pitch of 'hó' change when paired with 'lim'?",
+      "showHanzi": false,
+      "options": [
+        { "id": "changed_high_flat", "label": "Yes — it flattened out high and steady" },
+        { "id": "stayed_falling", "label": "No — it stayed falling like a sigh" },
+        { "id": "not_sure", "label": "Not sure yet" }
+      ],
+      "correctOptionId": "changed_high_flat"
+    },
+    {
+      "id": "P-G1",
+      "step": "production_confidence",
+      "type": "self_report_gap",
+      "points": 0,
+      "required": true,
+      "spriteId": "spr_aming_curious",
+      "promptEn": "When grandma or relatives speak Taiwanese to you, what usually happens?",
+      "showHanzi": false,
+      "options": [
+        {
+          "id": "high_gap",
+          "gapProfile": "high_gap",
+          "label": "I understand almost everything, I just reply in English or Mandarin."
+        },
+        {
+          "id": "mid_gap",
+          "gapProfile": "mid_gap",
+          "label": "I catch key words and food names, and can say a few greetings."
+        },
+        {
+          "id": "beginner_ear",
+          "gapProfile": "beginner_ear",
+          "label": "I barely recognize it yet — starting fresh!"
+        }
+      ]
+    },
+    {
+      "id": "P-M1",
+      "step": "optional_mic_warmup",
+      "type": "optional_echo",
+      "points": 0,
+      "required": false,
+      "skippable": true,
+      "spriteId": "spr_bobamama_encourage",
+      "audioId": "aud_ch1_voc_ama",
+      "spokenTailo": "a-má",
+      "promptEn": "Optional warm-up: try saying 'a-má' out loud! (You can skip if you don't have a mic right now.)",
+      "showHanzi": false
+    }
+  ],
+  "tiers": [
+    {
+      "tier": "T1",
+      "tierName": "fresh_ear",
+      "displayName": "New Regular",
+      "minScore": 0,
+      "maxScore": 34,
+      "scaffolding": {
+        "audioSpeed": 0.85,
+        "showTailoByDefault": true,
+        "showSandhiArrows": true,
+        "showHanziByDefault": false,
+        "showToneContours": true,
+        "entryStage": "listen"
+      }
+    },
+    {
+      "tier": "T2",
+      "tierName": "kitchen_ear",
+      "displayName": "Kitchen Listener",
+      "minScore": 35,
+      "maxScore": 64,
+      "scaffolding": {
+        "audioSpeed": 0.95,
+        "showTailoByDefault": true,
+        "showSandhiArrows": true,
+        "showHanziByDefault": false,
+        "showToneContours": true,
+        "entryStage": "listen_fast_track"
+      }
+    },
+    {
+      "tier": "T3",
+      "tierName": "home_ear",
+      "displayName": "Home Listener",
+      "minScore": 65,
+      "maxScore": 84,
+      "scaffolding": {
+        "audioSpeed": 1.0,
+        "showTailoByDefault": false,
+        "showSandhiArrows": true,
+        "showHanziByDefault": false,
+        "showToneContours": false,
+        "entryStage": "notice"
+      }
+    },
+    {
+      "tier": "T4",
+      "tierName": "fluent_ear",
+      "displayName": "Ready to Answer",
+      "minScore": 85,
+      "maxScore": 100,
+      "scaffolding": {
+        "audioSpeed": 1.0,
+        "showTailoByDefault": false,
+        "showSandhiArrows": false,
+        "showHanziByDefault": false,
+        "showToneContours": false,
+        "entryStage": "shadow_or_roleplay"
+      }
+    }
+  ]
+}

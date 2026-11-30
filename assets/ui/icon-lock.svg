@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img">
+  <title>Locked Character Badge</title>
+  <path d="M16 21 L16 15 C16 10.6 19.6 7 24 7 C28.4 7 32 10.6 32 15 L32 21" fill="none" stroke="#7A5649" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="11" y="21" width="26" height="20" rx="5" fill="#EFE6DA" stroke="#7A5649" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="29.5" r="2.6" fill="#5B3F34"/>
+  <line x1="24" y1="32" x2="24" y2="35.5" stroke="#5B3F34" stroke-width="3" stroke-linecap="round"/>
+</svg>
