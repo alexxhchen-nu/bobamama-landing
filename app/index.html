@@ -27,6 +27,7 @@
       <button type="button" class="nav-tab" data-view="placement">Placement</button>
       <button type="button" class="nav-tab" data-view="chapter1">Chapter 1</button>
       <button type="button" class="nav-tab" data-view="chapter2">Chapter 2</button>
+      <button type="button" class="nav-tab" data-view="review">Review</button>
       <button type="button" class="nav-tab" data-view="lab">Sandhi Lab</button>
     </nav>
 
@@ -54,6 +55,7 @@
           <button type="button" class="btn" id="btn-start-placement">Take Heritage Ear Check</button>
           <button type="button" class="btn btn-ghost" id="btn-start-ch1">Play Chapter 1</button>
           <button type="button" class="btn btn-ghost" id="btn-start-ch2">Chapter 2 · Snack Lane</button>
+          <button type="button" class="btn btn-ghost" id="btn-start-review">Daily Review</button>
         </div>
       </div>
       <div class="hub-art-frame">
@@ -95,10 +97,10 @@
             <span class="stat-label">Chapter 2</span>
             <strong class="stat-val" id="stat-ch2">Locked</strong>
           </div>
-          <div class="stat-box">
-            <span class="stat-label">Ready to review</span>
+          <button type="button" class="stat-box stat-box-btn" id="stat-due-btn" title="Open daily tone review">
+            <span class="stat-label">Ready to review →</span>
             <strong class="stat-val" id="stat-due">0 items</strong>
-          </div>
+          </button>
         </div>
         <div class="mastery-list" id="mastery-list">
           <p class="muted-note">Speak a few lines in Chapter 1 and Bobamama will start tracking which tones and shifts feel natural.</p>
@@ -310,6 +312,105 @@
           <ul class="checklist" id="ch1-checklist"></ul>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 3B: DAILY SRS REVIEW (Boba Pot · Leitner 5-Box) -->
+  <section class="view" id="view-review" data-view-panel="review" hidden>
+    <div class="section-head">
+      <div>
+        <h1>Boba Pot Daily Review</h1>
+        <p class="lede">Quick 2-minute tone tune-up powered by 5-box spaced repetition. Works 100% visually even with sound muted.</p>
+      </div>
+      <span class="badge-soft" id="rev-sessions-badge">0 sessions done</span>
+    </div>
+
+    <!-- Empty / Overview State -->
+    <div class="paper-card review-empty-card" id="rev-empty-panel" hidden>
+      <div class="card-head">
+        <div>
+          <span class="badge-soft">Boba pot is caught up</span>
+          <h2>No overdue tone shifts right now</h2>
+        </div>
+      </div>
+      <p class="lede" id="rev-empty-copy">Every tone you miss in Chapter 1 or 2 lands in Box 1 and comes back automatically when it's time to refresh. Want a quick 4-card warm-up right now?</p>
+      <div class="box-grid" id="rev-box-grid" aria-label="Leitner 5-box queue distribution"></div>
+      <div class="action-row">
+        <button type="button" class="btn" id="btn-start-warmup">Start 4-Item Quick Warm-up</button>
+        <button type="button" class="btn btn-ghost" id="btn-rev-go-ch1">Practice Chapter 1</button>
+      </div>
+    </div>
+
+    <!-- Active Review Drill Card (Silent-Friendly Visual Pitch SVG) -->
+    <div class="wood-board review-drill-card" id="rev-drill-panel" hidden>
+      <div class="turn-bar">
+        <span class="badge-soft" id="rev-mode-badge">Box 1 / 5</span>
+        <span class="badge-soft" id="rev-counter-badge">1 / 4</span>
+        <div class="progress-track flex-1"><div class="progress-fill" id="rev-progress-fill" style="width: 25%"></div></div>
+      </div>
+
+      <div class="drill-header">
+        <p class="drill-kicker" id="rev-rule-kicker">Target shift · 2→1</p>
+        <p class="drill-target" id="rev-phrase-tailo"></p>
+        <p class="drill-hint" id="rev-phrase-gloss"></p>
+        <p class="silent-note" id="rev-target-prompt"></p>
+      </div>
+
+      <div class="tone-chips" id="rev-tone-choices" role="group" aria-label="Review tone contour choices"></div>
+
+      <svg class="pitch-svg" viewBox="0 0 360 160" aria-label="Visual tone pitch guide">
+        <g stroke="#7A5649" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="5 5">
+          <line x1="54" y1="36" x2="328" y2="36"></line>
+          <line x1="54" y1="80" x2="328" y2="80"></line>
+          <line x1="54" y1="124" x2="328" y2="124"></line>
+        </g>
+        <g fill="#7A5649" fill-opacity="0.65" font-family="Balsamiq Sans, ui-rounded, sans-serif" font-size="11" font-weight="700">
+          <text x="16" y="40">High</text>
+          <text x="16" y="84">Mid</text>
+          <text x="16" y="128">Low</text>
+        </g>
+        <path id="rev-guide-path" d="" fill="none" stroke="#739D5B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 8" opacity="0.5"></path>
+        <path id="rev-try-path" d="" fill="none" stroke="#5B3F34" stroke-width="6" stroke-linecap="round" opacity="0"></path>
+      </svg>
+
+      <div class="verdict-box" id="rev-verdict" data-state="idle" role="status" aria-live="polite">
+        <strong id="rev-v-title">Match the dashed pitch contour above.</strong>
+        <p id="rev-v-body">No audio required — compare the shape and sandhi rule, then tap your answer.</p>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-sm btn-ghost" id="rev-hear-btn">
+          <img src="../assets/ui/icon-audio.svg" alt="" width="16" height="16">
+          Hear pitch (optional)
+        </button>
+        <button type="button" class="btn" id="rev-next-btn" hidden>Next card</button>
+      </div>
+    </div>
+
+    <!-- Single-Screen Review Recap Card -->
+    <div class="result-card recap-card" id="rev-recap-panel" hidden>
+      <div class="recap-head">
+        <span class="recap-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52">
+            <circle cx="32" cy="32" r="28" fill="#EAF2D9" stroke="#739D5B" stroke-width="3.5"/>
+            <path d="M20 33 L28 41 L45 23" fill="none" stroke="#4C673C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <span class="badge-soft" id="rev-recap-kicker">Review complete</span>
+          <h2>Boba Pot Refreshed!</h2>
+          <p class="lede" id="rev-recap-summary"></p>
+        </div>
+      </div>
+      <div class="scaffolding-grid" id="rev-recap-metrics"></div>
+      <div class="dialogue-strip" id="rev-unlock-banner" hidden>
+        <strong id="rev-unlock-title">New stall lit up!</strong>
+        <p id="rev-unlock-body"></p>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn" id="rev-recap-hub-btn">Back to Shop Hub</button>
+        <button type="button" class="btn btn-ghost" id="rev-recap-again-btn">Another 4-card warm-up</button>
+      </div>
     </div>
   </section>
 

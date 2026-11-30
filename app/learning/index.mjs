@@ -23,6 +23,7 @@ export {
   getDueReviews,
   evaluateUnlocks,
 } from './engine/progress.mjs';
+export { buildReviewCards, buildWarmupCards } from './engine/review-mapper.mjs';
 
 export { sandhiRules, placementData, chapter1Data, chapter2Data, feedbackTemplates };
 
