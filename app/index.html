@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bobamama App — Practice Taiwanese in grandma's boba shop</title>
+<meta name="description" content="Interactive Taiwanese Hokkien learning app: heritage placement, Chapter 1 boba shop story dialogue, live tone sandhi analyzer, and gentle tone feedback.">
+<meta name="theme-color" content="#7A5649">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#app-main">Skip to app</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="../index.html" aria-label="Back to Bobamama landing page">
+      <span class="brand-ic" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="26" height="26"><path d="M9,16 L31,16 L28,37 L12,37Z" fill="#FFF9EC" stroke="#FFF9EC" stroke-width="2" stroke-linejoin="round"/><path d="M11,26 L29,26 L28,36 L12,36Z" fill="#D9B38C"/><circle cx="16" cy="32" r="2.4" fill="#5B3F34"/><circle cx="21" cy="33" r="2.4" fill="#5B3F34"/><circle cx="25.5" cy="31.5" r="2.4" fill="#5B3F34"/><path d="M22,16 L27,3" stroke="#F29AA1" stroke-width="3.4" stroke-linecap="round"/></svg>
+      </span>
+      Bobamama
+    </a>
+
+    <nav class="nav-tabs" aria-label="App views">
+      <button type="button" class="nav-tab" data-view="hub" aria-current="page">Shop Hub</button>
+      <button type="button" class="nav-tab" data-view="placement">Placement</button>
+      <button type="button" class="nav-tab" data-view="chapter1">Chapter 1</button>
+      <button type="button" class="nav-tab" data-view="lab">Sandhi Lab</button>
+    </nav>
+
+    <div class="topbar-r">
+      <span class="tier-pill" id="tier-pill" title="Your heritage listening tier">New Regular</span>
+      <div class="hud" id="hud" aria-live="polite" title="Pearls earned in the shop">
+        <span class="pearl" aria-hidden="true"></span>
+        <span class="hud-n" id="pearls-count">0</span>
+      </div>
+      <button type="button" class="icon-btn" id="sfx-toggle" aria-pressed="false" aria-label="Toggle sound effects" title="Toggle cozy sound effects">
+        <img src="../assets/ui/icon-audio.svg" alt="" width="22" height="22">
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app-main" class="shell">
+  <!-- VIEW 1: SHOP HUB -->
+  <section class="view" id="view-hub" data-view-panel="hub">
+    <div class="hub-hero">
+      <div class="hub-copy">
+        <h1>Welcome back to grandma's stall</h1>
+        <p class="lede">Start with a 2-minute heritage ear check, or step right up to the counter for Chapter 1 and order your first cup of pearl milk tea in Taiwanese.</p>
+        <div class="action-row">
+          <button type="button" class="btn" id="btn-start-placement">Take Heritage Placement</button>
+          <button type="button" class="btn btn-ghost" id="btn-start-ch1">Play Chapter 1</button>
+        </div>
+      </div>
+      <div class="hub-art-frame">
+        <img src="../assets/bobamama-characters.jpg" alt="Bobamama scooping pearls at the wooden boba counter while A-Ming chats and the ginger shop cat naps" width="1280" height="720">
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <article class="paper-card">
+        <div class="card-head">
+          <h2>People at the counter</h2>
+          <span class="badge-soft" id="unlock-summary">2 / 4 open</span>
+        </div>
+        <div class="cast-grid" id="hub-cast" role="group" aria-label="Shop characters"></div>
+        <div class="dialogue-strip" id="hub-bubble" role="status" aria-live="polite">
+          <strong id="hub-speaker">Bobamama</strong>
+          <p id="hub-line">Ji̍p-lâi tsē! Come sit at the counter. Take the quick ear check or jump straight into Chapter 1.</p>
+        </div>
+      </article>
+
+      <article class="paper-card">
+        <div class="card-head">
+          <h2>Your tone &amp; sandhi notebook</h2>
+          <button type="button" class="link-btn" id="btn-reset-progress">Reset progress</button>
+        </div>
+        <div class="stats-row" id="hub-stats">
+          <div class="stat-box">
+            <span class="stat-label">Placement</span>
+            <strong class="stat-val" id="stat-tier">Not taken</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Chapter 1</span>
+            <strong class="stat-val" id="stat-ch1">0 / 8 turns</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Due Reviews</span>
+            <strong class="stat-val" id="stat-due">0 items</strong>
+          </div>
+        </div>
+        <div class="mastery-list" id="mastery-list">
+          <p class="muted-note">Complete tone prompts in Chapter 1 to record EMA mastery for each tone and sandhi rule.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIEW 2: HERITAGE PLACEMENT -->
+  <section class="view" id="view-placement" data-view-panel="placement" hidden>
+    <div class="section-head">
+      <div>
+        <h1>Walking into Bobamama's Shop</h1>
+        <p class="lede">Zero character quizzes. Listen to everyday shop phrases and pitch shapes so we match your real ear.</p>
+      </div>
+      <div class="progress-wrap" aria-label="Placement progress">
+        <span class="progress-text" id="place-progress-text">Step 1</span>
+        <div class="progress-track"><div class="progress-fill" id="place-progress-fill" style="width: 12%"></div></div>
+      </div>
+    </div>
+
+    <div class="wood-board" id="place-card">
+      <div class="board-stage">
+        <div class="speaker-row">
+          <span class="avatar-chip">
+            <img src="../assets/avatars/avatar-frame.svg" alt="" width="40" height="40">
+            <span class="avatar-letter" id="place-avatar-letter">B</span>
+          </span>
+          <div>
+            <strong id="place-step-name">Welcome</strong>
+            <p class="board-sub" id="place-prompt">Loading placement...</p>
+          </div>
+        </div>
+
+        <div class="audio-cue-box" id="place-audio-box">
+          <button type="button" class="btn btn-sm" id="place-play-btn">
+            <img src="../assets/ui/icon-audio.svg" alt="" width="18" height="18">
+            <span id="place-play-label">Hear phrase contour</span>
+          </button>
+          <span class="tailo-preview" id="place-tailo"></span>
+        </div>
+
+        <div class="options-stack" id="place-options" role="group" aria-label="Answer choices"></div>
+      </div>
+    </div>
+
+    <div class="result-card" id="place-result" hidden>
+      <div class="result-head">
+        <span class="tier-stamp" id="res-tier-code">T3</span>
+        <div>
+          <h2 id="res-tier-name">Home Listener</h2>
+          <p class="lede" id="res-summary"></p>
+        </div>
+      </div>
+      <div class="scaffolding-grid" id="res-scaffolding"></div>
+      <div class="action-row">
+        <button type="button" class="btn" id="btn-go-ch1-after-place">Enter Chapter 1 with this setup</button>
+        <button type="button" class="btn btn-ghost" id="btn-retake-place">Retake placement</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: CHAPTER 1 INTERACTIVE STORY -->
+  <section class="view" id="view-chapter1" data-view-panel="chapter1" hidden>
+    <div class="section-head">
+      <div>
+        <h1 id="ch1-title">First Cup at Bobamama's Stall</h1>
+        <p class="lede" id="ch1-subtitle">Follow the counter dialogue, inspect live tone sandhi, and match the right surface pitch on your turns.</p>
+      </div>
+      <div class="scaffolding-toggles" role="group" aria-label="Display scaffolding">
+        <label class="toggle-chip"><input type="checkbox" id="toggle-tailo" checked> Tâi-lô</label>
+        <label class="toggle-chip"><input type="checkbox" id="toggle-sandhi" checked> Sandhi arrows</label>
+        <label class="toggle-chip"><input type="checkbox" id="toggle-hanzi"> Hanzi</label>
+      </div>
+    </div>
+
+    <div class="story-layout">
+      <div class="story-main">
+        <div class="turn-bar">
+          <span class="badge-soft" id="ch1-turn-badge">Turn 1 / 8</span>
+          <div class="progress-track flex-1"><div class="progress-fill" id="ch1-progress-fill" style="width: 12.5%"></div></div>
+        </div>
+
+        <article class="dialogue-card" id="ch1-dialogue-card">
+          <div class="speaker-row">
+            <span class="avatar-chip">
+              <img src="../assets/avatars/avatar-frame.svg" alt="" width="40" height="40">
+              <span class="avatar-letter" id="ch1-avatar-letter">B</span>
+            </span>
+            <div class="speaker-info">
+              <strong id="ch1-speaker-name">Bobamama</strong>
+              <span class="speaker-role" id="ch1-speaker-role">Stall owner</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="ch1-hear-btn">
+              <img src="../assets/ui/icon-audio.svg" alt="" width="16" height="16">
+              Hear pitch
+            </button>
+          </div>
+
+          <p class="ch1-tailo" id="ch1-tailo"></p>
+          <p class="ch1-hanzi" id="ch1-hanzi" hidden></p>
+          <p class="ch1-gloss" id="ch1-gloss"></p>
+
+          <div class="syllable-strip" id="ch1-syllables" aria-label="Syllable tone breakdown"></div>
+        </article>
+
+        <!-- Interactive Tone Drill on Learner Turns -->
+        <div class="wood-board" id="ch1-drill" hidden>
+          <div class="drill-header">
+            <p class="drill-kicker">Your turn — match the surface tone</p>
+            <p class="drill-target" id="ch1-target-word"></p>
+            <p class="drill-hint" id="ch1-target-hint"></p>
+          </div>
+
+          <div class="tone-chips" id="ch1-tone-choices" role="group" aria-label="Tone contour choices"></div>
+
+          <svg class="pitch-svg" viewBox="0 0 360 160" aria-hidden="true">
+            <g stroke="#7A5649" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="5 5">
+              <line x1="54" y1="36" x2="328" y2="36"></line>
+              <line x1="54" y1="80" x2="328" y2="80"></line>
+              <line x1="54" y1="124" x2="328" y2="124"></line>
+            </g>
+            <g fill="#7A5649" fill-opacity="0.65" font-family="Balsamiq Sans, ui-rounded, sans-serif" font-size="11" font-weight="700">
+              <text x="16" y="40">High</text>
+              <text x="16" y="84">Mid</text>
+              <text x="16" y="128">Low</text>
+            </g>
+            <path id="ch1-guide-path" d="" fill="none" stroke="#739D5B" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8" opacity="0.35"></path>
+            <path id="ch1-try-path" d="" fill="none" stroke="#5B3F34" stroke-width="6" stroke-linecap="round" opacity="0"></path>
+          </svg>
+
+          <div class="verdict-box" id="ch1-verdict" data-state="idle" role="status" aria-live="polite">
+            <strong id="ch1-v-title">Pick the pitch pattern Bobamama expects.</strong>
+            <p id="ch1-v-body">Remember: non-final syllables shift by tone sandhi!</p>
+          </div>
+        </div>
+
+        <div class="turn-nav">
+          <button type="button" class="btn btn-ghost" id="ch1-prev-btn">Previous</button>
+          <button type="button" class="btn" id="ch1-next-btn">Next line</button>
+        </div>
+      </div>
+
+      <aside class="story-aside">
+        <div class="paper-card">
+          <img class="aside-art" src="../assets/bobamama-shop-hero.jpg" alt="Bobamama's alley pearl milk tea stall in watercolor" width="1280" height="720">
+          <h3>Chapter 1 Checklist</h3>
+          <ul class="checklist" id="ch1-checklist"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 4: SANDHI & TONE LAB -->
+  <section class="view" id="view-lab" data-view-panel="lab" hidden>
+    <div class="section-head">
+      <div>
+        <h1>Taiwanese Tone Sandhi Lab</h1>
+        <p class="lede">Tap any shop phrase to see live citation-to-surface tone shifts computed by the sandhi engine, and compare General vs. Northern Taiwanese.</p>
+      </div>
+      <div class="dialect-switch" role="group" aria-label="Dialect accent">
+        <button type="button" class="chip" data-accent="general" aria-pressed="true">General (5→7)</button>
+        <button type="button" class="chip" data-accent="northern" aria-pressed="false">Northern (5→3)</button>
+      </div>
+    </div>
+
+    <div class="phrase-picker" id="lab-phrases" role="group" aria-label="Sample phrases"></div>
+
+    <div class="wood-board">
+      <div class="lab-result-head">
+        <div>
+          <h2 id="lab-phrase-title">Tsia̍h-pá--bē?</h2>
+          <p class="board-sub" id="lab-phrase-gloss">Have you eaten yet?</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="lab-play-all">
+          <img src="../assets/ui/icon-audio.svg" alt="" width="18" height="18">
+          Play melody
+        </button>
+      </div>
+      <div class="lab-grid" id="lab-syllable-cards"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="unlock-toast" role="status" aria-live="polite" hidden></div>
+
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
