@@ -46,25 +46,26 @@ const CAST_DATA = [
     ],
   },
   {
-    id: 'auntie_lin',
+    id: 'auntie',
     name: 'Auntie Lin',
     letter: 'L',
-    unlockKey: 'auntie_lin',
+    unlockKey: 'auntie',
     lockedImg: '../assets/avatars/auntie-lin-locked.svg',
-    lockedHint: 'Complete Chapter 1 and master the 2→1 sandhi shift to unlock Auntie Lin.',
+    lockedHint: 'Complete Chapter 1 and master T2, 2→1, and 1→7 shifts to light up Auntie Lin\'s snack stall.',
     lines: [
-      "Welcome to my snack stall! Your 'hó-lim' tone 2→1 shift sounded natural!",
+      'Lâi-tsē--lah! My tofu pudding and stinky tofu stall next door is open for you!',
+      "Your 'hó-lim' 2→1 shift sounded natural — ready for 7→3 in tāu-hue?",
     ],
   },
   {
-    id: 'uncle_chen',
+    id: 'driver',
     name: 'Uncle Chen',
     letter: 'C',
-    unlockKey: 'uncle_chen',
+    unlockKey: 'driver',
     lockedImg: '../assets/avatars/uncle-chen-locked.svg',
-    lockedHint: 'Master 3+ sandhi rules and keep practicing to unlock Uncle Chen.',
+    lockedHint: 'Complete Chapter 2 at Auntie Lin\'s stall (or master 5+ tones across 3 reviews) to unlock Uncle Chen.',
     lines: [
-      'Scooter delivery ready! Your tone sandhi is getting sharp.',
+      'Scooter delivery ready! Your tone sandhi is getting super sharp.',
     ],
   },
 ];
@@ -73,10 +74,15 @@ const sfx = new SfxEngine();
 let datasets = null;
 let state = null;
 let activeView = 'hub';
+let activeChapterId = 'ch1';
 let activeCastId = 'grandma';
 let castLineIdx = {};
-let ch1TurnIndex = 0;
-let ch1DoneTurns = new Set();
+let chapterTurnIndex = { ch1: 0, ch2: 0 };
+let doneTurnsByChapter = { ch1: new Set(), ch2: new Set() };
+let chapterSessionStats = {
+  ch1: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
+  ch2: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
+};
 let labAccent = 'general';
 let labPhraseIdx = 0;
 let toastTimer = null;
@@ -122,18 +128,42 @@ function playSyllableSequence(syllables) {
   });
 }
 
+function ensureProfileChapters(profile) {
+  const safe = profile && typeof profile === 'object' ? profile : createLearnerProfile('learner-web');
+  if (!safe.chapters || typeof safe.chapters !== 'object') {
+    safe.chapters = {};
+  }
+  if (!safe.chapters.ch1) {
+    safe.chapters.ch1 = { status: 'not_started', bestRoleplayAccuracy: 0, completedAt: null };
+  }
+  if (!safe.chapters.ch2) {
+    safe.chapters.ch2 = { status: 'not_started', bestRoleplayAccuracy: 0, completedAt: null };
+  }
+  return safe;
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.profile) {
+        const migratedByChapter = {
+          ch1: Array.isArray(parsed.completedTurnsByChapter?.ch1)
+            ? parsed.completedTurnsByChapter.ch1
+            : Array.isArray(parsed.completedTurns)
+            ? parsed.completedTurns
+            : [],
+          ch2: Array.isArray(parsed.completedTurnsByChapter?.ch2)
+            ? parsed.completedTurnsByChapter.ch2
+            : [],
+        };
         return {
           pearls: Number(parsed.pearls) || 0,
           placementAnswers: parsed.placementAnswers || {},
           placementResult: parsed.placementResult || null,
-          profile: parsed.profile,
-          completedTurns: Array.isArray(parsed.completedTurns) ? parsed.completedTurns : [],
+          profile: ensureProfileChapters(parsed.profile),
+          completedTurnsByChapter: migratedByChapter,
         };
       }
     }
@@ -145,7 +175,7 @@ function loadState() {
     placementAnswers: {},
     placementResult: null,
     profile: createLearnerProfile('learner-web'),
-    completedTurns: [],
+    completedTurnsByChapter: { ch1: [], ch2: [] },
   };
 }
 
@@ -158,7 +188,11 @@ function saveState() {
         placementAnswers: state.placementAnswers,
         placementResult: state.placementResult,
         profile: state.profile,
-        completedTurns: [...ch1DoneTurns],
+        completedTurns: [...doneTurnsByChapter.ch1],
+        completedTurnsByChapter: {
+          ch1: [...doneTurnsByChapter.ch1],
+          ch2: [...doneTurnsByChapter.ch2],
+        },
       })
     );
   } catch {
@@ -187,7 +221,7 @@ function addPearls(n) {
   saveState();
 }
 
-const VALID_VIEWS = new Set(['hub', 'placement', 'chapter1', 'lab']);
+const VALID_VIEWS = new Set(['hub', 'placement', 'chapter1', 'chapter2', 'lab']);
 
 function setView(viewName, syncHash = true) {
   const safeView = VALID_VIEWS.has(viewName) ? viewName : 'hub';
@@ -202,12 +236,20 @@ function setView(viewName, syncHash = true) {
       btn.removeAttribute('aria-current');
     }
   });
+  const isChapterView = safeView === 'chapter1' || safeView === 'chapter2';
   document.querySelectorAll('[data-view-panel]').forEach((panel) => {
-    panel.hidden = panel.dataset.viewPanel !== safeView;
+    const panelName = panel.dataset.viewPanel;
+    if (panelName === 'chapter') {
+      panel.hidden = !isChapterView;
+    } else {
+      panel.hidden = panelName !== safeView;
+    }
   });
+  renderTopbar();
   if (safeView === 'hub') renderHub();
   if (safeView === 'placement') renderPlacement();
-  if (safeView === 'chapter1') renderChapter1();
+  if (safeView === 'chapter1') renderChapter('ch1');
+  if (safeView === 'chapter2') renderChapter('ch2');
   if (safeView === 'lab') renderLab();
 }
 
@@ -228,21 +270,28 @@ function getTierDisplayName(tierCode) {
 function renderHub() {
   renderTopbar();
   const unlocks = state.profile.unlocks || {};
-  const openCount =
-    2 + (unlocks.auntie_lin?.unlocked ? 1 : 0) + (unlocks.uncle_chen?.unlocked ? 1 : 0);
+  const auntieOpen = Boolean(unlocks.auntie?.unlocked);
+  const driverOpen = Boolean(unlocks.driver?.unlocked);
+  const openCount = 2 + (auntieOpen ? 1 : 0) + (driverOpen ? 1 : 0);
   $('unlock-summary').textContent = `${openCount} / 4 open`;
+
+  const ch2HubBtn = $('btn-start-ch2');
+  if (ch2HubBtn) {
+    ch2HubBtn.textContent = auntieOpen ? 'Play Chapter 2 · Snack Lane' : 'Chapter 2 (Locked)';
+  }
 
   const grid = $('hub-cast');
   grid.innerHTML = '';
   for (const c of CAST_DATA) {
     const isUnlocked = c.alwaysOpen || Boolean(unlocks[c.unlockKey]?.unlocked);
+    const isIlluminated = c.id === 'auntie' && isUnlocked;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `cast-card${isUnlocked ? '' : ' locked'}`;
+    btn.className = `cast-card${isUnlocked ? '' : ' locked'}${isIlluminated ? ' illuminated' : ''}`;
     btn.setAttribute('aria-pressed', activeCastId === c.id ? 'true' : 'false');
     btn.innerHTML = isUnlocked
       ? `<span class="avatar-chip"><img src="../assets/avatars/avatar-frame.svg" alt="" width="40" height="40"><span class="avatar-letter">${c.letter}</span></span>
-         <span class="cast-meta"><span class="cast-name">${c.name}</span><span class="cast-status">Open</span></span>`
+         <span class="cast-meta"><span class="cast-name">${c.name}</span><span class="cast-status">${isIlluminated ? 'Stall Open' : 'Open'}</span></span>`
       : `<span class="avatar-chip"><img src="${c.lockedImg}" alt="" width="40" height="40"></span>
          <span class="cast-meta"><span class="cast-name">${c.name}</span><span class="cast-status">Locked</span></span>`;
     btn.addEventListener('click', () => {
@@ -265,11 +314,21 @@ function renderHub() {
     grid.appendChild(btn);
   }
 
+  const bubbleActions = $('hub-bubble-actions');
+  if (bubbleActions) {
+    bubbleActions.hidden = !(auntieOpen && activeCastId === 'auntie');
+  }
+
   $('stat-tier').textContent = state.placementResult
     ? `${state.placementResult.tier} (${state.placementResult.listeningScore}%)`
     : 'Not taken';
-  const totalTurns = datasets.chapter1Data.dialogue.length;
-  $('stat-ch1').textContent = `${ch1DoneTurns.size} / ${totalTurns} turns`;
+  const ch1Total = datasets.chapter1Data.dialogue.length;
+  $('stat-ch1').textContent = `${doneTurnsByChapter.ch1.size} / ${ch1Total} turns`;
+  const ch2Total = datasets.chapter2Data.dialogue.length;
+  const statCh2 = $('stat-ch2');
+  if (statCh2) {
+    statCh2.textContent = auntieOpen ? `${doneTurnsByChapter.ch2.size} / ${ch2Total} turns` : 'Locked';
+  }
   const due = getDueReviews(state.profile, { limit: 10 });
   $('stat-due').textContent = `${due.length} items`;
 
@@ -279,14 +338,14 @@ function renderHub() {
       .filter(([, v]) => (v.attempts || 0) > 0)
       .map(([k, v]) => ({
         label: `Tone ${k.replace(/^T/, '')}`,
-        ema: v.ema,
+        emaAccuracy: v.emaAccuracy,
         attempts: v.attempts,
       })),
     ...Object.entries(state.profile.sandhiStats || {})
       .filter(([, v]) => (v.attempts || 0) > 0)
       .map(([k, v]) => ({
         label: `Sandhi ${k}`,
-        ema: v.ema,
+        emaAccuracy: v.emaAccuracy,
         attempts: v.attempts,
       })),
   ];
@@ -297,7 +356,7 @@ function renderHub() {
     masteryWrap.innerHTML = entries
       .slice(0, 6)
       .map((e) => {
-        const pct = Math.round((e.ema || 0) * 100);
+        const pct = Math.round((e.emaAccuracy || 0) * 100);
         return `<div class="mastery-item">
           <div class="mastery-top"><span>${e.label}</span><span>${pct}% (${e.attempts})</span></div>
           <div class="mastery-bar"><div class="mastery-fill" style="width:${pct}%"></div></div>
@@ -319,8 +378,8 @@ const STAGE_LABELS = {
   shadow_or_roleplay: 'Jump into conversation',
 };
 const UNLOCK_NAMES = {
-  auntie_lin: 'Auntie Lin',
-  uncle_chen: 'Uncle Chen',
+  auntie: 'Auntie Lin',
+  driver: 'Uncle Chen',
 };
 
 /* ==================== PLACEMENT VIEW ==================== */
@@ -416,7 +475,26 @@ function renderPlacement() {
   }
 }
 
-/* ==================== CHAPTER 1 STORY VIEW ==================== */
+/* ==================== SHARED CHAPTER STORY VIEW (Ch1 & Ch2) ==================== */
+const CHAPTER_META = {
+  ch1: {
+    dataKey: 'chapter1Data',
+    subtitle:
+      'Sit at the counter, tap any syllable to hear how its tone shifts in real speech, and answer grandma on your turn.',
+    checklistTitle: 'Chapter 1 Checklist',
+    finishLabel: 'Finish Chapter 1',
+    recapTitle: 'First Cup Served!',
+  },
+  ch2: {
+    dataKey: 'chapter2Data',
+    subtitle:
+      "Pull up a stool at Auntie Lin's snack lane, listen for 7→3, 5→7, and crisp checked-tone shifts, and order like a local.",
+    checklistTitle: 'Chapter 2 Checklist',
+    finishLabel: 'Finish Chapter 2',
+    recapTitle: 'Snack Lane Regular!',
+  },
+};
+
 function applyScaffoldingToggles(scaf) {
   if (!scaf) return;
   $('toggle-tailo').checked = Boolean(scaf.showTailoByDefault);
@@ -426,26 +504,308 @@ function applyScaffoldingToggles(scaf) {
 
 function getTargetSyllableForTurn(turn) {
   if (!turn || !Array.isArray(turn.syllables)) return null;
-  // Prefer a syllable with an active sandhi shift, otherwise Tone 2 or first non-neutral syllable
   return (
-    turn.syllables.find((s) => s.sandhiRule && s.sandhiRule !== 'final' && s.sandhiRule !== 'neutral' && s.sandhiRule !== 'pre-neutral') ||
+    turn.syllables.find(
+      (s) =>
+        s.sandhiRule &&
+        s.sandhiRule !== 'final' &&
+        s.sandhiRule !== 'neutral' &&
+        s.sandhiRule !== 'pre-neutral'
+    ) ||
     turn.syllables.find((s) => s.surfaceTone === 2) ||
     turn.syllables[0]
   );
 }
 
-function renderChapter1() {
-  const dialogue = datasets.chapter1Data.dialogue;
-  const turn = dialogue[ch1TurnIndex];
+function getChapterDataset(chapterId) {
+  const meta = CHAPTER_META[chapterId] || CHAPTER_META.ch1;
+  return datasets[meta.dataKey];
+}
+
+function pulseProgressBar(el) {
+  if (!el) return;
+  el.classList.remove('pulse');
+  void el.offsetWidth;
+  el.classList.add('pulse');
+}
+
+function renderLockedGate() {
+  $('ch-story-layout').hidden = true;
+  $('ch-backflow-panel').hidden = true;
+  $('ch-recap-panel').hidden = true;
+  $('ch-toggles').hidden = true;
+  $('ch-locked-panel').hidden = false;
+
+  const ch1 = state.profile.chapters?.ch1 || {};
+  const ch1Ok = ch1.status === 'completed' && (ch1.bestRoleplayAccuracy || 0) >= 0.7;
+  const t2 = state.profile.toneStats?.T2 || { attempts: 0, emaAccuracy: 0.5 };
+  const s21 = state.profile.sandhiStats?.['2->1'] || { attempts: 0, emaAccuracy: 0.5 };
+  const s17 = state.profile.sandhiStats?.['1->7'] || { attempts: 0, emaAccuracy: 0.5 };
+
+  const criteria = [
+    {
+      label: 'Complete Chapter 1 (≥70% accuracy)',
+      met: ch1Ok,
+      status: ch1Ok ? 'Done' : ch1.status === 'completed' ? `${Math.round((ch1.bestRoleplayAccuracy || 0) * 100)}%` : 'In progress',
+    },
+    {
+      label: 'Tone 2 (T2) mastery (≥2 tries, ≥65%)',
+      met: t2.attempts >= 2 && t2.emaAccuracy >= 0.65,
+      status: `${Math.round((t2.emaAccuracy || 0) * 100)}% (${t2.attempts}/2)`,
+    },
+    {
+      label: 'Sandhi 2→1 mastery (≥2 tries, ≥65%)',
+      met: s21.attempts >= 2 && s21.emaAccuracy >= 0.65,
+      status: `${Math.round((s21.emaAccuracy || 0) * 100)}% (${s21.attempts}/2)`,
+    },
+    {
+      label: 'Sandhi 1→7 mastery (≥2 tries, ≥65%)',
+      met: s17.attempts >= 2 && s17.emaAccuracy >= 0.65,
+      status: `${Math.round((s17.emaAccuracy || 0) * 100)}% (${s17.attempts}/2)`,
+    },
+  ];
+
+  const ul = $('ch2-unlock-criteria');
+  ul.innerHTML = criteria
+    .map(
+      (c) =>
+        `<li class="${c.met ? 'met' : ''}"><span>${c.met ? '✓ ' : '○ '}${c.label}</span><strong>${c.status}</strong></li>`
+    )
+    .join('');
+}
+
+function renderBackflowRetry(chapterId) {
+  const session = chapterSessionStats[chapterId];
+  const item = session.missedQueue[0];
+  if (!item) {
+    finalizeChapterCompletion(chapterId);
+    return;
+  }
+
+  $('ch-story-layout').hidden = true;
+  $('ch-locked-panel').hidden = true;
+  $('ch-recap-panel').hidden = true;
+  $('ch-toggles').hidden = true;
+  $('ch-backflow-panel').hidden = false;
+
+  const { turn, target } = item;
+  const expectedTone = target.surfaceTone;
+  const sandhiRule = target.sandhiRule && target.sandhiRule !== 'final' ? target.sandhiRule : null;
+
+  $('bf-title').textContent = `One quick retry (${session.missedQueue.length} left)`;
+  $('bf-target-word').textContent = `${target.text} — "${turn.tailo}"`;
+  $('bf-target-hint').textContent = sandhiRule
+    ? `Alone it's Tone ${target.citationTone}; here it shifts (${sandhiRule}). Which pitch contour matches?`
+    : `Final Tone ${target.citationTone} keeps its original pitch.`;
+
+  const verdict = $('bf-verdict');
+  verdict.setAttribute('data-state', 'idle');
+  $('bf-v-title').textContent = "No pressure — tap the pitch contour you'd say out loud.";
+  $('bf-v-body').textContent = 'Catching one shift now makes it stick tomorrow.';
+  const contBtn = $('bf-continue-btn');
+  contBtn.hidden = true;
+
+  const choiceTones = new Set([expectedTone, target.citationTone]);
+  for (const fallback of [1, 2, 3, 5, 7, 8]) {
+    if (choiceTones.size >= 4) break;
+    if (fallback !== 0) choiceTones.add(fallback);
+  }
+  const choicesWrap = $('bf-tone-choices');
+  choicesWrap.innerHTML = '';
+  [...choiceTones]
+    .sort((a, b) => a - b)
+    .forEach((toneNum) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = (TONE_META[toneNum] || TONE_META[7]).label;
+      btn.addEventListener('click', () => {
+        sfx.unlock();
+        choicesWrap.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
+        playToneContour(toneNum);
+        const isCorrect = toneNum === expectedTone;
+        const fb = resolveFeedback(
+          { expectedTone, actualTone: toneNum, sandhiRule, isCorrect },
+          datasets.feedbackTemplates
+        );
+        verdict.setAttribute('data-state', isCorrect ? 'good' : 'bad');
+        $('bf-v-title').textContent = fb.title;
+        $('bf-v-body').textContent = `${fb.body} (${fb.cue})`;
+        sfx.play(isCorrect ? 'sfx_tone_correct' : 'sfx_gentle_nudge');
+
+        const res = recordAttempt(state.profile, {
+          itemId: `${turn.id}_${target.text}`,
+          targetType: sandhiRule ? 'sandhi' : 'tone',
+          targetKey: sandhiRule || `T${expectedTone}`,
+          isCorrect,
+          chapterId,
+        });
+        state.profile = res.profile;
+        if (isCorrect) {
+          addPearls(2);
+          session.pearls += 2;
+        }
+        saveState();
+        contBtn.hidden = false;
+        contBtn.textContent = session.missedQueue.length > 1 ? 'Next retry' : 'See chapter recap';
+        contBtn.onclick = () => {
+          session.missedQueue.shift();
+          sfx.play('sfx_tap_wood');
+          renderBackflowRetry(chapterId);
+        };
+      });
+      choicesWrap.appendChild(btn);
+    });
+}
+
+function finalizeChapterCompletion(chapterId) {
+  const session = chapterSessionStats[chapterId];
+  const accuracy =
+    session.attempts > 0 ? Math.max(0.7, Math.min(1, session.correct / session.attempts)) : 0.85;
+
+  const chData = getChapterDataset(chapterId);
+  const lastTurn = chData.dialogue[chData.dialogue.length - 1];
+  const lastTarget = getTargetSyllableForTurn(lastTurn);
+  const lastSandhi =
+    lastTarget?.sandhiRule && lastTarget.sandhiRule !== 'final' ? lastTarget.sandhiRule : null;
+
+  const prevUnlocked = new Set(
+    Object.entries(state.profile.unlocks || {})
+      .filter(([, u]) => u?.unlocked)
+      .map(([k]) => k)
+  );
+
+  const rec = recordAttempt(state.profile, {
+    itemId: `${lastTurn.id}_complete`,
+    targetKey: lastSandhi || `T${lastTarget?.surfaceTone || 2}`,
+    isCorrect: true,
+    chapterId,
+    chapterCompleted: true,
+    roleplayAccuracy: accuracy,
+  });
+  state.profile = ensureProfileChapters(rec.profile);
+
+  const unlockCheck = evaluateUnlocks(state.profile);
+  state.profile = {
+    ...state.profile,
+    unlocks: unlockCheck.unlocks,
+  };
+
+  const newlyUnlocked = Object.entries(state.profile.unlocks)
+    .filter(([k, u]) => u?.unlocked && !prevUnlocked.has(k))
+    .map(([k]) => k);
+
+  saveState();
+  sfx.play('sfx_unlock_chime');
+  renderChapterRecap(chapterId, accuracy, newlyUnlocked);
+}
+
+function renderChapterRecap(chapterId, accuracy, newlyUnlocked) {
+  const meta = CHAPTER_META[chapterId] || CHAPTER_META.ch1;
+  const chData = getChapterDataset(chapterId);
+  const session = chapterSessionStats[chapterId];
+
+  $('ch-story-layout').hidden = true;
+  $('ch-locked-panel').hidden = true;
+  $('ch-backflow-panel').hidden = true;
+  $('ch-toggles').hidden = true;
+  $('ch-recap-panel').hidden = false;
+
+  $('recap-kicker').textContent = `${chData.titleEn} · Complete`;
+  $('recap-title').textContent = meta.recapTitle;
+  $('recap-summary').textContent =
+    chapterId === 'ch1'
+      ? 'Nice work at Bobamama\'s counter! Your tone shifts are already sounding warmer.'
+      : 'Auntie Lin loved chatting with you! Your 7→3, Tone 5, and checked-tone shifts are coming together.';
+
+  const pct = Math.round(accuracy * 100);
+  $('recap-metrics').innerHTML = `
+    <div class="scaf-item"><span>Session accuracy</span><strong>${pct}%</strong></div>
+    <div class="scaf-item"><span>Pearls earned</span><strong>+${Math.max(session.pearls, 3)} pearls</strong></div>
+    <div class="scaf-item"><span>Lines practiced</span><strong>${doneTurnsByChapter[chapterId].size} / ${chData.dialogue.length}</strong></div>
+    <div class="scaf-item"><span>Open neighbors</span><strong>${
+      2 + (state.profile.unlocks?.auntie?.unlocked ? 1 : 0) + (state.profile.unlocks?.driver?.unlocked ? 1 : 0)
+    } / 4</strong></div>
+  `;
+
+  const banner = $('recap-unlock-banner');
+  const primaryBtn = $('recap-primary-btn');
+  if (newlyUnlocked.length > 0) {
+    const names = newlyUnlocked.map((k) => UNLOCK_NAMES[k] || k).join(', ');
+    banner.hidden = false;
+    $('recap-unlock-title').textContent = `New stall lit up: ${names}!`;
+    $('recap-unlock-body').textContent = newlyUnlocked.includes('auntie')
+      ? "Auntie Lin's snack lane next door is now open — pull up a stool for Chapter 2!"
+      : 'Uncle Chen just rolled up on his scooter! Check the Shop Hub to say hi.';
+    showToast(`New stall neighbor unlocked: ${names}!`);
+  } else {
+    banner.hidden = true;
+  }
+
+  if (chapterId === 'ch1' && state.profile.unlocks?.auntie?.unlocked) {
+    primaryBtn.textContent = "Play Chapter 2 · Auntie Lin's Stall →";
+    primaryBtn.onclick = () => {
+      sfx.play('sfx_cup_clink');
+      setView('chapter2');
+    };
+  } else {
+    primaryBtn.textContent = 'Back to Shop Hub';
+    primaryBtn.onclick = () => {
+      sfx.play('sfx_tap_wood');
+      setView('hub');
+    };
+  }
+
+  $('recap-replay-btn').onclick = () => {
+    chapterTurnIndex[chapterId] = 0;
+    chapterSessionStats[chapterId] = { attempts: 0, correct: 0, pearls: 0, missedQueue: [] };
+    sfx.play('sfx_tap_wood');
+    renderChapter(chapterId);
+  };
+}
+
+function renderChapter(chapterId) {
+  activeChapterId = chapterId;
+  const meta = CHAPTER_META[chapterId] || CHAPTER_META.ch1;
+  const chData = getChapterDataset(chapterId);
+  $('ch1-title').textContent = chData.titleEn;
+  $('ch1-subtitle').textContent = meta.subtitle;
+  $('ch-checklist-title').textContent = meta.checklistTitle;
+
+  if (chapterId === 'ch2' && !state.profile.unlocks?.auntie?.unlocked) {
+    renderLockedGate();
+    return;
+  }
+
+  $('ch-locked-panel').hidden = true;
+  $('ch-backflow-panel').hidden = true;
+  $('ch-recap-panel').hidden = true;
+  $('ch-toggles').hidden = false;
+  $('ch-story-layout').hidden = false;
+
+  const dialogue = chData.dialogue;
+  const turnIdx = chapterTurnIndex[chapterId] || 0;
+  const turn = dialogue[turnIdx];
+  const doneSet = doneTurnsByChapter[chapterId];
+  const session = chapterSessionStats[chapterId];
+
   const showTailo = $('toggle-tailo').checked;
   const showSandhi = $('toggle-sandhi').checked;
   const showHanzi = $('toggle-hanzi').checked;
 
   $('ch1-turn-badge').textContent = `Turn ${turn.turn} / ${dialogue.length}`;
-  $('ch1-progress-fill').style.width = `${Math.round((turn.turn / dialogue.length) * 100)}%`;
+  const fillEl = $('ch1-progress-fill');
+  fillEl.style.width = `${Math.round((turn.turn / dialogue.length) * 100)}%`;
+  pulseProgressBar(fillEl);
 
-  const letterMap = { grandma: 'B', aming: 'A', learner: 'Y' };
-  const roleMap = { grandma: 'Stall owner', aming: 'Regular customer', learner: 'Your turn to speak' };
+  const letterMap = { grandma: 'B', auntie: 'L', aming: 'A', learner: 'Y' };
+  const roleMap = {
+    grandma: 'Stall owner',
+    auntie: 'Snack lane neighbor',
+    aming: 'Regular customer',
+    learner: 'Your turn to speak',
+  };
   $('ch1-avatar-letter').textContent = letterMap[turn.speaker] || 'B';
   $('ch1-speaker-name').textContent = turn.speakerName;
   $('ch1-speaker-role').textContent = roleMap[turn.speaker] || '';
@@ -460,7 +820,6 @@ function renderChapter1() {
     playSyllableSequence(turn.syllables);
   };
 
-  // Syllable breakdown pills verified via sandhi engine
   const sylWrap = $('ch1-syllables');
   sylWrap.innerHTML = '';
   for (const syl of turn.syllables) {
@@ -488,7 +847,6 @@ function renderChapter1() {
     sylWrap.appendChild(pill);
   }
 
-  // Interactive tone drill on learner turns
   const drillEl = $('ch1-drill');
   if (turn.speaker === 'learner') {
     drillEl.hidden = false;
@@ -508,92 +866,108 @@ function renderChapter1() {
 
     const verdict = $('ch1-verdict');
     verdict.setAttribute('data-state', 'idle');
-    $('ch1-v-title').textContent = 'Pick the pitch contour Bobamama expects.';
+    $('ch1-v-title').textContent =
+      chapterId === 'ch2'
+        ? 'Pick the pitch contour Auntie Lin expects.'
+        : 'Pick the pitch contour Bobamama expects.';
     $('ch1-v-body').textContent = 'Tap any option to hear the contour and get instant feedback.';
 
-    // Build 3-4 distinct tone choices always including expectedTone and citationTone
     const choiceTones = new Set([expectedTone, target.citationTone]);
-    for (const fallback of [1, 2, 5, 7, 3]) {
+    for (const fallback of [1, 2, 3, 5, 7, 8]) {
       if (choiceTones.size >= 4) break;
       if (fallback !== 0) choiceTones.add(fallback);
     }
     const choicesWrap = $('ch1-tone-choices');
     choicesWrap.innerHTML = '';
-    [...choiceTones].sort((a, b) => a - b).forEach((toneNum) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chip';
-      btn.setAttribute('aria-pressed', 'false');
-      btn.textContent = (TONE_META[toneNum] || TONE_META[7]).label;
-      btn.addEventListener('click', () => {
-        sfx.unlock();
-        choicesWrap.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
-        playToneContour(toneNum);
-        tryPath.setAttribute('d', (TONE_META[toneNum] || TONE_META[7]).path);
-        tryPath.style.opacity = '1';
+    [...choiceTones]
+      .sort((a, b) => a - b)
+      .forEach((toneNum) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = (TONE_META[toneNum] || TONE_META[7]).label;
+        btn.addEventListener('click', () => {
+          sfx.unlock();
+          choicesWrap
+            .querySelectorAll('.chip')
+            .forEach((c) => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
+          playToneContour(toneNum);
+          tryPath.setAttribute('d', (TONE_META[toneNum] || TONE_META[7]).path);
+          tryPath.style.opacity = '1';
 
-        const isCorrect = toneNum === expectedTone;
-        const fb = resolveFeedback(
-          {
-            expectedTone,
-            actualTone: toneNum,
-            sandhiRule,
+          const isCorrect = toneNum === expectedTone;
+          const fb = resolveFeedback(
+            {
+              expectedTone,
+              actualTone: toneNum,
+              sandhiRule,
+              isCorrect,
+            },
+            datasets.feedbackTemplates
+          );
+
+          verdict.setAttribute('data-state', isCorrect ? 'good' : 'bad');
+          $('ch1-v-title').textContent = fb.title;
+          $('ch1-v-body').textContent = `${fb.body} (${fb.cue})`;
+
+          sfx.play(isCorrect ? 'sfx_tone_correct' : 'sfx_gentle_nudge');
+
+          session.attempts += 1;
+          if (isCorrect) {
+            session.correct += 1;
+          } else if (
+            session.missedQueue.length < 2 &&
+            !session.missedQueue.some((m) => m.turn.id === turn.id)
+          ) {
+            session.missedQueue.push({ turn, target });
+          }
+
+          const res = recordAttempt(state.profile, {
+            itemId: `${turn.id}_${target.text}`,
+            targetType: sandhiRule ? 'sandhi' : 'tone',
+            targetKey: sandhiRule || `T${expectedTone}`,
             isCorrect,
-          },
-          datasets.feedbackTemplates
-        );
-
-        verdict.setAttribute('data-state', isCorrect ? 'good' : 'bad');
-        $('ch1-v-title').textContent = fb.title;
-        $('ch1-v-body').textContent = `${fb.body} (${fb.cue})`;
-
-        sfx.play(isCorrect ? 'sfx_tone_correct' : 'sfx_gentle_nudge');
-
-        const isFinalTurn = ch1TurnIndex === dialogue.length - 1;
-        const res = recordAttempt(state.profile, {
-          itemId: `${turn.id}_${target.text}`,
-          targetType: sandhiRule ? 'sandhi' : 'tone',
-          targetKey: sandhiRule || `T${expectedTone}`,
-          isCorrect,
-          chapterId: 'ch1',
-          chapterCompleted: isFinalTurn && isCorrect,
-          roleplayAccuracy: isFinalTurn && isCorrect ? 0.85 : undefined,
+            chapterId,
+          });
+          state.profile = ensureProfileChapters(res.profile);
+          if (isCorrect) {
+            doneSet.add(turn.id);
+            addPearls(3);
+            session.pearls += 3;
+          }
+          if (res.unlockedNow && res.unlockedNow.length > 0) {
+            sfx.play('sfx_unlock_chime');
+            const prettyNames = res.unlockedNow.map((k) => UNLOCK_NAMES[k] || k).join(', ');
+            showToast(`New stall neighbor unlocked: ${prettyNames}!`);
+          }
+          saveState();
+          renderChecklist(chapterId);
         });
-        state.profile = res.profile;
-        if (isCorrect) {
-          ch1DoneTurns.add(turn.id);
-          addPearls(3);
-        }
-        if (res.unlockedNow && res.unlockedNow.length > 0) {
-          sfx.play('sfx_unlock_chime');
-          const prettyNames = res.unlockedNow.map((k) => UNLOCK_NAMES[k] || k).join(', ');
-          showToast(`New stall neighbor unlocked: ${prettyNames}!`);
-        }
-        saveState();
-        renderChecklist();
+        choicesWrap.appendChild(btn);
       });
-      choicesWrap.appendChild(btn);
-    });
   } else {
     drillEl.hidden = true;
-    ch1DoneTurns.add(turn.id);
+    doneSet.add(turn.id);
     saveState();
   }
 
-  $('ch1-prev-btn').disabled = ch1TurnIndex === 0;
-  $('ch1-next-btn').textContent =
-    ch1TurnIndex === dialogue.length - 1 ? 'Finish Chapter 1' : 'Next line';
+  $('ch1-prev-btn').disabled = turnIdx === 0;
+  $('ch1-next-btn').textContent = turnIdx === dialogue.length - 1 ? meta.finishLabel : 'Next line';
 
-  renderChecklist();
+  renderChecklist(chapterId);
 }
 
-function renderChecklist() {
+function renderChecklist(chapterId = activeChapterId) {
+  const chData = getChapterDataset(chapterId);
+  const doneSet = doneTurnsByChapter[chapterId];
+  const currentIdx = chapterTurnIndex[chapterId] || 0;
   const ul = $('ch1-checklist');
   ul.innerHTML = '';
-  datasets.chapter1Data.dialogue.forEach((t, i) => {
+  chData.dialogue.forEach((t, i) => {
     const li = document.createElement('li');
-    const isDone = ch1DoneTurns.has(t.id);
-    const isCurrent = i === ch1TurnIndex;
+    const isDone = doneSet.has(t.id);
+    const isCurrent = i === currentIdx;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `check-btn${isCurrent ? ' active' : isDone ? ' done' : ''}`;
@@ -601,8 +975,8 @@ function renderChecklist() {
     btn.addEventListener('click', () => {
       sfx.unlock();
       sfx.play('sfx_tap_wood');
-      ch1TurnIndex = i;
-      renderChapter1();
+      chapterTurnIndex[chapterId] = i;
+      renderChapter(chapterId);
     });
     li.appendChild(btn);
     ul.appendChild(li);
@@ -655,6 +1029,34 @@ const LAB_PHRASES = [
       { text: 'tsin', citationTone: 1 },
       { text: 'hó', citationTone: 2 },
       { text: 'lim', citationTone: 1 },
+    ],
+  },
+  {
+    title: 'Lîm a-î ê ô-á-tsian',
+    gloss: "Auntie Lin's oyster omelet (Ch2 · Compare Tone 5 Lîm/ê/ô: General 5→7 vs Northern 5→3)",
+    syllables: [
+      { text: 'Lîm', citationTone: 5 },
+      { text: 'a', citationTone: 1 },
+      { text: 'î', citationTone: 5, position: 'final' },
+      { text: 'ê', citationTone: 5 },
+      { text: 'ô', citationTone: 5 },
+      { text: 'á', citationTone: 2 },
+      { text: 'tsian', citationTone: 1 },
+    ],
+  },
+  {
+    title: 'Tsiok hó-tsia̍h! Tāu-hue kap tshàu-tāu-hū',
+    gloss: 'Super delicious! Tofu pudding and stinky tofu (Ch2 · 4p→8, 7→3, 3→2)',
+    syllables: [
+      { text: 'Tsiok', citationTone: 4, coda: 'k' },
+      { text: 'hó', citationTone: 2 },
+      { text: 'tsia̍h', citationTone: 8, coda: 'h', position: 'final' },
+      { text: 'Tāu', citationTone: 7 },
+      { text: 'hue', citationTone: 1, position: 'final' },
+      { text: 'kap', citationTone: 4, coda: 'p' },
+      { text: 'tshàu', citationTone: 3 },
+      { text: 'tāu', citationTone: 7 },
+      { text: 'hū', citationTone: 7 },
     ],
   },
 ];
@@ -711,16 +1113,21 @@ function renderLab() {
 
 /* ==================== BOOTSTRAP ==================== */
 async function init() {
-  const [sandhiRules, placementData, chapter1Data, feedbackTemplates] = await Promise.all([
-    fetch('./learning/data/sandhi-rules.json').then((r) => r.json()),
-    fetch('./learning/data/placement-v1.json').then((r) => r.json()),
-    fetch('./learning/data/chapter1-boba-shop.json').then((r) => r.json()),
-    fetch('./learning/data/feedback-templates.json').then((r) => r.json()),
-  ]);
+  const [sandhiRules, placementData, chapter1Data, chapter2Data, feedbackTemplates] =
+    await Promise.all([
+      fetch('./learning/data/sandhi-rules.json').then((r) => r.json()),
+      fetch('./learning/data/placement-v1.json').then((r) => r.json()),
+      fetch('./learning/data/chapter1-boba-shop.json').then((r) => r.json()),
+      fetch('./learning/data/chapter2-snack-lane.json').then((r) => r.json()),
+      fetch('./learning/data/feedback-templates.json').then((r) => r.json()),
+    ]);
 
-  datasets = { sandhiRules, placementData, chapter1Data, feedbackTemplates };
+  datasets = { sandhiRules, placementData, chapter1Data, chapter2Data, feedbackTemplates };
   state = loadState();
-  ch1DoneTurns = new Set(state.completedTurns || []);
+  doneTurnsByChapter = {
+    ch1: new Set(state.completedTurnsByChapter?.ch1 || []),
+    ch2: new Set(state.completedTurnsByChapter?.ch2 || []),
+  };
 
   if (state.placementResult?.scaffolding) {
     applyScaffoldingToggles(state.placementResult.scaffolding);
@@ -746,14 +1153,40 @@ async function init() {
     sfx.play('sfx_cup_clink');
     setView('chapter1');
   });
+  $('btn-start-ch2')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_cup_clink');
+    setView('chapter2');
+  });
+  $('hub-ch2-cta')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_cup_clink');
+    setView('chapter2');
+  });
   $('btn-reset-progress').addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY);
-    ch1TurnIndex = 0;
-    ch1DoneTurns = new Set();
+    chapterTurnIndex = { ch1: 0, ch2: 0 };
+    doneTurnsByChapter = { ch1: new Set(), ch2: new Set() };
+    chapterSessionStats = {
+      ch1: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
+      ch2: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
+    };
     state = loadState();
     sfx.play('sfx_tap_wood');
     showToast('Progress reset. Welcome back to the stall!');
     renderHub();
+  });
+
+  // Locked gate actions
+  $('btn-locked-go-ch1')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_cup_clink');
+    setView('chapter1');
+  });
+  $('btn-locked-go-hub')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_tap_wood');
+    setView('hub');
   });
 
   // Placement actions
@@ -768,30 +1201,29 @@ async function init() {
     renderPlacement();
   });
 
-  // Chapter 1 controls
+  // Shared chapter controls
   ['toggle-tailo', 'toggle-sandhi', 'toggle-hanzi'].forEach((id) => {
-    $(id).addEventListener('change', () => renderChapter1());
+    $(id).addEventListener('change', () => renderChapter(activeChapterId));
   });
   $('ch1-prev-btn').addEventListener('click', () => {
-    if (ch1TurnIndex > 0) {
-      ch1TurnIndex -= 1;
+    if ((chapterTurnIndex[activeChapterId] || 0) > 0) {
+      chapterTurnIndex[activeChapterId] -= 1;
       sfx.play('sfx_tap_wood');
-      renderChapter1();
+      renderChapter(activeChapterId);
     }
   });
   $('ch1-next-btn').addEventListener('click', () => {
-    const maxIdx = datasets.chapter1Data.dialogue.length - 1;
-    if (ch1TurnIndex < maxIdx) {
-      ch1TurnIndex += 1;
+    const chData = getChapterDataset(activeChapterId);
+    const maxIdx = chData.dialogue.length - 1;
+    if ((chapterTurnIndex[activeChapterId] || 0) < maxIdx) {
+      chapterTurnIndex[activeChapterId] += 1;
       sfx.play('sfx_tap_wood');
-      renderChapter1();
+      renderChapter(activeChapterId);
+    } else if (chapterSessionStats[activeChapterId].missedQueue.length > 0) {
+      sfx.play('sfx_tap_wood');
+      renderBackflowRetry(activeChapterId);
     } else {
-      const unlockCheck = evaluateUnlocks(state.profile);
-      state.profile = unlockCheck.profile;
-      saveState();
-      sfx.play('sfx_unlock_chime');
-      showToast('Chapter 1 complete! Check your Tone Notebook at the Shop Hub.');
-      setView('hub');
+      finalizeChapterCompletion(activeChapterId);
     }
   });
 

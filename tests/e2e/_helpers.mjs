@@ -1070,8 +1070,8 @@ export function configureProfileForUnlockBoundary(
   // Chapter 1 completion & roleplay accuracy
   const chapterStatus = chapter1Completed ? 'completed' : 'in_progress';
   if (p.chapters && typeof p.chapters === 'object') {
-    const chKeys = Object.keys(p.chapters);
-    const targetKeys = chKeys.length > 0 ? chKeys : ['chapter1'];
+    const ch1Keys = Object.keys(p.chapters).filter((k) => k === 'ch1' || k === 'chapter1');
+    const targetKeys = ch1Keys.length > 0 ? ch1Keys : ['ch1'];
     for (const chKey of targetKeys) {
       const chObj = p.chapters[chKey] || (p.chapters[chKey] = {});
       chObj.status = chapterStatus;

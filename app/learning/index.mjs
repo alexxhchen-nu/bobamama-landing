@@ -6,6 +6,7 @@
 import sandhiRules from './data/sandhi-rules.json' with { type: 'json' };
 import placementData from './data/placement-v1.json' with { type: 'json' };
 import chapter1Data from './data/chapter1-boba-shop.json' with { type: 'json' };
+import chapter2Data from './data/chapter2-snack-lane.json' with { type: 'json' };
 import feedbackTemplates from './data/feedback-templates.json' with { type: 'json' };
 
 export { getSurfaceTone, validateSurfaceTone, analyzePhrase } from './engine/sandhi.mjs';
@@ -23,7 +24,7 @@ export {
   evaluateUnlocks,
 } from './engine/progress.mjs';
 
-export { sandhiRules, placementData, chapter1Data, feedbackTemplates };
+export { sandhiRules, placementData, chapter1Data, chapter2Data, feedbackTemplates };
 
 /**
  * Return all canonical learning datasets as a single bundle.
@@ -33,6 +34,7 @@ export function loadLearningData() {
     sandhiRules,
     placementData,
     chapter1Data,
+    chapter2Data,
     feedbackTemplates,
   };
 }

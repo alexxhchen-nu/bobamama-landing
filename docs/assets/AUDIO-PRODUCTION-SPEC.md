@@ -118,3 +118,11 @@
 | **`sfx_tone_correct`** | 声调正确暖木琴 | 柔和两音上行五度木琴/铃音（`C5 523.25 Hz → G5 783.99 Hz`，三角波+正弦叠层） | 声调或变调判断/跟读正确（`feedback-templates.json`: `SUCCESS_CLEAN`） |
 | **`sfx_gentle_nudge`** | 温和低木双敲提醒 | 低沉柔和闷木双轻敲（`180 Hz → 155 Hz`，低通柔和包络），绝非游戏报错蜂鸣 | 所有阿嬤非羞辱纠音提醒（`feedback-templates.json` 全部纠错模板） |
 | **`sfx_unlock_chime`** | 新角色解锁和弦风铃 | 温暖柔和四音上行大调分解和弦（`C5 → E5 → G5 → C6` 柔美钟琴/木琴） | 解锁 Auntie Lin / Uncle Chen、完成第 1 章大里程碑 |
+
+---
+
+## 补充：第 2 章（林阿姨的小吃巷）棚录清单（Tier 3 `external_required`）
+
+- **对话音频（9 条）**：`aud_ch2_dlg_01` 至 `aud_ch2_dlg_09`（对应 `app/learning/data/chapter2-snack-lane.json`，详见 `docs/learning/04-chapter2-auntie-lin.md`）。
+- **核心词汇音频（8 条）**：`aud_ch2_voc_limai`、`aud_ch2_voc_tauhue`、`aud_ch2_voc_tshautauhu`、`aud_ch2_voc_oatsian`、`aud_ch2_voc_titsiatsiah`、`aud_ch2_voc_pautngkhi`、`aud_ch2_voc_banbantsiah`、`aud_ch2_voc_tsiokhotsiah`。
+- **交付规格**：与第 1 章一致（48kHz / 24-bit 母带，输出 OGG + MP3，响度 -16 LUFS，未棚录前在 `assets/asset-manifest.json` 诚实保持 `external_required`）。

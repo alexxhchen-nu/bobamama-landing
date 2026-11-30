@@ -1234,6 +1234,258 @@
       "category": "audio_sfx",
       "files": [{ "path": "assets/audio/sfx-engine.js", "format": "js" }],
       "notes": "Procedural Web Audio SFX: cozy 4-note rising arpeggio unlock chime."
+    },
+    {
+      "id": "ch2_scene",
+      "featureId": "A-08",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "scene",
+      "files": [
+        { "path": "assets/scenes/ch2_snack_lane.webp", "format": "webp", "width": 1600, "height": 900 },
+        { "path": "assets/scenes/ch2_snack_lane.jpg", "format": "jpg", "width": 1600, "height": 900 }
+      ],
+      "dependencies": ["doc_art_bible"],
+      "notes": "External illustrator deliverable: Chapter 2 Auntie Lin's Snack Lane scene (1600x900)."
+    },
+    {
+      "id": "aud_ch2_dlg_01",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_01.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_01.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 1 (Auntie Lin): Lâi-tsē--lah! Lîm a-î tsia ū sio tāu-hue!"
+    },
+    {
+      "id": "aud_ch2_dlg_02",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_02.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_02.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 2 (Learner model): Lîm a-î hó! Guá tú-tsiah lim ling-tê."
+    },
+    {
+      "id": "aud_ch2_dlg_03",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_03.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_03.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 3 (Auntie Lin): Lí beh tsia̍h tāu-hue á-sī ô-á-tsian?"
+    },
+    {
+      "id": "aud_ch2_dlg_04",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_04.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_04.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 4 (A-Ming): A-î ê tāu-hue kap tshàu-tāu-hū tsiok hó-tsia̍h--ooh!"
+    },
+    {
+      "id": "aud_ch2_dlg_05",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_05.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_05.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 5 (Learner model): Guá beh tsi̍t uánn tāu-hue, mài siunn tinn."
+    },
+    {
+      "id": "aud_ch2_dlg_06",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_06.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_06.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 6 (Auntie Lin): Beh tī tsia tsia̍h, á-sī pau--tńg-khì?"
+    },
+    {
+      "id": "aud_ch2_dlg_07",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_07.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_07.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 7 (Learner model): Tī tsia tsia̍h! Koh beh tsi̍t puânn tshàu-tāu-hū."
+    },
+    {
+      "id": "aud_ch2_dlg_08",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_08.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_08.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 8 (Auntie Lin): Lâi--ah! Tsuân-pōo hó--ah, bān-bān tsia̍h!"
+    },
+    {
+      "id": "aud_ch2_dlg_09",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_dlg_09.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_dlg_09.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Turn 9 (Learner model): Tsiok hó-tsia̍h! To-siā Lîm a-î!"
+    },
+    {
+      "id": "aud_ch2_voc_limai",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_voc_limai.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_voc_limai.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Vocab: Lîm a-î (林阿姨)."
+    },
+    {
+      "id": "aud_ch2_voc_tauhue",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_voc_tauhue.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_voc_tauhue.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Vocab: tāu-hue (豆花)."
+    },
+    {
+      "id": "aud_ch2_voc_tshautauhu",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_voc_tshautauhu.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_voc_tshautauhu.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Vocab: tshàu-tāu-hū (臭豆腐)."
+    },
+    {
+      "id": "aud_ch2_voc_oatsian",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_voc_oatsian.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_voc_oatsian.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Vocab: ô-á-tsian (蚵仔煎)."
+    },
+    {
+      "id": "aud_ch2_voc_titsiatsiah",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_voc_titsiatsiah.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_voc_titsiatsiah.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Vocab: tī tsia tsia̍h (佇遮食)."
+    },
+    {
+      "id": "aud_ch2_voc_pautngkhi",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_voc_pautngkhi.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_voc_pautngkhi.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Vocab: pau--tńg-khì (包轉去)."
+    },
+    {
+      "id": "aud_ch2_voc_banbantsiah",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_voc_banbantsiah.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_voc_banbantsiah.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Vocab: bān-bān tsia̍h (慢慢食)."
+    },
+    {
+      "id": "aud_ch2_voc_tsiokhotsiah",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch2_voc_tsiokhotsiah.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch2_voc_tsiokhotsiah.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 2 Vocab: tsiok hó-tsia̍h (足好食)."
     }
   ]
 }

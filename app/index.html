@@ -26,6 +26,7 @@
       <button type="button" class="nav-tab" data-view="hub" aria-current="page">Shop Hub</button>
       <button type="button" class="nav-tab" data-view="placement">Placement</button>
       <button type="button" class="nav-tab" data-view="chapter1">Chapter 1</button>
+      <button type="button" class="nav-tab" data-view="chapter2">Chapter 2</button>
       <button type="button" class="nav-tab" data-view="lab">Sandhi Lab</button>
     </nav>
 
@@ -48,10 +49,11 @@
     <div class="hub-hero">
       <div class="hub-copy">
         <h1>Welcome back to grandma's stall</h1>
-        <p class="lede">Start with a 2-minute ear check, or pull up a stool for Chapter 1 and order your first cup of pearl milk tea in Taiwanese.</p>
+        <p class="lede">Start with a 2-minute ear check, pull up a stool for Chapter 1, or unlock Auntie Lin's snack lane next door.</p>
         <div class="action-row">
           <button type="button" class="btn" id="btn-start-placement">Take Heritage Ear Check</button>
           <button type="button" class="btn btn-ghost" id="btn-start-ch1">Play Chapter 1</button>
+          <button type="button" class="btn btn-ghost" id="btn-start-ch2">Chapter 2 · Snack Lane</button>
         </div>
       </div>
       <div class="hub-art-frame">
@@ -69,6 +71,9 @@
         <div class="dialogue-strip" id="hub-bubble" role="status" aria-live="polite">
           <strong id="hub-speaker">Bobamama</strong>
           <p id="hub-line">Ji̍p-lâi tsē! Come sit at the counter. Take the quick ear check or jump straight into Chapter 1.</p>
+          <div class="bubble-actions" id="hub-bubble-actions" hidden>
+            <button type="button" class="btn btn-sm" id="hub-ch2-cta">Visit Auntie Lin's Snack Lane →</button>
+          </div>
         </div>
       </article>
 
@@ -85,6 +90,10 @@
           <div class="stat-box">
             <span class="stat-label">Chapter 1</span>
             <strong class="stat-val" id="stat-ch1">0 / 9 turns</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Chapter 2</span>
+            <strong class="stat-val" id="stat-ch2">Locked</strong>
           </div>
           <div class="stat-box">
             <span class="stat-label">Ready to review</span>
@@ -152,25 +161,86 @@
     </div>
   </section>
 
-  <!-- VIEW 3: CHAPTER 1 INTERACTIVE STORY -->
-  <section class="view" id="view-chapter1" data-view-panel="chapter1" hidden>
+  <!-- VIEW 3: SHARED STORY CHAPTER PLAYER (Chapter 1 & Chapter 2) -->
+  <section class="view" id="view-chapter1" data-view-panel="chapter" hidden>
     <div class="section-head">
       <div>
         <h1 id="ch1-title">First Cup at Bobamama's Stall</h1>
         <p class="lede" id="ch1-subtitle">Sit at the counter, tap any syllable to hear how its tone shifts in real speech, and answer grandma on your turn.</p>
       </div>
-      <div class="scaffolding-toggles" role="group" aria-label="Display scaffolding">
+      <div class="scaffolding-toggles" id="ch-toggles" role="group" aria-label="Display scaffolding">
         <label class="toggle-chip"><input type="checkbox" id="toggle-tailo" checked> Tâi-lô</label>
         <label class="toggle-chip"><input type="checkbox" id="toggle-sandhi" checked> Sandhi arrows</label>
         <label class="toggle-chip"><input type="checkbox" id="toggle-hanzi"> Hanzi</label>
       </div>
     </div>
 
-    <div class="story-layout">
+    <!-- Chapter 2 Locked Gate Panel -->
+    <div class="paper-card locked-gate-card" id="ch-locked-panel" hidden>
+      <div class="locked-gate-head">
+        <img src="../assets/avatars/auntie-lin-locked.svg" alt="Auntie Lin locked silhouette" width="72" height="72">
+        <div>
+          <span class="badge-soft">Stall lantern not lit yet</span>
+          <h2>Unlock Auntie Lin's Snack Lane</h2>
+          <p class="lede">Finish Chapter 1 at Bobamama's counter and build steady tone mastery to light up Auntie Lin's stall next door.</p>
+        </div>
+      </div>
+      <ul class="unlock-criteria-list" id="ch2-unlock-criteria"></ul>
+      <div class="action-row">
+        <button type="button" class="btn" id="btn-locked-go-ch1">Practice Chapter 1</button>
+        <button type="button" class="btn btn-ghost" id="btn-locked-go-hub">Back to Shop Hub</button>
+      </div>
+    </div>
+
+    <!-- End-of-Chapter Mistake Backflow Panel -->
+    <div class="wood-board backflow-card" id="ch-backflow-panel" hidden>
+      <div class="drill-header">
+        <p class="drill-kicker">Quick warm-up before wrapping up</p>
+        <h2 id="bf-title">Let's retry one tricky shift</h2>
+        <p class="drill-target" id="bf-target-word"></p>
+        <p class="drill-hint" id="bf-target-hint"></p>
+      </div>
+      <div class="tone-chips" id="bf-tone-choices" role="group" aria-label="Retry tone choices"></div>
+      <div class="verdict-box" id="bf-verdict" data-state="idle" role="status" aria-live="polite">
+        <strong id="bf-v-title">No pressure — tap the pitch contour you'd say out loud.</strong>
+        <p id="bf-v-body">Catching one shift now makes it stick tomorrow.</p>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn" id="bf-continue-btn" hidden>Continue to recap</button>
+      </div>
+    </div>
+
+    <!-- Single-Screen Cozy Recap Card -->
+    <div class="result-card recap-card" id="ch-recap-panel" hidden>
+      <div class="recap-head">
+        <span class="recap-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52">
+            <circle cx="32" cy="32" r="28" fill="#EAF2D9" stroke="#739D5B" stroke-width="3.5"/>
+            <path d="M20 33 L28 41 L45 23" fill="none" stroke="#4C673C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <span class="badge-soft" id="recap-kicker">Chapter complete</span>
+          <h2 id="recap-title">First Cup Served!</h2>
+          <p class="lede" id="recap-summary"></p>
+        </div>
+      </div>
+      <div class="scaffolding-grid" id="recap-metrics"></div>
+      <div class="dialogue-strip" id="recap-unlock-banner" hidden>
+        <strong id="recap-unlock-title">New stall lit up!</strong>
+        <p id="recap-unlock-body"></p>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn" id="recap-primary-btn">Back to Shop Hub</button>
+        <button type="button" class="btn btn-ghost" id="recap-replay-btn">Replay chapter</button>
+      </div>
+    </div>
+
+    <div class="story-layout" id="ch-story-layout">
       <div class="story-main">
         <div class="turn-bar">
-          <span class="badge-soft" id="ch1-turn-badge">Turn 1 / 8</span>
-          <div class="progress-track flex-1"><div class="progress-fill" id="ch1-progress-fill" style="width: 12.5%"></div></div>
+          <span class="badge-soft" id="ch1-turn-badge">Turn 1 / 9</span>
+          <div class="progress-track flex-1"><div class="progress-fill" id="ch1-progress-fill" style="width: 11%"></div></div>
         </div>
 
         <article class="dialogue-card" id="ch1-dialogue-card">
@@ -236,7 +306,7 @@
       <aside class="story-aside">
         <div class="paper-card">
           <img class="aside-art" src="../assets/bobamama-shop-hero.jpg" alt="Bobamama's alley pearl milk tea stall in watercolor" width="1280" height="720">
-          <h3>Chapter 1 Checklist</h3>
+          <h3 id="ch-checklist-title">Chapter 1 Checklist</h3>
           <ul class="checklist" id="ch1-checklist"></ul>
         </div>
       </aside>

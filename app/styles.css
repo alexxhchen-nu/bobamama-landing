@@ -399,3 +399,94 @@ button{font:inherit}
   .view,.hud.pop{animation:none!important}
   .btn,.chip,.cast-card,.opt-btn,.syl-pill,.lab-card,.nav-tab{transition:none!important}
 }
+
+/* === Chapter 2, Stall Illumination (Cats & Soup) & Tactile Feedback (Duolingo) === */
+.btn:active,
+.chip:active {
+  transform: translateY(2px);
+}
+
+.cast-card.illuminated {
+  border-color: #739D5B;
+  background: linear-gradient(180deg, #FFFDF7 0%, #EAF2D9 100%);
+  box-shadow: 0 3px 0 #4C673C, 0 0 0 3px rgba(177, 208, 127, 0.35);
+}
+
+.bubble-actions {
+  margin-top: 10px;
+}
+
+.locked-gate-card {
+  max-width: 720px;
+  display: grid;
+  gap: 18px;
+}
+
+.locked-gate-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.unlock-criteria-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.unlock-criteria-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #FFF9EC;
+  border: 1.5px solid rgba(122, 86, 73, 0.2);
+  font-size: 0.95rem;
+}
+
+.unlock-criteria-list li.met {
+  background: #EAF2D9;
+  border-color: #739D5B;
+  color: #3D2A22;
+}
+
+.backflow-card,
+.recap-card {
+  max-width: 740px;
+}
+
+.recap-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.recap-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes barPulse {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.16); }
+  100% { filter: brightness(1); }
+}
+
+.progress-fill.pulse {
+  animation: barPulse 420ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill.pulse {
+    animation: none;
+  }
+  .btn:active,
+  .chip:active {
+    transform: none;
+  }
+}
