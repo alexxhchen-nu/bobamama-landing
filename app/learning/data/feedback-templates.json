@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "persona": "Bobamama",
+  "language": "en",
+  "templates": {
+    "T2_to_T1": {
+      "key": "T2_to_T1",
+      "category": "citation",
+      "expectedTone": 2,
+      "actualTone": 1,
+      "sandhiRule": null,
+      "title": "Close — let it slide down!",
+      "body": "Your voice stayed high and flat like Tone 1. For 'má', start up high and let it drop like a tired sigh.",
+      "cue": "Hand sweeps high to down like a gentle sigh.",
+      "spriteId": "spr_bobamama_encourage",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "T2_to_T5": {
+      "key": "T2_to_T5",
+      "category": "citation",
+      "expectedTone": 2,
+      "actualTone": 5,
+      "sandhiRule": null,
+      "title": "Ooh, that sounded like a question!",
+      "body": "Your voice went up at the end (Tone 5). 'Má' goes the other way — start high and slide down.",
+      "cue": "Compare asking '?' with letting out a sigh.",
+      "spriteId": "spr_bobamama_tease",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "T5_to_flat": {
+      "key": "T5_to_flat",
+      "category": "citation",
+      "expectedTone": 5,
+      "actualTone": [1, 7],
+      "sandhiRule": null,
+      "title": "Lift the end of 'tê'!",
+      "body": "Almost! Tone 5 rises up like you're asking 'tea?'. Start low-mid and scoop upward.",
+      "cue": "Listen to 'tê' (Tone 5 rising) vs flat Tone 1.",
+      "spriteId": "spr_bobamama_listen",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "S_2to1_kept_2": {
+      "key": "S_2to1_kept_2",
+      "category": "sandhi",
+      "expectedTone": 1,
+      "actualTone": 2,
+      "sandhiRule": "2->1",
+      "title": "Good 'hó', now smooth it out!",
+      "body": "By itself, 'hó' falls like a sigh. Right before 'lim', it flattens out high and steady — high-flat, high-flat!",
+      "cue": "Classic Taiwanese tone shift: 2->1 stays high and level.",
+      "spriteId": "spr_bobamama_warm",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "S_3to2_kept_3": {
+      "key": "S_3to2_kept_3",
+      "category": "sandhi",
+      "expectedTone": 2,
+      "actualTone": 3,
+      "sandhiRule": "3->2",
+      "title": "Give 'mài' a little jump!",
+      "body": "When 'mài' leads a phrase, it pops up high and falls (Tone 2) before 'siunn tinn'. Try a playful 'mái!'",
+      "cue": "Compare low 'mài' alone with lifted 'mái siunn tinn'.",
+      "spriteId": "spr_bobamama_encourage",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "S_1to7_kept_1": {
+      "key": "S_1to7_kept_1",
+      "category": "sandhi",
+      "expectedTone": 7,
+      "actualTone": 1,
+      "sandhiRule": "1->7",
+      "title": "Relax the first beat!",
+      "body": "You kept 'to' up high. Drop it one gentle step to the middle so 'to-siā' glides smoothly at the same level.",
+      "cue": "Mid-flat into mid-flat — calm and even.",
+      "spriteId": "spr_bobamama_warm",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "S_4h_to_2_kept_4h": {
+      "key": "S_4h_to_2_kept_4h",
+      "category": "sandhi",
+      "expectedTone": 2,
+      "actualTone": 4,
+      "sandhiRule": "4h->2",
+      "title": "Let 'beh' flow into 'lim'!",
+      "body": "No need to stop short on 'beh'. Drop the little catch and let it slide down smoothly into 'lim'.",
+      "cue": "Release the glottal stop and glide high-falling into the next word.",
+      "spriteId": "spr_bobamama_listen",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "S_8to4_kept_8": {
+      "key": "S_8to4_kept_8",
+      "category": "sandhi",
+      "expectedTone": 4,
+      "actualTone": 8,
+      "sandhiRule": "8p->4",
+      "title": "Lower that quick tap!",
+      "body": "'Tsi̍t' starts low and quick right before 'pue'. Low tap, then high flat!",
+      "cue": "Contrast low-short tap into high-flat syllable.",
+      "spriteId": "spr_bobamama_encourage",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "PRE_NEUTRAL_shifted": {
+      "key": "PRE_NEUTRAL_shifted",
+      "category": "boundary",
+      "expectedTone": 2,
+      "actualTone": 1,
+      "sandhiRule": "pre-neutral",
+      "title": "Keep 'pá' falling before '--bē'!",
+      "body": "Because '--bē' is super light, 'pá' keeps its full sighing fall. Only '--bē' goes quiet.",
+      "cue": "Watch the '--' boundary: keep the syllable before it in citation tone.",
+      "spriteId": "spr_bobamama_tease",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "SUCCESS_CLEAN": {
+      "key": "SUCCESS_CLEAN",
+      "category": "success",
+      "expectedTone": null,
+      "actualTone": null,
+      "sandhiRule": null,
+      "title": "Tsin hó! Spot on!",
+      "body": "Listen to that tone! You sounded just like a regular at my counter.",
+      "cue": "Clean pitch match — pearls earned!",
+      "spriteId": "spr_bobamama_proud",
+      "sfxId": "sfx_tone_correct"
+    }
+  },
+  "fallback": {
+    "SANDHI_GENERIC": {
+      "key": "SANDHI_GENERIC",
+      "category": "sandhi_fallback",
+      "title": "Almost there — listen for the shift!",
+      "body": "That syllable changes pitch when it connects to the next word. Listen once more and glide right into it.",
+      "cue": "Replay the before-and-after audio pair.",
+      "spriteId": "spr_bobamama_encourage",
+      "sfxId": "sfx_gentle_nudge"
+    },
+    "TONE_GENERIC": {
+      "key": "TONE_GENERIC",
+      "category": "citation_fallback",
+      "title": "Good ear — one tiny pitch tweak!",
+      "body": "You're super close. Listen to my voice one more time and match the shape of the tone.",
+      "cue": "Follow the pitch curve and try again.",
+      "spriteId": "spr_bobamama_warm",
+      "sfxId": "sfx_gentle_nudge"
+    }
+  }
+}

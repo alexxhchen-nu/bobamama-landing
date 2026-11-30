@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img">
+  <title>Warm Teacup</title>
+  <path d="M17 12 C16 9.5 18 8 17 6" fill="none" stroke="#B98962" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M24 11 C23 8.5 25 7 24 5" fill="none" stroke="#B98962" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M34 22 L37.5 22 C40.5 22 42 24 42 26.5 C42 29.5 40 31.5 37 31.5 L33.5 31.5" fill="none" stroke="#7A5649" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M9 19 L34 19 L34 29 C34 35.5 29 40 21.5 40 C14 40 9 35.5 9 29 Z" fill="#FFF9EC" stroke="#7A5649" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 23 Q21.5 25.5 32 23" fill="none" stroke="#739D5B" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="11" y1="43" x2="32" y2="43" stroke="#7A5649" stroke-width="3" stroke-linecap="round"/>
+</svg>

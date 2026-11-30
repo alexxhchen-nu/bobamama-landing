@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bobamama.app/schemas/asset-manifest.schema.json",
+  "title": "Bobamama Master Asset Manifest Schema",
+  "description": "Validates assets/asset-manifest.json across Landing (M1), App MVP Visual/Audio/PWA (M2), and Learning Design (M3) cross-track contracts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "generatedAt", "paletteTokens", "assets"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "generatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "paletteTokens": {
+      "type": "object",
+      "minProperties": 16,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9A-Fa-f]{6}$"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/AssetEntry"
+      }
+    }
+  },
+  "$defs": {
+    "AssetFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "format"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": ["svg", "png", "jpg", "webp", "mp3", "ogg", "wav", "js", "json", "webmanifest", "md", "py"]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "AssetEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "track", "tier", "status", "category", "files", "notes"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$"
+        },
+        "featureId": {
+          "type": "string",
+          "pattern": "^A-(0[1-9]|1[0-3])$"
+        },
+        "track": {
+          "type": "string",
+          "enum": ["landing", "mvp"]
+        },
+        "tier": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["production", "vector_ready", "interim_prototype", "placeholder_1x", "external_required"]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "schema",
+            "script",
+            "pwa",
+            "icon",
+            "ui_icon",
+            "avatar",
+            "sprite",
+            "hub_layer",
+            "scene",
+            "hero",
+            "og",
+            "audio_speech",
+            "audio_sfx"
+          ]
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/AssetFile"
+          }
+        },
+        "safeZone": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -45,7 +45,7 @@ body{
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .skip{position:absolute;left:-999px;top:0;background:var(--cta);padding:8px 12px;z-index:100}
 .skip:focus{left:8px;top:8px}
 :focus-visible{outline:3px solid var(--bark-deep);outline-offset:3px;border-radius:6px}
@@ -79,6 +79,12 @@ img{max-width:100%;display:block}
   position:absolute;inset:0;
   background:
     url(assets/bobamama-shop-hero.jpg) center/cover no-repeat;
+  /* Tier 3 drop-in ready when 2560×1440 WebP/JPG lands:
+  background-image:image-set(
+    url(assets/bobamama-shop-hero-2x.webp) type("image/webp"),
+    url(assets/bobamama-shop-hero-2x.jpg) type("image/jpeg")
+  );
+  */
   transform:scale(1.02);
   animation:ken 18s var(--ease) both;
 }
@@ -112,25 +118,43 @@ img{max-width:100%;display:block}
 .shop h2,.tones h2,.heritage h2,.join h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
 
 .shop-stage{position:relative;margin:0 0 36px}
+.shop-picture{display:block}
 .shop-art{
-  width:100%;border-radius:28px 28px 18px 18px;
+  width:100%;height:auto;border-radius:28px 28px 18px 18px;
   border:4px solid var(--bark);
   box-shadow:0 10px 0 rgba(91,63,52,.2);
 }
 .cast{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .cast-btn{
   appearance:none;border:3px solid var(--bark);background:var(--foam);
-  border-radius:18px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;
-  cursor:pointer;font:inherit;color:var(--bark-deep);min-width:120px;
+  border-radius:18px;padding:8px 14px 8px 10px;
+  display:flex;align-items:center;gap:10px;text-align:left;
+  cursor:pointer;font:inherit;color:var(--bark-deep);min-width:156px;
   box-shadow:0 4px 0 rgba(91,63,52,.18);
-  transition:transform .15s var(--ease), background .15s;
+  transition:transform .12s var(--ease), box-shadow .12s var(--ease), background .15s;
 }
-.cast-btn:hover:not(.locked){transform:translateY(-2px);background:var(--leaf-pale)}
+.cast-btn:hover:not(.locked){transform:translateY(-2px);background:var(--leaf-pale);box-shadow:0 6px 0 rgba(91,63,52,.18)}
+.cast-btn:active:not(.locked){transform:translateY(3px);box-shadow:0 1px 0 rgba(91,63,52,.18)}
 .cast-btn:focus-visible{outline-offset:2px}
-.cast-btn.locked{opacity:.55;cursor:not-allowed;background:#efe6da}
-.cast-name{font-family:var(--display);font-weight:700;font-size:1.05rem}
+.cast-btn.locked{cursor:not-allowed;background:#efe6da;border-color:#9e8276}
+.cast-avatar{
+  position:relative;flex:0 0 44px;width:44px;height:44px;
+  border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--leaf-pale);pointer-events:none;
+}
+.cast-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.cast-avatar-open .cast-frame{position:absolute;inset:0;width:100%;height:100%}
+.cast-monogram{
+  position:relative;z-index:1;
+  font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1;
+  color:var(--bark-deep);
+}
+.cast-avatar-locked{background:#efe6da}
+.cast-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cast-name{font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.15}
 .cast-state{font-size:.8rem;font-weight:700;color:var(--leaf-ink)}
-.cast-btn.locked .cast-state{color:#8a6a5a}
+.cast-btn.locked .cast-state{color:#6a4e42}
 .bubble{
   margin-top:16px;background:var(--foam);border:3px solid var(--bark);
   border-radius:22px;padding:16px 18px;max-width:52ch;
@@ -254,8 +278,13 @@ img{max-width:100%;display:block}
   .brand-mark{font-size:clamp(2rem,10vw,3rem)}
   .cta-row .btn{width:100%;justify-content:center}
   .signup-row .btn{width:100%}
+  .cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cast-btn{min-width:0;width:100%;padding:8px 10px;gap:8px}
+  .cast-avatar{flex:0 0 38px;width:38px;height:38px}
+  .cast-name{font-size:.98rem}
 }
 @media (prefers-reduced-motion:reduce){
   .hero-bg,.hero-in,.hud.pop,.bubble.swap,.verdict.anim,#try-path{animation:none!important}
+  .btn,.cast-btn,#try-path{transition:none!important}
   html{scroll-behavior:auto}
 }

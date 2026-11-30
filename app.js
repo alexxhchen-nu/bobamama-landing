@@ -14,11 +14,13 @@
 
   function addPearls(n) {
     pearls += n;
-    pearlEl.textContent = String(pearls);
-    hud.classList.remove("pop");
-    if (!still()) {
-      void hud.offsetWidth;
-      hud.classList.add("pop");
+    if (pearlEl) pearlEl.textContent = String(pearls);
+    if (hud && hud.classList) {
+      hud.classList.remove("pop");
+      if (!still()) {
+        void hud.offsetWidth;
+        hud.classList.add("pop");
+      }
     }
   }
 
@@ -48,21 +50,26 @@
   var bubble = document.getElementById("bubble");
 
   function speak(key) {
-    var list = lines[key] || [];
-    var i = idx[key] || 0;
+    if (typeof key !== "string" || !Object.hasOwn(lines, key)) return;
+    var list = lines[key];
+    if (!Array.isArray(list) || list.length === 0) return;
+    var i = Object.hasOwn(idx, key) ? idx[key] : 0;
     idx[key] = (i + 1) % list.length;
-    who.textContent = names[key] || key;
-    say.textContent = list[i] || "";
-    bubble.classList.remove("swap");
-    if (!still()) {
-      void bubble.offsetWidth;
-      bubble.classList.add("swap");
+    if (who) who.textContent = Object.hasOwn(names, key) ? names[key] : key;
+    if (say) say.textContent = list[i] || "";
+    if (bubble && bubble.classList) {
+      bubble.classList.remove("swap");
+      if (!still()) {
+        void bubble.offsetWidth;
+        bubble.classList.add("swap");
+      }
     }
   }
 
   document.querySelectorAll(".cast-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-who");
+      if (typeof key !== "string" || !Object.hasOwn(lines, key)) return;
       var open = btn.getAttribute("data-open") === "true";
       if (!open) {
         speak(key);
@@ -102,25 +109,36 @@
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
       var k = c.getAttribute("data-try");
+      if (typeof k !== "string" || !Object.hasOwn(paths, k) || !Object.hasOwn(res, k)) {
+        return;
+      }
       chips.forEach(function (x) {
         x.setAttribute("aria-pressed", x === c ? "true" : "false");
       });
-      tp.setAttribute("d", paths[k]);
-      tp.style.opacity = "1";
-      tp.style.strokeDasharray = "1";
-      tp.style.strokeDashoffset = "0";
-      tp.style.animation = "none";
-      if (!still()) {
-        void tp.getBoundingClientRect();
-        tp.style.animation = "draw .9s ease-out both";
+      if (tp) {
+        tp.setAttribute("d", paths[k]);
+        tp.style.opacity = "1";
+        tp.style.strokeDasharray = "1";
+        tp.style.strokeDashoffset = "0";
+        tp.style.animation = "none";
+        if (!still()) {
+          void tp.getBoundingClientRect();
+          tp.style.animation = "draw .9s ease-out both";
+        }
       }
-      document.getElementById("v-title").textContent = res[k][0];
-      document.getElementById("v-body").textContent = res[k][1];
-      verdict.setAttribute("data-state", res[k][2]);
-      verdict.classList.remove("anim");
-      if (!still()) {
-        void verdict.offsetWidth;
-        verdict.classList.add("anim");
+      var vTitle = document.getElementById("v-title");
+      var vBody = document.getElementById("v-body");
+      if (vTitle) vTitle.textContent = res[k][0];
+      if (vBody) vBody.textContent = res[k][1];
+      if (verdict) {
+        verdict.setAttribute("data-state", res[k][2]);
+        if (verdict.classList) {
+          verdict.classList.remove("anim");
+          if (!still()) {
+            void verdict.offsetWidth;
+            verdict.classList.add("anim");
+          }
+        }
       }
       if (k === "fall") addPearls(3);
     });
@@ -129,18 +147,27 @@
   var form = document.getElementById("signup");
   var thanks = document.getElementById("thanks");
   var email = document.getElementById("email");
+  var joined = false;
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (!email.value || !email.checkValidity()) {
-      thanks.hidden = true;
-      email.focus();
-      if (email.reportValidity) email.reportValidity();
-      return;
-    }
-    thanks.hidden = false;
-    document.getElementById("thanks-msg").textContent =
-      "Saved you a seat at the stall! (Prototype: nothing was sent.)";
-    addPearls(5);
-  });
+  if (form && email) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!email.value || (typeof email.checkValidity === "function" && !email.checkValidity())) {
+        if (thanks) thanks.hidden = true;
+        if (typeof email.focus === "function") email.focus();
+        if (typeof email.reportValidity === "function") email.reportValidity();
+        return;
+      }
+      if (thanks) thanks.hidden = false;
+      var thanksMsg = document.getElementById("thanks-msg");
+      if (thanksMsg) {
+        thanksMsg.textContent =
+          "Saved you a seat at the stall! (Prototype: nothing was sent.)";
+      }
+      if (!joined) {
+        joined = true;
+        addPearls(5);
+      }
+    });
+  }
 })();

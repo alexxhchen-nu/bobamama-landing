@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="avatar-frame-title">
+  <title id="avatar-frame-title">Bobamama character avatar badge frame</title>
+  <defs>
+    <clipPath id="portrait-clip">
+      <circle cx="128" cy="124" r="106"/>
+    </clipPath>
+  </defs>
+  <!-- Hard-offset tactile shadow matching DESIGN.md Pressable/Bubble depth -->
+  <circle cx="128" cy="133" r="112" fill="#5B3F34" opacity="0.18"/>
+  <!-- Outer badge backing and 3-4px equivalent bark ink ring -->
+  <circle cx="128" cy="124" r="112" fill="#EAF2D9" stroke="#7A5649" stroke-width="10"/>
+  <!-- Subtle inner foam highlight ring -->
+  <circle cx="128" cy="124" r="102" fill="none" stroke="#FFFCF7" stroke-width="4" opacity="0.88"/>
+  <!-- Soft ceramic specular arc (top-left) -->
+  <path d="M58,86 A86,86 0 0 1 114,40" fill="none" stroke="#FFF9EC" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+  <!-- Subtle unlocked stall leaf sprout accent (top-right rim) -->
+  <g transform="translate(196,44) rotate(22)">
+    <path d="M0,18 C-14,8 -14,-10 0,-20 C14,-10 14,8 0,18 Z" fill="#739D5B" stroke="#7A5649" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0,12 L0,-10" fill="none" stroke="#FFF9EC" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

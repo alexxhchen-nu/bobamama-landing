@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img">
+  <title>Microphone Record</title>
+  <rect x="17" y="7" width="14" height="21" rx="7" fill="#FFF9EC" stroke="#7A5649" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="21" y1="15" x2="27" y2="15" stroke="#F5A3A0" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="21" y1="20" x2="27" y2="20" stroke="#B98962" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M12 22 C12 29 17.4 34 24 34 C30.6 34 36 29 36 22" fill="none" stroke="#7A5649" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="24" y1="34" x2="24" y2="41" stroke="#7A5649" stroke-width="3" stroke-linecap="round"/>
+  <line x1="17" y1="41" x2="31" y2="41" stroke="#7A5649" stroke-width="3" stroke-linecap="round"/>
+</svg>

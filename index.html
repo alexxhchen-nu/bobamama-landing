@@ -8,7 +8,16 @@
 <meta property="og:title" content="Bobamama: Learn Taiwanese in grandma's boba shop">
 <meta property="og:description" content="A cozy Taiwanese Hokkien learning world: grandma's boba shop, story chapters, unlockable chats, and real tone correction.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/bobamama-shop-hero.jpg">
+<meta property="og:image" content="assets/og-bobamama.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bobamama — Learn Taiwanese in grandma's boba shop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bobamama: Learn Taiwanese in grandma's boba shop">
+<meta name="twitter:description" content="A cozy Taiwanese Hokkien learning world: grandma's boba shop, story chapters, unlockable chats, and real tone correction.">
+<meta name="twitter:image" content="assets/og-bobamama.jpg">
+<meta name="theme-color" content="#7A5649">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
@@ -62,23 +71,51 @@
       <p class="sec-lede">Walk into the pearl milk tea stall. Unlock people. Chat in Taiwanese. Open storylines as you go. Progress systems are still simmering; the world comes first.</p>
 
       <div class="shop-stage">
-        <img class="shop-art" src="assets/bobamama-characters.jpg" alt="Grandma, a learner, and a shop cat at the boba counter" width="1280" height="720">
+        <picture class="shop-picture">
+          <!-- Tier 3 drop-in ready: uncomment when 2560×1440 production art lands
+          <source type="image/webp" srcset="assets/bobamama-characters-2x.webp 2560w" sizes="(max-width: 960px) 100vw, 960px">
+          <source type="image/jpeg" srcset="assets/bobamama-characters-2x.jpg 2560w" sizes="(max-width: 960px) 100vw, 960px">
+          -->
+          <img class="shop-art" src="assets/bobamama-characters.jpg" alt="Grandma, a learner, and a shop cat at the boba counter" width="1280" height="720" loading="lazy" decoding="async">
+        </picture>
         <div class="cast" role="group" aria-label="People you can meet in the shop">
           <button type="button" class="cast-btn" data-who="grandma" data-open="true">
-            <span class="cast-name">Bobamama</span>
-            <span class="cast-state">Open</span>
+            <span class="cast-avatar cast-avatar-open" aria-hidden="true">
+              <img class="cast-frame" src="assets/avatars/avatar-frame.svg" alt="" width="44" height="44" decoding="async">
+              <span class="cast-monogram">B</span>
+            </span>
+            <span class="cast-meta">
+              <span class="cast-name">Bobamama</span>
+              <span class="cast-state">Open</span>
+            </span>
           </button>
           <button type="button" class="cast-btn" data-who="learner" data-open="true">
-            <span class="cast-name">A-Ming</span>
-            <span class="cast-state">Open</span>
+            <span class="cast-avatar cast-avatar-open" aria-hidden="true">
+              <img class="cast-frame" src="assets/avatars/avatar-frame.svg" alt="" width="44" height="44" decoding="async">
+              <span class="cast-monogram">A</span>
+            </span>
+            <span class="cast-meta">
+              <span class="cast-name">A-Ming</span>
+              <span class="cast-state">Open</span>
+            </span>
           </button>
           <button type="button" class="cast-btn locked" data-who="auntie" data-open="false" aria-disabled="true">
-            <span class="cast-name">Auntie Lin</span>
-            <span class="cast-state">Locked</span>
+            <span class="cast-avatar cast-avatar-locked" aria-hidden="true">
+              <img src="assets/avatars/auntie-lin-locked.svg" alt="" width="44" height="44" decoding="async">
+            </span>
+            <span class="cast-meta">
+              <span class="cast-name">Auntie Lin</span>
+              <span class="cast-state">Locked</span>
+            </span>
           </button>
           <button type="button" class="cast-btn locked" data-who="driver" data-open="false" aria-disabled="true">
-            <span class="cast-name">Uncle Chen</span>
-            <span class="cast-state">Locked</span>
+            <span class="cast-avatar cast-avatar-locked" aria-hidden="true">
+              <img src="assets/avatars/uncle-chen-locked.svg" alt="" width="44" height="44" decoding="async">
+            </span>
+            <span class="cast-meta">
+              <span class="cast-name">Uncle Chen</span>
+              <span class="cast-state">Locked</span>
+            </span>
           </button>
         </div>
         <div class="bubble" id="bubble" role="status" aria-live="polite">

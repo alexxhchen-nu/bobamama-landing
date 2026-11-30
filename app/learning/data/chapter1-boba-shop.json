@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterId": "ch1",
+  "titleEn": "First Cup at Bobamama's Stall",
+  "titleZh": "第 1 章：阿嬤的珍奶鋪・第一杯",
+  "hubEntryLayer": "hub_counter",
+  "setting": "Afternoon sunlight at Bobamama's wooden boba counter; A-Ming is sitting nearby sipping tea, shop cat dozing by the register.",
+  "targetTones": ["T1", "T2", "T3", "T4", "T5", "T7", "T8"],
+  "targetSandhiRules": ["2->1", "1->7", "3->2", "4h->2", "8p->4", "8h->3", "5->7", "7->3", "pre-neutral"],
+  "dialogue": [
+    {
+      "turn": 1,
+      "id": "ch1_dlg_01",
+      "speaker": "grandma",
+      "speakerName": "Bobamama",
+      "spriteId": "spr_bobamama_warm",
+      "audioId": "aud_ch1_dlg_01",
+      "tailo": "Ji̍p-lâi tsē! Tsia̍h-pá--bē?",
+      "hanziRef": "入來坐！食飽未？",
+      "mandarinGloss": "进来坐！吃饱了吗？",
+      "englishGloss": "Come on in and sit! Have you eaten yet?",
+      "syllables": [
+        { "text": "Ji̍p", "citationTone": 8, "coda": "p", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "lâi", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tsē", "citationTone": 7, "position": "final", "surfaceTone": 7, "sandhiRule": "final" },
+        { "text": "Tsia̍h", "citationTone": 8, "coda": "h", "position": "non-final", "surfaceTone": 3, "sandhiRule": "8h->3" },
+        { "text": "pá", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--bē", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 2,
+      "id": "ch1_dlg_02",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch1_dlg_02",
+      "tailo": "A-má, tsia̍h-pá--ah!",
+      "hanziRef": "阿嬤，食飽矣！",
+      "mandarinGloss": "阿嬷，吃饱啦！",
+      "englishGloss": "Grandma, I've eaten!",
+      "syllables": [
+        { "text": "A", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "má", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "non-final", "surfaceTone": 3, "sandhiRule": "8h->3" },
+        { "text": "pá", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--ah", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 3,
+      "id": "ch1_dlg_03",
+      "speaker": "grandma",
+      "speakerName": "Bobamama",
+      "spriteId": "spr_bobamama_listen",
+      "audioId": "aud_ch1_dlg_03",
+      "tailo": "Hó! Lí beh lim siánn?",
+      "hanziRef": "好！你欲啉啥？",
+      "mandarinGloss": "好！你想喝什么？",
+      "englishGloss": "Good! What would you like to drink?",
+      "syllables": [
+        { "text": "Hó", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "Lí", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "lim", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "siánn", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 4,
+      "id": "ch1_dlg_04",
+      "speaker": "aming",
+      "speakerName": "A-Ming",
+      "spriteId": "spr_aming_cheerful",
+      "audioId": "aud_ch1_dlg_04",
+      "tailo": "A-má ê tsin-tsu ling-tê tsin hó-lim--ooh!",
+      "hanziRef": "阿嬤的珍珠奶茶真好啉喔！",
+      "mandarinGloss": "阿嬷的珍珠奶茶超好喝喔！",
+      "englishGloss": "Grandma's pearl milk tea is super good!",
+      "variants": [
+        "A-má ê tsin-tsu gû-ling-tê tsin hó-lim--ooh!",
+        "A-má ê tsin-tsu ni-tê tsin hó-lim--ooh!"
+      ],
+      "syllables": [
+        { "text": "A", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "má", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "ê", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tsin", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsu", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "ling", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tê", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" },
+        { "text": "tsin", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "hó", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "lim", "citationTone": 1, "position": "pre-neutral", "surfaceTone": 1, "sandhiRule": "pre-neutral" },
+        { "text": "--ooh", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 5,
+      "id": "ch1_dlg_05",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch1_dlg_05",
+      "tailo": "Guá beh tsi̍t pue tsin-tsu ling-tê.",
+      "hanziRef": "我欲一杯珍珠奶茶。",
+      "mandarinGloss": "我要一杯珍珠奶茶。",
+      "englishGloss": "I'd like one cup of pearl milk tea.",
+      "variants": [
+        "Guá beh tsi̍t pue tsin-tsu gû-ling-tê.",
+        "Guá beh tsi̍t pue tsin-tsu ni-tê."
+      ],
+      "syllables": [
+        { "text": "Guá", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "tsi̍t", "citationTone": 8, "coda": "t", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "pue", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "tsin", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsu", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "ling", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tê", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 6,
+      "id": "ch1_dlg_06",
+      "speaker": "grandma",
+      "speakerName": "Bobamama",
+      "spriteId": "spr_bobamama_warm",
+      "audioId": "aud_ch1_dlg_06",
+      "tailo": "Beh sio--ê á-sī líng--ê?",
+      "hanziRef": "欲燒的抑是冷的？",
+      "mandarinGloss": "要热的还是冰的？",
+      "englishGloss": "Hot or iced?",
+      "syllables": [
+        { "text": "Beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "sio", "citationTone": 1, "position": "pre-neutral", "surfaceTone": 1, "sandhiRule": "pre-neutral" },
+        { "text": "--ê", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "sī", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "líng", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--ê", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 7,
+      "id": "ch1_dlg_07",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch1_dlg_07",
+      "tailo": "Líng--ê, mài siunn tinn. To-siā a-má!",
+      "hanziRef": "冷的，莫傷甜。多謝阿嬤！",
+      "mandarinGloss": "冰的，不要太甜。谢谢阿嬷！",
+      "englishGloss": "Iced, not too sweet. Thank you, grandma!",
+      "syllables": [
+        { "text": "Líng", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--ê", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "mài", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "siunn", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tinn", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "To", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "siā", "citationTone": 7, "position": "final", "surfaceTone": 7, "sandhiRule": "final" },
+        { "text": "a", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "má", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 8,
+      "id": "ch1_dlg_08",
+      "speaker": "grandma",
+      "speakerName": "Bobamama",
+      "spriteId": "spr_bobamama_proud",
+      "audioId": "aud_ch1_dlg_08",
+      "tailo": "Bān-bān-á lim! Hó-lim--bô?",
+      "hanziRef": "慢慢仔啉！好啉無？",
+      "mandarinGloss": "慢慢喝！好喝吗？",
+      "englishGloss": "Drink slowly! Is it good?",
+      "syllables": [
+        { "text": "Bān", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "bān", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "á", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "lim", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "Hó", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "lim", "citationTone": 1, "position": "pre-neutral", "surfaceTone": 1, "sandhiRule": "pre-neutral" },
+        { "text": "--bô", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 9,
+      "id": "ch1_dlg_09",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch1_dlg_09",
+      "tailo": "Tsin hó-lim!",
+      "hanziRef": "真好啉！",
+      "mandarinGloss": "真好喝！",
+      "englishGloss": "Really delicious!",
+      "syllables": [
+        { "text": "Tsin", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "hó", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "lim", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "voc_ama",
+      "audioId": "aud_ch1_voc_ama",
+      "tailo": "a-má",
+      "hanziRef": "阿嬤",
+      "englishGloss": "grandma",
+      "mandarinGloss": "阿嬷",
+      "targetSkills": ["T2", "1->7"],
+      "commonHeritageError": "Pronouncing 'má' flat (Tone 1) or rising (Tone 5) instead of high falling (Tone 2).",
+      "syllables": [
+        { "text": "a", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "má", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_tsiahpabe",
+      "audioId": "aud_ch1_voc_tsiahpabe",
+      "tailo": "tsia̍h-pá--bē",
+      "hanziRef": "食飽未",
+      "englishGloss": "have you eaten yet?",
+      "mandarinGloss": "吃饱了吗",
+      "targetSkills": ["pre-neutral", "8h->3", "T2"],
+      "commonHeritageError": "Over-applying sandhi to 'pá' (shifting 2->1) right before neutral '--bē'.",
+      "syllables": [
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "non-final", "surfaceTone": 3, "sandhiRule": "8h->3" },
+        { "text": "pá", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--bē", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "id": "voc_behlim",
+      "audioId": "aud_ch1_voc_behlim",
+      "tailo": "beh lim",
+      "hanziRef": "欲啉",
+      "englishGloss": "want to drink",
+      "mandarinGloss": "想喝",
+      "targetSkills": ["4h->2", "T1"],
+      "commonHeritageError": "Keeping the glottal stop or holding 'beh' low-flat instead of sliding 4h->2.",
+      "syllables": [
+        { "text": "beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "lim", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_tsitpue",
+      "audioId": "aud_ch1_voc_tsitpue",
+      "tailo": "tsi̍t pue",
+      "hanziRef": "一杯",
+      "englishGloss": "one cup",
+      "mandarinGloss": "一杯",
+      "targetSkills": ["8p->4", "T1"],
+      "commonHeritageError": "Keeping 'tsi̍t' high (Tone 8) instead of dropping to low-short Tone 4.",
+      "syllables": [
+        { "text": "tsi̍t", "citationTone": 8, "coda": "t", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "pue", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_lingte",
+      "audioId": "aud_ch1_voc_lingte",
+      "tailo": "tsin-tsu ling-tê",
+      "hanziRef": "珍珠奶茶",
+      "englishGloss": "pearl milk tea",
+      "mandarinGloss": "珍珠奶茶",
+      "variants": [
+        { "tailo": "tsin-tsu gû-ling-tê", "hanziRef": "珍珠牛乳茶", "note": "Common Southern / colloquial variant" },
+        { "tailo": "tsin-tsu ni-tê", "hanziRef": "珍珠奶(ni)茶", "note": "Regional colloquial variant" }
+      ],
+      "targetSkills": ["1->7", "T5"],
+      "commonHeritageError": "Flattening final 'tê' to Tone 1 or 7 instead of rising Tone 5.",
+      "syllables": [
+        { "text": "tsin", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsu", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "ling", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tê", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_maisiunntinn",
+      "audioId": "aud_ch1_voc_maisiunntinn",
+      "tailo": "mài siunn tinn",
+      "hanziRef": "莫傷甜",
+      "englishGloss": "not too sweet",
+      "mandarinGloss": "不要太甜",
+      "targetSkills": ["3->2", "1->7", "T1"],
+      "commonHeritageError": "Keeping 'mài' in low Tone 3 instead of jumping up to high-falling Tone 2.",
+      "syllables": [
+        { "text": "mài", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "siunn", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tinn", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_tosia",
+      "audioId": "aud_ch1_voc_tosia",
+      "tailo": "to-siā",
+      "hanziRef": "多謝",
+      "englishGloss": "thank you",
+      "mandarinGloss": "谢谢",
+      "targetSkills": ["1->7", "T7"],
+      "commonHeritageError": "Holding 'to' too high (Tone 1) instead of relaxing down to mid-level Tone 7.",
+      "syllables": [
+        { "text": "to", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "siā", "citationTone": 7, "position": "final", "surfaceTone": 7, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_holim",
+      "audioId": "aud_ch1_voc_holim",
+      "tailo": "hó-lim",
+      "hanziRef": "好啉",
+      "englishGloss": "delicious (drink)",
+      "mandarinGloss": "好喝",
+      "targetSkills": ["2->1", "T1"],
+      "commonHeritageError": "Using citation falling 'hó' (Tone 2) before 'lim' instead of high-flat Tone 1.",
+      "syllables": [
+        { "text": "hó", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "lim", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "listen",
+      "order": 1,
+      "titleEn": "Listen at the Counter",
+      "titleZh": "沉浸听对话",
+      "dialogueTurnIds": [
+        "ch1_dlg_01",
+        "ch1_dlg_02",
+        "ch1_dlg_03",
+        "ch1_dlg_04",
+        "ch1_dlg_05",
+        "ch1_dlg_06",
+        "ch1_dlg_07",
+        "ch1_dlg_08",
+        "ch1_dlg_09"
+      ],
+      "tierBehavior": {
+        "T1": "full_guided",
+        "T2": "fast_track",
+        "T3": "skippable_audio_first",
+        "T4": "skippable_audio_first"
+      }
+    },
+    {
+      "id": "notice",
+      "order": 2,
+      "titleEn": "Notice the Tone Shifts",
+      "titleZh": "听辨声调与变调",
+      "drills": [
+        {
+          "id": "notice_ama_tone2",
+          "vocabId": "voc_ama",
+          "focusKey": "T2",
+          "contrastAudioIds": ["aud_tone_2", "aud_tone_5", "aud_ch1_voc_ama"],
+          "promptEn": "Hear how 'má' starts high and slides down like a sigh."
+        },
+        {
+          "id": "notice_holim_2to1",
+          "vocabId": "voc_holim",
+          "focusKey": "2->1",
+          "contrastAudioIds": ["aud_place_t2_a", "aud_ch1_voc_holim"],
+          "promptEn": "Compare 'hó' alone (falling) with 'hó-lim' (flattens high)."
+        },
+        {
+          "id": "notice_mai_3to2",
+          "vocabId": "voc_maisiunntinn",
+          "focusKey": "3->2",
+          "contrastAudioIds": ["aud_tone_3", "aud_ch1_voc_maisiunntinn"],
+          "promptEn": "Notice 'mài' jumping up high-falling before 'siunn tinn'."
+        },
+        {
+          "id": "notice_tsiahpabe_neutral",
+          "vocabId": "voc_tsiahpabe",
+          "focusKey": "pre-neutral",
+          "contrastAudioIds": ["aud_ch1_voc_tsiahpabe"],
+          "promptEn": "Because '--bē' is super light, 'pá' keeps its full falling tone."
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "order": 3,
+      "titleEn": "Shadow with Bobamama",
+      "titleZh": "逐句跟读纠音",
+      "vocabIds": [
+        "voc_ama",
+        "voc_tsiahpabe",
+        "voc_behlim",
+        "voc_maisiunntinn",
+        "voc_holim"
+      ],
+      "enableIntraSessionBackflow": true
+    },
+    {
+      "id": "roleplay",
+      "order": 4,
+      "titleEn": "Order Your First Cup",
+      "titleZh": "柜台实战点单",
+      "exchanges": [
+        { "promptTurnId": "ch1_dlg_01", "learnerTurnId": "ch1_dlg_02", "focusKeys": ["T2", "pre-neutral"] },
+        { "promptTurnId": "ch1_dlg_03", "learnerTurnId": "ch1_dlg_05", "focusKeys": ["4h->2", "8p->4", "2->1", "T5"] },
+        { "promptTurnId": "ch1_dlg_06", "learnerTurnId": "ch1_dlg_07", "focusKeys": ["3->2", "1->7", "T2"] },
+        { "promptTurnId": "ch1_dlg_08", "learnerTurnId": "ch1_dlg_09", "focusKeys": ["1->7", "2->1"] }
+      ],
+      "masteryThreshold": 0.7
+    },
+    {
+      "id": "review",
+      "order": 5,
+      "titleEn": "Bobamama's Recap",
+      "titleZh": "阿嬤小结与错调回流",
+      "maxDueItems": 5,
+      "hubReviewLayer": "hub_boba_pot",
+      "unlockCheck": true
+    }
+  ]
+}

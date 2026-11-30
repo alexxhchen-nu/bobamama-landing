@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="auntie-lin-locked-title">
+  <title id="auntie-lin-locked-title">Auntie Lin — locked character silhouette</title>
+  <defs>
+    <clipPath id="auntie-clip">
+      <circle cx="128" cy="124" r="107"/>
+    </clipPath>
+  </defs>
+  <!-- Hard-offset tactile shadow -->
+  <circle cx="128" cy="133" r="112" fill="#5B3F34" opacity="0.16"/>
+  <!-- Muted cream locked badge backing -->
+  <circle cx="128" cy="124" r="112" fill="#EFE6DA" stroke="#7A5649" stroke-width="10"/>
+  <!-- Subtle inner chalk ring -->
+  <circle cx="128" cy="124" r="103" fill="none" stroke="#FFF9EC" stroke-width="3.5" opacity="0.72"/>
+
+  <!-- Auntie Lin silhouette (bark @ 55%, clipped cleanly inside badge) -->
+  <g clip-path="url(#auntie-clip)">
+    <!-- Subtle neighborhood snack-chat bubble hint (upper-left) -->
+    <g opacity="0.42">
+      <path d="M48,74 C48,60 60,52 75,52 C90,52 102,60 102,74 C102,87 91,95 77,95 L66,104 L68,94 C56,92 48,84 48,74 Z" fill="#7A5649"/>
+      <circle cx="67" cy="74" r="3.5" fill="#EFE6DA"/>
+      <circle cx="78" cy="74" r="3.5" fill="#EFE6DA"/>
+      <circle cx="89" cy="74" r="3.5" fill="#EFE6DA"/>
+    </g>
+
+    <!-- Main character silhouette: wavy neighborhood bob + low bun + scalloped cardigan collar -->
+    <g opacity="0.55">
+      <!-- Voluminous wavy bob hair & soft low side-bun -->
+      <path d="M84,108 C76,82 94,58 128,58 C162,58 180,82 172,108 C178,120 174,136 164,142 C156,147 148,144 146,136 L110,136 C108,144 100,147 92,142 C82,136 78,120 84,108 Z" fill="#7A5649"/>
+      <!-- Soft low bun tucked at right side -->
+      <circle cx="171" cy="124" r="15" fill="#7A5649"/>
+      <!-- Head & neck -->
+      <ellipse cx="128" cy="112" rx="32" ry="35" fill="#7A5649"/>
+      <rect x="115" y="139" width="26" height="24" rx="8" fill="#7A5649"/>
+      <!-- Friendly rounded shoulders -->
+      <path d="M56,238 C60,184 86,160 128,160 C170,160 196,184 200,238 Z" fill="#7A5649"/>
+    </g>
+
+    <!-- Scalloped Peter-Pan cardigan collar cutout detail -->
+    <path d="M101,164 C105,180 120,183 128,174 C136,183 151,180 155,164" fill="none" stroke="#EFE6DA" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Subtle side-swept hair wave cutout -->
+    <path d="M98,84 C112,73 136,71 154,82" fill="none" stroke="#EFE6DA" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  </g>
+
+  <!-- Crisp bottom-right lock badge -->
+  <g>
+    <circle cx="196" cy="194" r="34" fill="#FFF9EC" stroke="#7A5649" stroke-width="7"/>
+    <path d="M185,191 V183 A11,11 0 0 1 207,183 V191" fill="none" stroke="#5B3F34" stroke-width="6" stroke-linecap="round"/>
+    <rect x="179" y="190" width="34" height="25" rx="7" fill="#7A5649" stroke="#5B3F34" stroke-width="3.5"/>
+    <circle cx="196" cy="200.5" r="3.5" fill="#FFF9EC"/>
+    <path d="M196,204 V209" stroke="#FFF9EC" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
