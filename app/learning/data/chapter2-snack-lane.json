@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterId": "ch2",
+  "titleEn": "Auntie Lin's Snack Lane",
+  "titleZh": "第 2 章：林阿姨的小吃巷",
+  "hubEntryLayer": "hub_counter",
+  "setting": "Evening lantern glow right next door to Bobamama's stall; Auntie Lin is ladling warm tofu pudding and frying crispy stinky tofu as A-Ming waves you over.",
+  "targetTones": ["T1", "T2", "T3", "T4", "T5", "T7", "T8"],
+  "targetSandhiRules": ["7->3", "3->2", "5->7", "4p->8", "4h->2", "8p->4", "8h->3", "2->1", "1->7", "pre-neutral"],
+  "dialogue": [
+    {
+      "turn": 1,
+      "id": "ch2_dlg_01",
+      "speaker": "auntie",
+      "speakerName": "Auntie Lin",
+      "spriteId": "spr_auntie_open",
+      "audioId": "aud_ch2_dlg_01",
+      "tailo": "Lâi-tsē--lah! Lîm a-î tsia ū sio tāu-hue!",
+      "hanziRef": "來坐啦！林阿姨遮有燒豆花！",
+      "mandarinGloss": "来坐啦！林阿姨这儿有热豆花！",
+      "englishGloss": "Come sit down! Auntie Lin has warm tofu pudding right here!",
+      "syllables": [
+        { "text": "Lâi", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tsē", "citationTone": 7, "position": "pre-neutral", "surfaceTone": 7, "sandhiRule": "pre-neutral" },
+        { "text": "--lah", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "Lîm", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "a", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "î", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" },
+        { "text": "tsia", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "ū", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "sio", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hue", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 2,
+      "id": "ch2_dlg_02",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch2_dlg_02",
+      "tailo": "Lîm a-î hó! Guá tú-tsiah lim ling-tê.",
+      "hanziRef": "林阿姨好！我拄才啉奶茶。",
+      "mandarinGloss": "林阿姨好！我刚刚喝了奶茶。",
+      "englishGloss": "Hello Auntie Lin! I just had milk tea.",
+      "syllables": [
+        { "text": "Lîm", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "a", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "î", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "hó", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "Guá", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tú", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsiah", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "lim", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "ling", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tê", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 3,
+      "id": "ch2_dlg_03",
+      "speaker": "auntie",
+      "speakerName": "Auntie Lin",
+      "spriteId": "spr_auntie_open",
+      "audioId": "aud_ch2_dlg_03",
+      "tailo": "Lí beh tsia̍h tāu-hue á-sī ô-á-tsian?",
+      "hanziRef": "你欲食豆花抑是蚵仔煎？",
+      "mandarinGloss": "你想吃豆花还是蚵仔煎？",
+      "englishGloss": "Would you like tofu pudding or an oyster omelet?",
+      "syllables": [
+        { "text": "Lí", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "non-final", "surfaceTone": 3, "sandhiRule": "8h->3" },
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hue", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "sī", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "ô", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsian", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 4,
+      "id": "ch2_dlg_04",
+      "speaker": "aming",
+      "speakerName": "A-Ming",
+      "spriteId": "spr_aming_cheerful",
+      "audioId": "aud_ch2_dlg_04",
+      "tailo": "A-î ê tāu-hue kap tshàu-tāu-hū tsiok hó-tsia̍h--ooh!",
+      "hanziRef": "阿姨的豆花佮臭豆腐足好食喔！",
+      "mandarinGloss": "阿姨的豆花和臭豆腐超好吃喔！",
+      "englishGloss": "Auntie's tofu pudding and stinky tofu are super delicious!",
+      "syllables": [
+        { "text": "A", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "î", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" },
+        { "text": "ê", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hue", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "kap", "citationTone": 4, "coda": "p", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "tshàu", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hū", "citationTone": 7, "position": "final", "surfaceTone": 7, "sandhiRule": "final" },
+        { "text": "tsiok", "citationTone": 4, "coda": "k", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "hó", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "pre-neutral", "surfaceTone": 8, "sandhiRule": "pre-neutral" },
+        { "text": "--ooh", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 5,
+      "id": "ch2_dlg_05",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch2_dlg_05",
+      "tailo": "Guá beh tsi̍t uánn tāu-hue, mài siunn tinn.",
+      "hanziRef": "我欲一碗豆花，莫傷甜。",
+      "mandarinGloss": "我要一碗豆花，不要太甜。",
+      "englishGloss": "I'd like one bowl of tofu pudding, not too sweet.",
+      "syllables": [
+        { "text": "Guá", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "tsi̍t", "citationTone": 8, "coda": "t", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "uánn", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hue", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "mài", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "siunn", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tinn", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 6,
+      "id": "ch2_dlg_06",
+      "speaker": "auntie",
+      "speakerName": "Auntie Lin",
+      "spriteId": "spr_auntie_open",
+      "audioId": "aud_ch2_dlg_06",
+      "tailo": "Beh tī tsia tsia̍h, á-sī pau--tńg-khì?",
+      "hanziRef": "欲佇遮食，抑是包轉去？",
+      "mandarinGloss": "要在这里吃，还是打包带走？",
+      "englishGloss": "Eating here, or packing it to go?",
+      "syllables": [
+        { "text": "Beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "tī", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "tsia", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "final", "surfaceTone": 8, "sandhiRule": "final" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "sī", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "pau", "citationTone": 1, "position": "pre-neutral", "surfaceTone": 1, "sandhiRule": "pre-neutral" },
+        { "text": "--tńg", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "--khì", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 7,
+      "id": "ch2_dlg_07",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch2_dlg_07",
+      "tailo": "Tī tsia tsia̍h! Koh beh tsi̍t puânn tshàu-tāu-hū.",
+      "hanziRef": "佇遮食！閣欲一盤臭豆腐。",
+      "mandarinGloss": "在这里吃！还要一盘臭豆腐。",
+      "englishGloss": "Eating here! And one plate of stinky tofu, too.",
+      "syllables": [
+        { "text": "Tī", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "tsia", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "final", "surfaceTone": 8, "sandhiRule": "final" },
+        { "text": "Koh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "tsi̍t", "citationTone": 8, "coda": "t", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "puânn", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tshàu", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hū", "citationTone": 7, "position": "final", "surfaceTone": 7, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 8,
+      "id": "ch2_dlg_08",
+      "speaker": "auntie",
+      "speakerName": "Auntie Lin",
+      "spriteId": "spr_auntie_open",
+      "audioId": "aud_ch2_dlg_08",
+      "tailo": "Lâi--ah! Tsuân-pōo hó--ah, bān-bān tsia̍h!",
+      "hanziRef": "來矣！全部好矣，慢慢食！",
+      "mandarinGloss": "来啦！全部都好了，慢慢吃！",
+      "englishGloss": "Here it comes! Everything is ready, take your time and enjoy!",
+      "syllables": [
+        { "text": "Lâi", "citationTone": 5, "position": "pre-neutral", "surfaceTone": 5, "sandhiRule": "pre-neutral" },
+        { "text": "--ah", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "Tsuân", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "pōo", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hó", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--ah", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "bān", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "bān", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "final", "surfaceTone": 8, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 9,
+      "id": "ch2_dlg_09",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch2_dlg_09",
+      "tailo": "Tsiok hó-tsia̍h! To-siā Lîm a-î!",
+      "hanziRef": "足好食！多謝林阿姨！",
+      "mandarinGloss": "超好吃！谢谢林阿姨！",
+      "englishGloss": "So delicious! Thank you, Auntie Lin!",
+      "syllables": [
+        { "text": "Tsiok", "citationTone": 4, "coda": "k", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "hó", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "final", "surfaceTone": 8, "sandhiRule": "final" },
+        { "text": "To", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "siā", "citationTone": 7, "position": "final", "surfaceTone": 7, "sandhiRule": "final" },
+        { "text": "Lîm", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "a", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "î", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "voc_limai",
+      "audioId": "aud_ch2_voc_limai",
+      "tailo": "Lîm a-î",
+      "hanziRef": "林阿姨",
+      "englishGloss": "Auntie Lin",
+      "mandarinGloss": "林阿姨",
+      "targetSkills": ["5->7", "1->7", "T5"],
+      "commonHeritageError": "Holding rising Tone 5 on 'Lîm' instead of relaxing to Tone 7 (General) or Tone 3 (Northern).",
+      "syllables": [
+        { "text": "Lîm", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "a", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "î", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_tauhue",
+      "audioId": "aud_ch2_voc_tauhue",
+      "tailo": "tāu-hue",
+      "hanziRef": "豆花",
+      "englishGloss": "tofu pudding",
+      "mandarinGloss": "豆花",
+      "targetSkills": ["7->3", "T1"],
+      "commonHeritageError": "Keeping 'tāu' mid-flat (Tone 7) instead of dipping low to Tone 3 before 'hue'.",
+      "syllables": [
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hue", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_tshautauhu",
+      "audioId": "aud_ch2_voc_tshautauhu",
+      "tailo": "tshàu-tāu-hū",
+      "hanziRef": "臭豆腐",
+      "englishGloss": "stinky tofu",
+      "mandarinGloss": "臭豆腐",
+      "targetSkills": ["3->2", "7->3", "T7"],
+      "commonHeritageError": "Leaving 'tshàu' low (Tone 3) instead of jumping to high-falling Tone 2, or forgetting 'tāu' 7->3.",
+      "syllables": [
+        { "text": "tshàu", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hū", "citationTone": 7, "position": "final", "surfaceTone": 7, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_oatsian",
+      "audioId": "aud_ch2_voc_oatsian",
+      "tailo": "ô-á-tsian",
+      "hanziRef": "蚵仔煎",
+      "englishGloss": "oyster omelet",
+      "mandarinGloss": "蚵仔煎",
+      "targetSkills": ["5->7", "2->1", "T1"],
+      "commonHeritageError": "Keeping 'ô' rising (Tone 5) and 'á' falling (Tone 2) instead of smoothing into 7-1-1.",
+      "syllables": [
+        { "text": "ô", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsian", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_titsiatsiah",
+      "audioId": "aud_ch2_voc_titsiatsiah",
+      "tailo": "tī tsia tsia̍h",
+      "hanziRef": "佇遮食",
+      "englishGloss": "eat here",
+      "mandarinGloss": "在这里吃",
+      "targetSkills": ["7->3", "1->7", "T8"],
+      "commonHeritageError": "Holding 'tī' flat mid (Tone 7) instead of dipping to low Tone 3 before 'tsia'.",
+      "syllables": [
+        { "text": "tī", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "tsia", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "final", "surfaceTone": 8, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_pautngkhi",
+      "audioId": "aud_ch2_voc_pautngkhi",
+      "tailo": "pau--tńg-khì",
+      "hanziRef": "包轉去",
+      "englishGloss": "pack to go",
+      "mandarinGloss": "打包带走",
+      "targetSkills": ["pre-neutral", "T1"],
+      "commonHeritageError": "Dropping 'pau' to Tone 7 instead of preserving high-flat Tone 1 before neutral '--tńg-khì'.",
+      "syllables": [
+        { "text": "pau", "citationTone": 1, "position": "pre-neutral", "surfaceTone": 1, "sandhiRule": "pre-neutral" },
+        { "text": "--tńg", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "--khì", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "id": "voc_banbantsiah",
+      "audioId": "aud_ch2_voc_banbantsiah",
+      "tailo": "bān-bān tsia̍h",
+      "hanziRef": "慢慢食",
+      "englishGloss": "take your time and eat",
+      "mandarinGloss": "慢慢吃",
+      "targetSkills": ["7->3", "T8"],
+      "commonHeritageError": "Keeping both 'bān' syllables mid-flat (Tone 7) instead of low Tone 3 before 'tsia̍h'.",
+      "syllables": [
+        { "text": "bān", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "bān", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "final", "surfaceTone": 8, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_tsiokhotsiah",
+      "audioId": "aud_ch2_voc_tsiokhotsiah",
+      "tailo": "tsiok hó-tsia̍h",
+      "hanziRef": "足好食",
+      "englishGloss": "super delicious (food)",
+      "mandarinGloss": "超好吃",
+      "targetSkills": ["4p->8", "2->1", "T8"],
+      "commonHeritageError": "Keeping 'tsiok' low-checked (Tone 4) instead of popping up to high-checked Tone 8 (4p->8).",
+      "syllables": [
+        { "text": "tsiok", "citationTone": 4, "coda": "k", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "hó", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsia̍h", "citationTone": 8, "coda": "h", "position": "final", "surfaceTone": 8, "sandhiRule": "final" }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "listen",
+      "order": 1,
+      "titleEn": "Listen at Snack Lane",
+      "titleZh": "沉浸听小吃巷对话",
+      "dialogueTurnIds": [
+        "ch2_dlg_01",
+        "ch2_dlg_02",
+        "ch2_dlg_03",
+        "ch2_dlg_04",
+        "ch2_dlg_05",
+        "ch2_dlg_06",
+        "ch2_dlg_07",
+        "ch2_dlg_08",
+        "ch2_dlg_09"
+      ],
+      "tierBehavior": {
+        "T1": "full_guided",
+        "T2": "fast_track",
+        "T3": "skippable_audio_first",
+        "T4": "skippable_audio_first"
+      }
+    },
+    {
+      "id": "notice",
+      "order": 2,
+      "titleEn": "Notice Tone 7, 5 & Checked Shifts",
+      "titleZh": "听辨 7→3、5 调与入声变调",
+      "drills": [
+        {
+          "id": "notice_tauhue_7to3",
+          "vocabId": "voc_tauhue",
+          "focusKey": "7->3",
+          "contrastAudioIds": ["aud_tone_7", "aud_tone_3", "aud_ch2_voc_tauhue"],
+          "promptEn": "Hear how mid-flat 'tāu' dips low to Tone 3 right before 'hue'."
+        },
+        {
+          "id": "notice_limai_5to7",
+          "vocabId": "voc_limai",
+          "focusKey": "5->7",
+          "contrastAudioIds": ["aud_tone_5", "aud_ch2_voc_limai"],
+          "promptEn": "Notice rising 'Lîm' settling flat (Tone 7 General, or low Tone 3 Northern) before 'a-î'."
+        },
+        {
+          "id": "notice_tsiok_4pto8",
+          "vocabId": "voc_tsiokhotsiah",
+          "focusKey": "4p->8",
+          "contrastAudioIds": ["aud_tone_4", "aud_tone_8", "aud_ch2_voc_tsiokhotsiah"],
+          "promptEn": "Catch the crisp -k stop in 'tsiok' popping high (4p→8) before 'hó-tsia̍h'."
+        },
+        {
+          "id": "notice_pautngkhi_neutral",
+          "vocabId": "voc_pautngkhi",
+          "focusKey": "pre-neutral",
+          "contrastAudioIds": ["aud_ch2_voc_pautngkhi"],
+          "promptEn": "Because '--tńg-khì' is neutral, 'pau' keeps its full high-flat Tone 1."
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "order": 3,
+      "titleEn": "Shadow with Auntie Lin",
+      "titleZh": "跟着林阿姨逐句跟读",
+      "vocabIds": [
+        "voc_limai",
+        "voc_tauhue",
+        "voc_tshautauhu",
+        "voc_titsiatsiah",
+        "voc_tsiokhotsiah"
+      ],
+      "enableIntraSessionBackflow": true
+    },
+    {
+      "id": "roleplay",
+      "order": 4,
+      "titleEn": "Order at Auntie Lin's Stall",
+      "titleZh": "小吃摊实战点餐",
+      "exchanges": [
+        { "promptTurnId": "ch2_dlg_01", "learnerTurnId": "ch2_dlg_02", "focusKeys": ["5->7", "2->1"] },
+        { "promptTurnId": "ch2_dlg_03", "learnerTurnId": "ch2_dlg_05", "focusKeys": ["7->3", "3->2", "8p->4"] },
+        { "promptTurnId": "ch2_dlg_06", "learnerTurnId": "ch2_dlg_07", "focusKeys": ["7->3", "3->2", "5->7"] },
+        { "promptTurnId": "ch2_dlg_08", "learnerTurnId": "ch2_dlg_09", "focusKeys": ["4p->8", "2->1", "5->7"] }
+      ],
+      "masteryThreshold": 0.7
+    },
+    {
+      "id": "review",
+      "order": 5,
+      "titleEn": "Snack Lane Recap",
+      "titleZh": "小吃巷小结与陈叔解锁检查",
+      "maxDueItems": 5,
+      "hubReviewLayer": "hub_boba_pot",
+      "unlockCheck": true
+    }
+  ]
+}

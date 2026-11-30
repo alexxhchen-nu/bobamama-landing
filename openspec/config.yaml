@@ -1,13 +1,9 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  所有 OpenSpec 产物（proposal、specs、design、tasks）以及与用户的沟通均使用中文（简体中文）撰写。
+  在 specs/*.md 中保留 OpenSpec 解析器所需的英文结构标记（## Purpose、## ADDED Requirements、### Requirement:、#### Scenario:、**WHEN**、**THEN**、SHALL/MUST）。
+  台语罗马字（Tâi-lô）、文件名、代码标识符与技术术语保留原文。
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
