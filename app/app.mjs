@@ -7,6 +7,7 @@ import {
   getDueReviews,
   evaluateUnlocks,
 } from './learning/engine/progress.mjs';
+import { buildReviewCards, buildWarmupCards } from './learning/engine/review-mapper.mjs';
 import { SfxEngine } from '../assets/audio/sfx-engine.js';
 
 const STORAGE_KEY = 'bobamama_mvp_state_v1';
@@ -221,7 +222,7 @@ function addPearls(n) {
   saveState();
 }
 
-const VALID_VIEWS = new Set(['hub', 'placement', 'chapter1', 'chapter2', 'lab']);
+const VALID_VIEWS = new Set(['hub', 'placement', 'chapter1', 'chapter2', 'review', 'lab']);
 
 function setView(viewName, syncHash = true) {
   const safeView = VALID_VIEWS.has(viewName) ? viewName : 'hub';
@@ -250,6 +251,7 @@ function setView(viewName, syncHash = true) {
   if (safeView === 'placement') renderPlacement();
   if (safeView === 'chapter1') renderChapter('ch1');
   if (safeView === 'chapter2') renderChapter('ch2');
+  if (safeView === 'review') renderReview();
   if (safeView === 'lab') renderLab();
 }
 
@@ -983,6 +985,214 @@ function renderChecklist(chapterId = activeChapterId) {
   });
 }
 
+/* ==================== DAILY SRS REVIEW VIEW ==================== */
+let reviewDeck = [];
+let reviewIndex = 0;
+let reviewSession = { mode: 'due', correct: 0, attempts: 0, pearls: 0, promoted: 0, newlyUnlocked: [] };
+
+function renderBoxDistribution() {
+  const counts = [0, 0, 0, 0, 0];
+  for (const item of state.profile.reviewQueue || []) {
+    const b = Math.max(1, Math.min(5, Number(item?.box) || 1));
+    counts[b - 1] += 1;
+  }
+  const intervals = ['10m', '1d', '3d', '7d', '21d'];
+  $('rev-box-grid').innerHTML = counts
+    .map(
+      (n, idx) =>
+        `<div class="box-pill${n > 0 ? ' has-items' : ''}"><span>Box ${idx + 1} · ${intervals[idx]}</span><strong>${n}</strong></div>`
+    )
+    .join('');
+}
+
+function startReviewSession(cards, mode) {
+  reviewDeck = cards;
+  reviewIndex = 0;
+  reviewSession = { mode, correct: 0, attempts: 0, pearls: 0, promoted: 0, newlyUnlocked: [] };
+  renderReviewCard();
+}
+
+function renderReview() {
+  const sessionsDone = state.profile.reviewSessionsCompleted || 0;
+  $('rev-sessions-badge').textContent = `${sessionsDone} session${sessionsDone === 1 ? '' : 's'} done`;
+
+  const due = getDueReviews(state.profile, { limit: 5 });
+  if (due.length > 0) {
+    const cards = buildReviewCards(due, datasets);
+    startReviewSession(cards, 'due');
+    return;
+  }
+
+  $('rev-drill-panel').hidden = true;
+  $('rev-recap-panel').hidden = true;
+  $('rev-empty-panel').hidden = false;
+  renderBoxDistribution();
+}
+
+function renderReviewCard() {
+  if (reviewIndex >= reviewDeck.length) {
+    renderReviewRecap();
+    return;
+  }
+
+  $('rev-empty-panel').hidden = true;
+  $('rev-recap-panel').hidden = true;
+  $('rev-drill-panel').hidden = false;
+
+  const card = reviewDeck[reviewIndex];
+  const target = card.targetSyllable;
+  const expectedTone = target.surfaceTone;
+  const sandhiRule = target.sandhiRule && target.sandhiRule !== 'final' ? target.sandhiRule : null;
+
+  $('rev-mode-badge').textContent =
+    card.mode === 'due' ? `Box ${card.box} / 5` : 'Quick Warm-up';
+  $('rev-counter-badge').textContent = `${reviewIndex + 1} / ${reviewDeck.length}`;
+  const fillEl = $('rev-progress-fill');
+  fillEl.style.width = `${Math.round(((reviewIndex + 1) / reviewDeck.length) * 100)}%`;
+  pulseProgressBar(fillEl);
+
+  $('rev-rule-kicker').textContent = sandhiRule
+    ? `Target sandhi · ${sandhiRule}`
+    : `Target tone · T${expectedTone}`;
+  $('rev-phrase-tailo').textContent = `${target.text}  (${card.tailo})`;
+  $('rev-phrase-gloss').textContent = `${card.englishGloss}${card.mandarinGloss ? ` · ${card.mandarinGloss}` : ''}`;
+  $('rev-target-prompt').textContent = sandhiRule
+    ? `Citation T${target.citationTone} shifts before the next word (${sandhiRule}) — pick the spoken pitch.`
+    : `Final syllable keeps citation T${target.citationTone} — pick the matching pitch contour.`;
+
+  $('rev-guide-path').setAttribute('d', (TONE_META[expectedTone] || TONE_META[1]).path);
+  const tryPath = $('rev-try-path');
+  tryPath.style.opacity = '0';
+
+  const verdict = $('rev-verdict');
+  verdict.setAttribute('data-state', 'idle');
+  $('rev-v-title').textContent = 'Match the dashed pitch contour above.';
+  $('rev-v-body').textContent = 'No audio required — compare the shape and sandhi rule, then tap your answer.';
+
+  const nextBtn = $('rev-next-btn');
+  nextBtn.hidden = true;
+
+  $('rev-hear-btn').onclick = () => {
+    sfx.unlock();
+    playSyllableSequence(card.syllables);
+  };
+
+  const choiceTones = new Set([expectedTone, target.citationTone]);
+  for (const fallback of [1, 2, 3, 5, 7, 8]) {
+    if (choiceTones.size >= 4) break;
+    if (fallback !== 0) choiceTones.add(fallback);
+  }
+
+  const choicesWrap = $('rev-tone-choices');
+  choicesWrap.innerHTML = '';
+  let answeredThisCard = false;
+
+  [...choiceTones]
+    .sort((a, b) => a - b)
+    .forEach((toneNum) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.textContent = (TONE_META[toneNum] || TONE_META[7]).label;
+      btn.addEventListener('click', () => {
+        sfx.unlock();
+        choicesWrap
+          .querySelectorAll('.chip')
+          .forEach((c) => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
+        playToneContour(toneNum);
+        tryPath.setAttribute('d', (TONE_META[toneNum] || TONE_META[7]).path);
+        tryPath.style.opacity = '1';
+
+        const isCorrect = toneNum === expectedTone;
+        const fb = resolveFeedback(
+          { expectedTone, actualTone: toneNum, sandhiRule, isCorrect },
+          datasets.feedbackTemplates
+        );
+        verdict.setAttribute('data-state', isCorrect ? 'good' : 'bad');
+        $('rev-v-title').textContent = fb.title;
+        $('rev-v-body').textContent = `${fb.body} (${fb.cue})`;
+        sfx.play(isCorrect ? 'sfx_tone_correct' : 'sfx_gentle_nudge');
+
+        if (!answeredThisCard) {
+          answeredThisCard = true;
+          reviewSession.attempts += 1;
+          const isLastCard = reviewIndex === reviewDeck.length - 1;
+
+          const res = recordAttempt(state.profile, {
+            itemId: card.itemId,
+            targetKey: card.targetKey,
+            isCorrect,
+            reviewSessionCompleted: isLastCard,
+          });
+          state.profile = ensureProfileChapters(res.profile);
+
+          if (isCorrect) {
+            reviewSession.correct += 1;
+            if (card.mode === 'due') reviewSession.promoted += 1;
+            addPearls(2);
+            reviewSession.pearls += 2;
+          }
+          if (res.unlockedNow && res.unlockedNow.length > 0) {
+            reviewSession.newlyUnlocked.push(...res.unlockedNow);
+            sfx.play('sfx_unlock_chime');
+            const names = res.unlockedNow.map((k) => UNLOCK_NAMES[k] || k).join(', ');
+            showToast(`New stall neighbor unlocked: ${names}!`);
+          }
+          saveState();
+        }
+
+        nextBtn.hidden = false;
+        nextBtn.textContent =
+          reviewIndex === reviewDeck.length - 1 ? 'Finish review' : 'Next card';
+        nextBtn.onclick = () => {
+          sfx.play('sfx_tap_wood');
+          reviewIndex += 1;
+          renderReviewCard();
+        };
+      });
+      choicesWrap.appendChild(btn);
+    });
+}
+
+function renderReviewRecap() {
+  $('rev-empty-panel').hidden = true;
+  $('rev-drill-panel').hidden = true;
+  $('rev-recap-panel').hidden = false;
+
+  const sessionsDone = state.profile.reviewSessionsCompleted || 0;
+  $('rev-sessions-badge').textContent = `${sessionsDone} session${sessionsDone === 1 ? '' : 's'} done`;
+  const pct =
+    reviewSession.attempts > 0
+      ? Math.round((reviewSession.correct / reviewSession.attempts) * 100)
+      : 100;
+
+  $('rev-recap-kicker').textContent =
+    reviewSession.mode === 'due' ? 'Due review complete' : 'Warm-up complete';
+  $('rev-recap-summary').textContent =
+    'Your tone memory just got stronger — come back tomorrow when the next pearls bubble up.';
+
+  $('rev-recap-metrics').innerHTML = `
+    <div class="scaf-item"><span>Session accuracy</span><strong>${pct}%</strong></div>
+    <div class="scaf-item"><span>Pearls earned</span><strong>+${reviewSession.pearls} pearls</strong></div>
+    <div class="scaf-item"><span>Boxes promoted</span><strong>${reviewSession.promoted}</strong></div>
+    <div class="scaf-item"><span>Review sessions</span><strong>${sessionsDone} total</strong></div>
+  `;
+
+  const banner = $('rev-unlock-banner');
+  if (reviewSession.newlyUnlocked.length > 0) {
+    const names = [...new Set(reviewSession.newlyUnlocked)]
+      .map((k) => UNLOCK_NAMES[k] || k)
+      .join(', ');
+    banner.hidden = false;
+    $('rev-unlock-title').textContent = `New stall lit up: ${names}!`;
+    $('rev-unlock-body').textContent =
+      'Your steady review sessions paid off — visit the Shop Hub to say hi!';
+  } else {
+    banner.hidden = true;
+  }
+}
+
 /* ==================== SANDHI LAB VIEW ==================== */
 const LAB_PHRASES = [
   {
@@ -1157,6 +1367,38 @@ async function init() {
     sfx.unlock();
     sfx.play('sfx_cup_clink');
     setView('chapter2');
+  });
+  $('btn-start-review')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_pearl_pop');
+    setView('review');
+  });
+  $('stat-due-btn')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_pearl_pop');
+    setView('review');
+  });
+  $('btn-start-warmup')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_cup_clink');
+    const deck = buildWarmupCards(state.profile, datasets, { limit: 4 });
+    startReviewSession(deck, 'warmup');
+  });
+  $('btn-rev-go-ch1')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_cup_clink');
+    setView('chapter1');
+  });
+  $('rev-recap-hub-btn')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_tap_wood');
+    setView('hub');
+  });
+  $('rev-recap-again-btn')?.addEventListener('click', () => {
+    sfx.unlock();
+    sfx.play('sfx_cup_clink');
+    const deck = buildWarmupCards(state.profile, datasets, { limit: 4 });
+    startReviewSession(deck, 'warmup');
   });
   $('hub-ch2-cta')?.addEventListener('click', () => {
     sfx.unlock();
