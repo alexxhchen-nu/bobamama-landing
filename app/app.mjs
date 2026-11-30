@@ -112,7 +112,12 @@ function playToneContour(tone, delaySec = 0) {
 function playSyllableSequence(syllables) {
   if (!Array.isArray(syllables)) return;
   syllables.forEach((s, idx) => {
-    const tone = typeof s.surfaceTone === 'number' ? s.surfaceTone : s.citationTone;
+    const tone =
+      typeof s.expectedSurfaceTone === 'number'
+        ? s.expectedSurfaceTone
+        : typeof s.surfaceTone === 'number'
+        ? s.surfaceTone
+        : s.citationTone;
     playToneContour(tone, idx * 0.26);
   });
 }
@@ -182,22 +187,28 @@ function addPearls(n) {
   saveState();
 }
 
-function setView(viewName) {
-  activeView = viewName;
+const VALID_VIEWS = new Set(['hub', 'placement', 'chapter1', 'lab']);
+
+function setView(viewName, syncHash = true) {
+  const safeView = VALID_VIEWS.has(viewName) ? viewName : 'hub';
+  activeView = safeView;
+  if (syncHash && window.location.hash !== `#${safeView}`) {
+    window.history.replaceState(null, '', `#${safeView}`);
+  }
   document.querySelectorAll('.nav-tab').forEach((btn) => {
-    if (btn.dataset.view === viewName) {
+    if (btn.dataset.view === safeView) {
       btn.setAttribute('aria-current', 'page');
     } else {
       btn.removeAttribute('aria-current');
     }
   });
   document.querySelectorAll('[data-view-panel]').forEach((panel) => {
-    panel.hidden = panel.dataset.viewPanel !== viewName;
+    panel.hidden = panel.dataset.viewPanel !== safeView;
   });
-  if (viewName === 'hub') renderHub();
-  if (viewName === 'placement') renderPlacement();
-  if (viewName === 'chapter1') renderChapter1();
-  if (viewName === 'lab') renderLab();
+  if (safeView === 'hub') renderHub();
+  if (safeView === 'placement') renderPlacement();
+  if (safeView === 'chapter1') renderChapter1();
+  if (safeView === 'lab') renderLab();
 }
 
 function renderTopbar() {
@@ -281,7 +292,7 @@ function renderHub() {
   ];
   if (entries.length === 0) {
     masteryWrap.innerHTML =
-      '<p class="muted-note">Complete tone prompts in Chapter 1 to record EMA mastery for each tone and sandhi rule.</p>';
+      '<p class="muted-note">Speak a few lines in Chapter 1 and Bobamama will start tracking which tones and shifts feel natural.</p>';
   } else {
     masteryWrap.innerHTML = entries
       .slice(0, 6)
@@ -295,6 +306,22 @@ function renderHub() {
       .join('');
   }
 }
+
+const GAP_LABELS = {
+  high_gap: "You already follow Taiwanese at home — we'll get you speaking right away.",
+  mid_gap: "You catch everyday phrases — we'll build steady confidence line by line.",
+  beginner_ear: "Starting fresh — we'll take it slow with gentle pitch guides.",
+};
+const STAGE_LABELS = {
+  listen: 'Guided counter warm-up',
+  listen_fast_track: 'Fast-track listening',
+  notice: 'Tone & sandhi spotting',
+  shadow_or_roleplay: 'Jump into conversation',
+};
+const UNLOCK_NAMES = {
+  auntie_lin: 'Auntie Lin',
+  uncle_chen: 'Uncle Chen',
+};
 
 /* ==================== PLACEMENT VIEW ==================== */
 function renderPlacement() {
@@ -321,13 +348,14 @@ function renderPlacement() {
     const r = state.placementResult;
     $('res-tier-code').textContent = r.tier;
     $('res-tier-name').textContent = getTierDisplayName(r.tier);
-    $('res-summary').textContent = `Listening ear score: ${r.listeningScore}/100 · Gap profile: ${r.gapProfile.replace('_', ' ')}. We tailored Chapter 1 scaffolding to match your ear.`;
+    const gapCopy = GAP_LABELS[r.gapProfile] || "We've tuned Chapter 1 to match your ear.";
+    $('res-summary').textContent = `Ear check: ${r.listeningScore}/100 · ${gapCopy}`;
 
     $('res-scaffolding').innerHTML = `
-      <div class="scaf-item"><span>Entry stage</span><strong>${r.scaffolding.entryStage.replace(/_/g, ' ')}</strong></div>
-      <div class="scaf-item"><span>Audio speed</span><strong>${r.scaffolding.audioSpeed}×</strong></div>
-      <div class="scaf-item"><span>Tâi-lô by default</span><strong>${r.scaffolding.showTailoByDefault ? 'Shown' : 'Audio first'}</strong></div>
-      <div class="scaf-item"><span>Sandhi arrows</span><strong>${r.scaffolding.showSandhiArrows ? 'Shown' : 'Hidden'}</strong></div>
+      <div class="scaf-item"><span>Starting pace</span><strong>${STAGE_LABELS[r.scaffolding.entryStage] || r.scaffolding.entryStage}</strong></div>
+      <div class="scaf-item"><span>Shop audio speed</span><strong>${r.scaffolding.audioSpeed}×</strong></div>
+      <div class="scaf-item"><span>Tâi-lô hints</span><strong>${r.scaffolding.showTailoByDefault ? 'Shown by default' : 'Ear first'}</strong></div>
+      <div class="scaf-item"><span>Sandhi arrows</span><strong>${r.scaffolding.showSandhiArrows ? 'Shown' : 'Tucked away'}</strong></div>
     `;
     return;
   }
@@ -440,21 +468,22 @@ function renderChapter1() {
       position: syl.position,
       coda: syl.coda,
     });
-    const shifted = computed.surfaceTone !== syl.citationTone && syl.citationTone !== 0;
+    const surface = computed.primary;
+    const shifted = surface !== syl.citationTone && syl.citationTone !== 0;
     const pill = document.createElement('button');
     pill.type = 'button';
     pill.className = `syl-pill${shifted && showSandhi ? ' sandhi' : ''}`;
-    pill.title = `Click to hear ${syl.text} (Tone ${computed.surfaceTone})`;
+    pill.title = `Click to hear ${syl.text} (Tone ${surface})`;
     const toneLabel =
       showSandhi && shifted
-        ? `T${syl.citationTone}→T${computed.surfaceTone}`
+        ? `T${syl.citationTone}→T${surface}`
         : syl.citationTone === 0
         ? 'Neutral'
-        : `T${computed.surfaceTone}`;
+        : `T${surface}`;
     pill.innerHTML = `<span class="syl-text">${syl.text}</span><span class="syl-tone">${toneLabel}</span>`;
     pill.addEventListener('click', () => {
       sfx.unlock();
-      playToneContour(computed.surfaceTone);
+      playToneContour(surface);
     });
     sylWrap.appendChild(pill);
   }
@@ -469,8 +498,8 @@ function renderChapter1() {
 
     $('ch1-target-word').textContent = `${target.text}`;
     $('ch1-target-hint').textContent = sandhiRule
-      ? `Citation Tone ${target.citationTone} in non-final position — what pitch contour do you actually say?`
-      : `Citation Tone ${target.citationTone} — pick the matching pitch contour.`;
+      ? `Alone it's Tone ${target.citationTone} — before another word it shifts. Which pitch do you actually say?`
+      : `Tone ${target.citationTone} at the end of a phrase keeps its original pitch. Which contour matches?`;
 
     const guidePath = $('ch1-guide-path');
     guidePath.setAttribute('d', (TONE_META[expectedTone] || TONE_META[1]).path);
@@ -537,7 +566,8 @@ function renderChapter1() {
         }
         if (res.unlockedNow && res.unlockedNow.length > 0) {
           sfx.play('sfx_unlock_chime');
-          showToast(`Unlocked at the shop: ${res.unlockedNow.join(', ')}!`);
+          const prettyNames = res.unlockedNow.map((k) => UNLOCK_NAMES[k] || k).join(', ');
+          showToast(`New stall neighbor unlocked: ${prettyNames}!`);
         }
         saveState();
         renderChecklist();
@@ -564,8 +594,17 @@ function renderChecklist() {
     const li = document.createElement('li');
     const isDone = ch1DoneTurns.has(t.id);
     const isCurrent = i === ch1TurnIndex;
-    li.className = isCurrent ? 'active' : isDone ? 'done' : '';
-    li.textContent = `${t.turn}. ${t.speakerName}: ${t.englishGloss}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `check-btn${isCurrent ? ' active' : isDone ? ' done' : ''}`;
+    btn.textContent = `${t.turn}. ${t.speakerName}: ${t.englishGloss}`;
+    btn.addEventListener('click', () => {
+      sfx.unlock();
+      sfx.play('sfx_tap_wood');
+      ch1TurnIndex = i;
+      renderChapter1();
+    });
+    li.appendChild(btn);
     ul.appendChild(li);
   });
 }
@@ -588,7 +627,7 @@ const LAB_PHRASES = [
       { text: 'Guá', citationTone: 2 },
       { text: 'beh', citationTone: 4, coda: 'h' },
       { text: 'tsi̍t', citationTone: 8, coda: 't' },
-      { text: 'pue', citationTone: 1, isPhraseFinal: true },
+      { text: 'pue', citationTone: 1, position: 'final' },
       { text: 'tsin', citationTone: 1 },
       { text: 'tsu', citationTone: 1 },
       { text: 'ling', citationTone: 1 },
@@ -609,10 +648,10 @@ const LAB_PHRASES = [
     gloss: "Grandma's milk tea is super good!",
     syllables: [
       { text: 'A', citationTone: 1 },
-      { text: 'má', citationTone: 2, isPhraseFinal: true },
+      { text: 'má', citationTone: 2, position: 'final' },
       { text: 'ê', citationTone: 5 },
       { text: 'ling', citationTone: 1 },
-      { text: 'tê', citationTone: 5, isPhraseFinal: true },
+      { text: 'tê', citationTone: 5, position: 'final' },
       { text: 'tsin', citationTone: 1 },
       { text: 'hó', citationTone: 2 },
       { text: 'lim', citationTone: 1 },
@@ -652,18 +691,19 @@ function renderLab() {
   const grid = $('lab-syllable-cards');
   grid.innerHTML = '';
   analyzed.forEach((item) => {
-    const shifted = item.surfaceTone !== item.citationTone && item.citationTone !== 0;
+    const surface = item.expectedSurfaceTone;
+    const shifted = surface !== item.citationTone && item.citationTone !== 0;
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `lab-card${shifted ? ' shifted' : ''}`;
     card.innerHTML = `
       <span class="lab-syl">${item.text}</span>
-      <span class="lab-rule">${shifted ? `T${item.citationTone} → T${item.surfaceTone}` : item.citationTone === 0 ? 'Neutral' : `T${item.surfaceTone} (keeps)`}</span>
-      <span class="lab-pos">${item.position} · ${item.rule}</span>
+      <span class="lab-rule">${shifted ? `T${item.citationTone} → T${surface}` : item.citationTone === 0 ? 'Neutral' : `T${surface} (keeps)`}</span>
+      <span class="lab-pos">${item.position} · ${item.ruleKey}</span>
     `;
     card.addEventListener('click', () => {
       sfx.unlock();
-      playToneContour(item.surfaceTone);
+      playToneContour(surface);
     });
     grid.appendChild(card);
   });
@@ -779,7 +819,14 @@ async function init() {
     }
   });
 
-  renderHub();
+  const initialHash = window.location.hash.replace(/^#/, '');
+  setView(VALID_VIEWS.has(initialHash) ? initialHash : 'hub', false);
+  window.addEventListener('hashchange', () => {
+    const h = window.location.hash.replace(/^#/, '');
+    if (VALID_VIEWS.has(h) && h !== activeView) {
+      setView(h, false);
+    }
+  });
 }
 
 init().catch((err) => {

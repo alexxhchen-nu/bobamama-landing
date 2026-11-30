@@ -344,12 +344,15 @@ button{font:inherit}
 .aside-art{border-radius:16px;border:3px solid var(--bark);margin-bottom:14px}
 .story-aside h3{font-size:1.15rem;margin-bottom:10px}
 .checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.checklist li{
-  font-size:14px;padding:8px 10px;border-radius:12px;
-  background:var(--chalk);border:2px solid rgba(122,86,73,.25);color:#4a342c;
+.check-btn{
+  appearance:none;width:100%;text-align:left;cursor:pointer;
+  font-size:14px;padding:9px 11px;border-radius:12px;
+  background:var(--chalk);border:2px solid rgba(122,86,73,.28);color:#4a342c;
+  transition:transform .12s var(--ease), background .14s, border-color .14s;
 }
-.checklist li.done{background:var(--leaf-pale);border-color:var(--leaf);color:var(--leaf-ink);font-weight:700}
-.checklist li.active{border-color:var(--bark-deep);background:var(--cta);color:var(--ink);font-weight:700}
+.check-btn:hover{transform:translateY(-1px);background:var(--leaf-pale);border-color:var(--bark)}
+.check-btn.done{background:var(--leaf-pale);border-color:var(--leaf);color:var(--leaf-ink);font-weight:700}
+.check-btn.active{border-color:var(--bark-deep);background:var(--cta);color:var(--ink);font-weight:700}
 
 /* Sandhi Lab */
 .dialect-switch{display:flex;gap:8px;flex-wrap:wrap}
