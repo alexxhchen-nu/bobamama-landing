@@ -86,16 +86,16 @@ img{max-width:100%;height:auto;display:block}
 .btn-sm{font-size:15px;padding:8px 16px;box-shadow:0 4px 0 #5f4136,inset 0 2px 0 rgba(255,255,255,.55)}
 .btn-ghost{background:var(--chalk);color:var(--bark)}
 
-/* hero — Miyazaki golden-hour sunlit boba stall */
+/* hero — sunlit ink-and-watercolor sketchbook boba stall */
 .hero{
-  position:relative;min-height:min(90vh,860px);display:grid;align-items:end;
-  color:var(--chalk);background:#2d1e18;overflow:hidden;
+  position:relative;min-height:min(86vh,780px);display:grid;align-items:center;
+  color:var(--ink);background:#F8EAD1;overflow:hidden;
   border-bottom:4px solid var(--bark);
 }
 .hero-bg{
   position:absolute;inset:0;
   background:
-    url(assets/bobamama-shop-hero.jpg) center 42%/cover no-repeat;
+    url(assets/bobamama-shop-hero.jpg) right center/cover no-repeat;
   /* Tier 3 drop-in ready when 2560×1440 WebP/JPG lands:
   background-image:image-set(
     url(assets/bobamama-shop-hero-2x.webp) type("image/webp"),
@@ -105,30 +105,29 @@ img{max-width:100%;height:auto;display:block}
   transform:scale(1.02);
   animation:ken 22s var(--ease) both;
 }
-@keyframes ken{from{transform:scale(1.07)}to{transform:scale(1.02)}}
+@keyframes ken{from{transform:scale(1.06)}to{transform:scale(1.02)}}
 .hero-veil{
   position:absolute;inset:0;
   background:
-    radial-gradient(680px 420px at 18% 12%, rgba(255,244,210,.22) 0%, transparent 62%),
-    linear-gradient(180deg, rgba(61,42,34,.04) 0%, rgba(61,42,34,.18) 46%, rgba(45,30,24,.86) 100%),
-    linear-gradient(90deg, rgba(45,30,24,.58) 0%, rgba(45,30,24,.24) 50%, rgba(45,30,24,.04) 100%);
+    linear-gradient(90deg, rgba(250,237,213,.94) 0%, rgba(250,237,213,.84) 32%, rgba(250,237,213,.22) 52%, rgba(250,237,213,0) 68%),
+    linear-gradient(180deg, rgba(250,237,213,.04) 0%, rgba(250,237,213,0) 76%, rgba(244,228,200,.42) 100%);
 }
 .hero-in{
   position:relative;z-index:1;
   max-width:1120px;width:100%;margin:0 auto;
-  padding:clamp(48px,8vh,96px) 24px 56px;
+  padding:clamp(44px,7vh,84px) 24px 52px;
   animation:rise .75s var(--ease) both;
 }
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .brand-mark{
   font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,6vw,4.2rem);
-  letter-spacing:.01em;margin:0 0 10px;color:var(--cta);
-  text-shadow:0 3px 0 rgba(45,30,24,.48), 0 10px 26px rgba(45,30,24,.35);
+  letter-spacing:.01em;margin:0 0 10px;color:var(--bark-deep);
+  text-shadow:0 3px 0 rgba(255,249,236,.95), 0 6px 18px rgba(250,237,213,.7);
 }
-.hero h1{font-size:clamp(1.85rem,4.2vw,3.1rem);max-width:16ch;margin-bottom:14px;text-shadow:0 2px 12px rgba(45,30,24,.35)}
-.lede{font-size:1.12rem;max-width:42ch;opacity:.96;margin-bottom:22px;text-shadow:0 1px 8px rgba(45,30,24,.32)}
+.hero h1{font-size:clamp(1.85rem,4.2vw,3.05rem);max-width:15ch;margin-bottom:14px;color:var(--ink);text-shadow:0 2px 0 rgba(255,249,236,.85)}
+.lede{font-size:1.12rem;max-width:38ch;color:var(--bark-deep);margin-bottom:22px;text-shadow:0 1px 0 rgba(255,249,236,.8)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
-.tiny{font-size:.9rem;opacity:.88}
+.tiny{font-size:.9rem;color:#5B3F34;opacity:.92}
 
 .shop,.tones,.heritage,.join{padding:76px 24px}
 .tones,.heritage,.join{border-top:2px dashed rgba(122,86,73,.18)}
@@ -402,7 +401,11 @@ img{max-width:100%;height:auto;display:block}
   .bar-r .btn-sm{padding:10px 12px;font-size:14px;min-height:44px}
   .foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
   .hero{min-height:min(88vh,720px);align-items:end}
-  .hero-bg{background-position:68% 36%}
+  .hero-bg{background-position:78% 18%}
+  .hero-veil{
+    background:
+      linear-gradient(180deg, rgba(250,237,213,0) 0%, rgba(250,237,213,.15) 34%, rgba(250,237,213,.90) 64%, rgba(248,234,209,.98) 100%);
+  }
   .brand-mark{font-size:clamp(2rem,10vw,3rem)}
   .cta-row .btn{width:100%;justify-content:center}
   .signup{padding:20px 18px}
