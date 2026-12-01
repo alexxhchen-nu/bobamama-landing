@@ -139,6 +139,11 @@ export function createLearnerProfile(learnerId, placementResult = null) {
         bestRoleplayAccuracy: 0,
         completedAt: null,
       },
+      ch3: {
+        status: 'not_started',
+        bestRoleplayAccuracy: 0,
+        completedAt: null,
+      },
     },
     unlocks: {
       grandma: { unlocked: true, reason: 'starter', unlockedAt: null },

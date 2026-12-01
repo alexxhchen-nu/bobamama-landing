@@ -1486,6 +1486,258 @@
       ],
       "dependencies": ["doc_audio_production_spec"],
       "notes": "Chapter 2 Vocab: tsiok hó-tsia̍h (足好食)."
+    },
+    {
+      "id": "ch3_scene",
+      "featureId": "A-08",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "scene",
+      "files": [
+        { "path": "assets/scenes/ch3_scooter_run.webp", "format": "webp", "width": 1600, "height": 900 },
+        { "path": "assets/scenes/ch3_scooter_run.jpg", "format": "jpg", "width": 1600, "height": 900 }
+      ],
+      "dependencies": ["doc_art_bible"],
+      "notes": "External illustrator deliverable: Chapter 3 Uncle Chen's Scooter Run scene (1600x900)."
+    },
+    {
+      "id": "aud_ch3_dlg_01",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_01.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_01.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 1 (Uncle Chen): A-má, tāu-hue kap ling-tê tsuân-pōo pau hó--ah--bô?"
+    },
+    {
+      "id": "aud_ch3_dlg_02",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_02.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_02.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 2 (Learner model): Tân tsik hó! A-má kóng beh sàng khì hāng-á-kháu."
+    },
+    {
+      "id": "aud_ch3_dlg_03",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_03.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_03.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 3 (Uncle Chen): Thinn-khì beh lo̍h-hōo--ah, guá kín khiâ oo-tóo-bái khì!"
+    },
+    {
+      "id": "aud_ch3_dlg_04",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_04.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_04.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 4 (Bobamama): Tân tsik, lōo-bīn kút, mài khiâ siunn kín--ooh!"
+    },
+    {
+      "id": "aud_ch3_dlg_05",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_05.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_05.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 5 (Learner model): Tuì tò-pîng uan, tsi̍t-ē-á tō kàu--ah!"
+    },
+    {
+      "id": "aud_ch3_dlg_06",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_06.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_06.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 6 (Uncle Chen): Bô būn-tê! Guá tsit-má tshut-mn̂g, tsa̍p hun-tsing tō tńg--lâi."
+    },
+    {
+      "id": "aud_ch3_dlg_07",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_07.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_07.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 7 (Learner model): Tńg--lâi tsiah koh lim tsi̍t pue sio tê!"
+    },
+    {
+      "id": "aud_ch3_dlg_08",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_08.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_08.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 8 (Uncle Chen): Lí ê Tâi-gí tsiok tshing-tshó! Ta̍k-ke lóng thiann ū--ooh!"
+    },
+    {
+      "id": "aud_ch3_dlg_09",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_dlg_09.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_dlg_09.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Turn 9 (Learner model): Tân tsik sūn-hong! Lán bîn-á-tsài koh lâi khui-káng!"
+    },
+    {
+      "id": "aud_ch3_voc_tantsik",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_voc_tantsik.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_voc_tantsik.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Vocab: Tân tsik (陳叔)."
+    },
+    {
+      "id": "aud_ch3_voc_hangakhau",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_voc_hangakhau.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_voc_hangakhau.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Vocab: hāng-á-kháu (巷仔口)."
+    },
+    {
+      "id": "aud_ch3_voc_lohhoo",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_voc_lohhoo.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_voc_lohhoo.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Vocab: lo̍h-hōo--ah (落雨矣)."
+    },
+    {
+      "id": "aud_ch3_voc_topinguan",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_voc_topinguan.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_voc_topinguan.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Vocab: tuì tò-pîng uan (對倒爿彎)."
+    },
+    {
+      "id": "aud_ch3_voc_tsitma",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_voc_tsitma.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_voc_tsitma.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Vocab: tsit-má tshut-mn̂g (這馬出門)."
+    },
+    {
+      "id": "aud_ch3_voc_tsaphuntsing",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_voc_tsaphuntsing.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_voc_tsaphuntsing.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Vocab: tsa̍p hun-tsing (十分鐘)."
+    },
+    {
+      "id": "aud_ch3_voc_taigi",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_voc_taigi.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_voc_taigi.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Vocab: Tâi-gí tsiok tshing-tshó (臺語足清楚)."
+    },
+    {
+      "id": "aud_ch3_voc_binatsai",
+      "featureId": "A-11",
+      "track": "mvp",
+      "tier": 3,
+      "status": "external_required",
+      "category": "audio_speech",
+      "files": [
+        { "path": "assets/audio/speech/aud_ch3_voc_binatsai.ogg", "format": "ogg" },
+        { "path": "assets/audio/speech/aud_ch3_voc_binatsai.mp3", "format": "mp3" }
+      ],
+      "dependencies": ["doc_audio_production_spec"],
+      "notes": "Chapter 3 Vocab: bîn-á-tsài koh lâi (明仔載閣來)."
     }
   ]
 }
