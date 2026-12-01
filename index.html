@@ -83,7 +83,7 @@
           <button type="button" class="cast-btn" data-who="grandma" data-open="true" aria-pressed="true">
             <span class="cast-avatar cast-avatar-open" aria-hidden="true">
               <img class="cast-frame" src="assets/avatars/avatar-frame.svg" alt="" width="44" height="44" decoding="async">
-              <span class="cast-monogram">B</span>
+              <img class="cast-photo" src="assets/avatars/bobamama-2x.webp" alt="" width="36" height="36" decoding="async">
             </span>
             <span class="cast-meta">
               <span class="cast-name">Bobamama</span>
@@ -119,9 +119,39 @@
             </span>
           </button>
         </div>
-        <div class="bubble" id="bubble" role="status" aria-live="polite">
-          <strong id="who">Bobamama</strong>
-          <p id="say">Come sit. Order a drink. We'll fix your tones between customers.</p>
+        <div class="cast-dossier" id="cast-dossier" data-locked="false" data-placeholder="false">
+          <figure class="dossier-card" id="dossier-card">
+            <span class="dossier-no" id="dossier-no">NO. 01</span>
+            <div class="dossier-art-wrap">
+              <img class="dossier-art" id="dossier-art" src="assets/cards/card_bobamama.webp" alt="Bobamama character card" width="480" height="720" loading="lazy" decoding="async">
+              <span class="dossier-soon" id="dossier-soon" aria-hidden="true">Art coming soon</span>
+              <span class="dossier-seal" id="dossier-seal" aria-hidden="true">SEALED</span>
+            </div>
+            <figcaption class="dossier-plate">
+              <span class="dossier-name" id="dossier-name">Bobamama</span>
+              <span class="dossier-role" id="dossier-role">The Stall Keeper</span>
+            </figcaption>
+          </figure>
+          <div class="dossier-side">
+            <div class="bubble" id="bubble" role="status" aria-live="polite">
+              <strong id="who">Bobamama</strong>
+              <p id="say">Come sit. Order a drink. We'll fix your tones between customers.</p>
+            </div>
+            <dl class="dossier-notes" aria-label="Character card notes">
+              <div>
+                <dt>Signature</dt>
+                <dd id="dossier-phrase" lang="zh-Hant">?? (a-m?) ? Tone 2</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd id="dossier-focus">Falling pitch &amp; warm stall greetings</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd id="dossier-unlock">Open ? Chapter 1</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
 
