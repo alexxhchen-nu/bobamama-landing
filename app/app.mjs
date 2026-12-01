@@ -7,7 +7,7 @@ import {
   getDueReviews,
   evaluateUnlocks,
 } from './learning/engine/progress.mjs';
-import { buildReviewCards, buildWarmupCards } from './learning/engine/review-mapper.mjs';
+import { buildReviewCards, buildWarmupCards, getReviewPrompt } from './learning/engine/review-mapper.mjs';
 import { SfxEngine } from '../assets/audio/sfx-engine.js';
 
 const STORAGE_KEY = 'bobamama_mvp_state_v1';
@@ -431,7 +431,7 @@ function renderHub() {
     }
   }
   const due = getDueReviews(state.profile, { limit: 10 });
-  $('stat-due').textContent = `${due.length} items`;
+  $('stat-due').textContent = `${due.length} ${due.length === 1 ? 'item' : 'items'}`;
 
   const masteryWrap = $('mastery-list');
   const entries = [
@@ -1306,23 +1306,23 @@ function renderReviewCard() {
   fillEl.style.width = `${Math.round(((reviewIndex + 1) / reviewDeck.length) * 100)}%`;
   pulseProgressBar(fillEl);
 
-  $('rev-rule-kicker').textContent = sandhiRule
-    ? `Target sandhi · ${sandhiRule}`
-    : `Target tone · T${expectedTone}`;
-  $('rev-phrase-tailo').textContent = `${target.text}  (${card.tailo})`;
+  const reviewPrompt = getReviewPrompt(card);
+  $('rev-rule-kicker').textContent = reviewPrompt.kicker;
+  $('rev-phrase-tailo').textContent = target.text;
+  $('rev-context-sentence').textContent = card.tailo;
   $('rev-phrase-gloss').textContent = `${card.englishGloss}${card.mandarinGloss ? ` · ${card.mandarinGloss}` : ''}`;
-  $('rev-target-prompt').textContent = sandhiRule
-    ? `Citation T${target.citationTone} shifts before the next word (${sandhiRule}) — pick the spoken pitch.`
-    : `Final syllable keeps citation T${target.citationTone} — pick the matching pitch contour.`;
+  $('rev-target-prompt').textContent = reviewPrompt.prompt;
 
-  $('rev-guide-path').setAttribute('d', (TONE_META[expectedTone] || TONE_META[1]).path);
+  const guidePath = $('rev-guide-path');
+  guidePath.setAttribute('d', (TONE_META[expectedTone] || TONE_META[1]).path);
+  guidePath.style.opacity = '0'; // hidden until answered so it cannot spoil the answer
   const tryPath = $('rev-try-path');
   tryPath.style.opacity = '0';
 
   const verdict = $('rev-verdict');
   verdict.setAttribute('data-state', 'idle');
-  $('rev-v-title').textContent = 'Match the dashed pitch contour above.';
-  $('rev-v-body').textContent = 'No audio required — compare the shape and sandhi rule, then tap your answer.';
+  $('rev-v-title').textContent = 'Which pitch do you say out loud?';
+  $('rev-v-body').textContent = 'Tap a tone contour to check your answer and see the pitch curve compared.';
 
   const nextBtn = $('rev-next-btn');
   nextBtn.hidden = true;
@@ -1356,8 +1356,12 @@ function renderReviewCard() {
           .querySelectorAll('.chip')
           .forEach((c) => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
         playToneContour(toneNum);
+        guidePath.style.opacity = '0.85';
         tryPath.setAttribute('d', (TONE_META[toneNum] || TONE_META[7]).path);
         tryPath.style.opacity = '1';
+        if (sandhiRule) {
+          $('rev-rule-kicker').textContent = `Shift revealed · ${sandhiRule.replace('->', '→')}`;
+        }
 
         const isCorrect = toneNum === expectedTone;
         const fb = resolveFeedback(
