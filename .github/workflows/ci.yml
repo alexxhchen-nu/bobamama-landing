@@ -16,6 +16,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
+      # A unit test shells out to validate-assets.py, which needs Pillow.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install Pillow
       - run: node --test tests/unit
 
   validate-assets:
