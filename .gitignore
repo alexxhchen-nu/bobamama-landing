@@ -1,0 +1,28 @@
+# Dependencies and generated output
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Temporary files and logs
+*.log
+*.tmp
+.cache/
+tmp/
+.env
+.env.*
+
+# Local screenshots and notebook output (docs/reference-screenshot.png is already tracked)
+/screenshots/
+/screenshot*.png
+/Screenshot*.png
+.ipynb_checkpoints/
