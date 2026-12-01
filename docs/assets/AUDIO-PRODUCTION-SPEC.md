@@ -126,3 +126,11 @@
 - **对话音频（9 条）**：`aud_ch2_dlg_01` 至 `aud_ch2_dlg_09`（对应 `app/learning/data/chapter2-snack-lane.json`，详见 `docs/learning/04-chapter2-auntie-lin.md`）。
 - **核心词汇音频（8 条）**：`aud_ch2_voc_limai`、`aud_ch2_voc_tauhue`、`aud_ch2_voc_tshautauhu`、`aud_ch2_voc_oatsian`、`aud_ch2_voc_titsiatsiah`、`aud_ch2_voc_pautngkhi`、`aud_ch2_voc_banbantsiah`、`aud_ch2_voc_tsiokhotsiah`。
 - **交付规格**：与第 1 章一致（48kHz / 24-bit 母带，输出 OGG + MP3，响度 -16 LUFS，未棚录前在 `assets/asset-manifest.json` 诚实保持 `external_required`）。
+
+---
+
+## 补充：第 3 章（陈叔的机车外送）棚录清单（Tier 3 `external_required`）
+
+- **对话音频（9 条）**：`aud_ch3_dlg_01` 至 `aud_ch3_dlg_09`（对应 `app/learning/data/chapter3-scooter-run.json`，详见 `docs/learning/05-chapter3-uncle-chen.md`）。
+- **核心词汇音频（8 条）**：`aud_ch3_voc_tantsik`、`aud_ch3_voc_hangakhau`、`aud_ch3_voc_lohhoo`、`aud_ch3_voc_topinguan`、`aud_ch3_voc_tsitma`、`aud_ch3_voc_tsaphuntsing`、`aud_ch3_voc_taigi`、`aud_ch3_voc_binatsai`。
+- **交付规格**：与第 1/2 章一致（48kHz / 24-bit 母带，输出 OGG + MP3，响度 -16 LUFS，未棚录前诚实保持 `external_required`）。

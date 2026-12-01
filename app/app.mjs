@@ -78,11 +78,12 @@ let activeView = 'hub';
 let activeChapterId = 'ch1';
 let activeCastId = 'grandma';
 let castLineIdx = {};
-let chapterTurnIndex = { ch1: 0, ch2: 0 };
-let doneTurnsByChapter = { ch1: new Set(), ch2: new Set() };
+let chapterTurnIndex = { ch1: 0, ch2: 0, ch3: 0 };
+let doneTurnsByChapter = { ch1: new Set(), ch2: new Set(), ch3: new Set() };
 let chapterSessionStats = {
   ch1: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
   ch2: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
+  ch3: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
 };
 let labAccent = 'general';
 let labPhraseIdx = 0;
@@ -140,6 +141,9 @@ function ensureProfileChapters(profile) {
   if (!safe.chapters.ch2) {
     safe.chapters.ch2 = { status: 'not_started', bestRoleplayAccuracy: 0, completedAt: null };
   }
+  if (!safe.chapters.ch3) {
+    safe.chapters.ch3 = { status: 'not_started', bestRoleplayAccuracy: 0, completedAt: null };
+  }
   return safe;
 }
 
@@ -157,6 +161,9 @@ function loadState() {
             : [],
           ch2: Array.isArray(parsed.completedTurnsByChapter?.ch2)
             ? parsed.completedTurnsByChapter.ch2
+            : [],
+          ch3: Array.isArray(parsed.completedTurnsByChapter?.ch3)
+            ? parsed.completedTurnsByChapter.ch3
             : [],
         };
         return {
@@ -176,7 +183,7 @@ function loadState() {
     placementAnswers: {},
     placementResult: null,
     profile: createLearnerProfile('learner-web'),
-    completedTurnsByChapter: { ch1: [], ch2: [] },
+    completedTurnsByChapter: { ch1: [], ch2: [], ch3: [] },
   };
 }
 
@@ -193,6 +200,7 @@ function saveState() {
         completedTurnsByChapter: {
           ch1: [...doneTurnsByChapter.ch1],
           ch2: [...doneTurnsByChapter.ch2],
+          ch3: [...doneTurnsByChapter.ch3],
         },
       })
     );
@@ -222,22 +230,45 @@ function addPearls(n) {
   saveState();
 }
 
-const VALID_VIEWS = new Set(['hub', 'placement', 'chapter1', 'chapter2', 'review', 'lab']);
+const VALID_VIEWS = new Set(['hub', 'placement', 'chapters', 'chapter1', 'chapter2', 'chapter3', 'review', 'lab']);
+
+function renderChapterSwitcher(currentChapterId) {
+  const auntieOpen = Boolean(state.profile.unlocks?.auntie?.unlocked);
+  const driverOpen = Boolean(state.profile.unlocks?.driver?.unlocked);
+  const labels = {
+    ch1: 'Ch 1 · Bobamama',
+    ch2: auntieOpen ? 'Ch 2 · Auntie Lin' : '🔒 Ch 2 · Auntie Lin',
+    ch3: driverOpen ? 'Ch 3 · Uncle Chen' : '🔒 Ch 3 · Uncle Chen',
+  };
+  document.querySelectorAll('.chapter-pill[data-chapter-tab]').forEach((btn) => {
+    const ch = btn.dataset.chapterTab;
+    btn.textContent = labels[ch] || btn.textContent;
+    btn.setAttribute('aria-pressed', ch === currentChapterId ? 'true' : 'false');
+    const isLocked = (ch === 'ch2' && !auntieOpen) || (ch === 'ch3' && !driverOpen);
+    btn.classList.toggle('is-locked', isLocked);
+  });
+}
 
 function setView(viewName, syncHash = true) {
-  const safeView = VALID_VIEWS.has(viewName) ? viewName : 'hub';
+  let safeView = VALID_VIEWS.has(viewName) ? viewName : 'hub';
+  if (safeView === 'chapters') {
+    safeView =
+      activeChapterId === 'ch3' ? 'chapter3' : activeChapterId === 'ch2' ? 'chapter2' : 'chapter1';
+  }
   activeView = safeView;
   if (syncHash && window.location.hash !== `#${safeView}`) {
     window.history.replaceState(null, '', `#${safeView}`);
   }
+  const isChapterView = safeView === 'chapter1' || safeView === 'chapter2' || safeView === 'chapter3';
   document.querySelectorAll('.nav-tab').forEach((btn) => {
-    if (btn.dataset.view === safeView) {
+    const isCurrent =
+      btn.dataset.view === safeView || (isChapterView && btn.dataset.view === 'chapters');
+    if (isCurrent) {
       btn.setAttribute('aria-current', 'page');
     } else {
       btn.removeAttribute('aria-current');
     }
   });
-  const isChapterView = safeView === 'chapter1' || safeView === 'chapter2';
   document.querySelectorAll('[data-view-panel]').forEach((panel) => {
     const panelName = panel.dataset.viewPanel;
     if (panelName === 'chapter') {
@@ -251,6 +282,7 @@ function setView(viewName, syncHash = true) {
   if (safeView === 'placement') renderPlacement();
   if (safeView === 'chapter1') renderChapter('ch1');
   if (safeView === 'chapter2') renderChapter('ch2');
+  if (safeView === 'chapter3') renderChapter('ch3');
   if (safeView === 'review') renderReview();
   if (safeView === 'lab') renderLab();
 }
@@ -277,23 +309,71 @@ function renderHub() {
   const openCount = 2 + (auntieOpen ? 1 : 0) + (driverOpen ? 1 : 0);
   $('unlock-summary').textContent = `${openCount} / 4 open`;
 
+  const placementBtn = $('btn-start-placement');
+  const ch1HubBtn = $('btn-start-ch1');
   const ch2HubBtn = $('btn-start-ch2');
+  const hubLede = $('hub-lede');
+
+  if (hubLede) {
+    if (driverOpen) {
+      hubLede.textContent =
+        "All 4 neighbors on Bobamama's lane are open — ride along with Uncle Chen in Chapter 3 or keep your tones sharp in Daily Review.";
+    } else if (auntieOpen) {
+      hubLede.textContent =
+        "Auntie Lin's snack lane is lit up! Jump into Chapter 2 next door or warm up your ears with a quick Daily Review.";
+    } else {
+      hubLede.textContent =
+        "Start with a 2-minute ear check, pull up a stool for Chapter 1, or unlock Auntie Lin's snack lane next door.";
+    }
+  }
+
   if (ch2HubBtn) {
-    ch2HubBtn.textContent = auntieOpen ? 'Play Chapter 2 · Snack Lane' : 'Chapter 2 (Locked)';
+    if (driverOpen) {
+      ch2HubBtn.textContent = 'Play Chapter 3 · Scooter Run';
+    } else if (auntieOpen) {
+      ch2HubBtn.textContent = 'Play Chapter 2 · Snack Lane';
+    } else {
+      ch2HubBtn.textContent = 'Chapter 2 (Locked)';
+    }
+  }
+
+  if (placementBtn && ch1HubBtn && ch2HubBtn) {
+    if (state.placementResult) {
+      placementBtn.textContent = 'Retake Ear Check';
+      placementBtn.classList.add('btn-ghost');
+      if (auntieOpen || driverOpen) {
+        ch1HubBtn.classList.add('btn-ghost');
+        ch2HubBtn.classList.remove('btn-ghost');
+      } else {
+        ch1HubBtn.classList.remove('btn-ghost');
+        ch2HubBtn.classList.add('btn-ghost');
+      }
+    } else {
+      placementBtn.textContent = 'Take Heritage Ear Check';
+      placementBtn.classList.remove('btn-ghost');
+      ch1HubBtn.classList.add('btn-ghost');
+      ch2HubBtn.classList.add('btn-ghost');
+    }
   }
 
   const grid = $('hub-cast');
   grid.innerHTML = '';
   for (const c of CAST_DATA) {
     const isUnlocked = c.alwaysOpen || Boolean(unlocks[c.unlockKey]?.unlocked);
-    const isIlluminated = c.id === 'auntie' && isUnlocked;
+    const isIlluminated = (c.id === 'auntie' || c.id === 'driver') && isUnlocked;
+    const statusLabel =
+      c.id === 'auntie' && isUnlocked
+        ? 'Stall Open'
+        : c.id === 'driver' && isUnlocked
+        ? 'Scooter Open'
+        : 'Open';
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `cast-card${isUnlocked ? '' : ' locked'}${isIlluminated ? ' illuminated' : ''}`;
     btn.setAttribute('aria-pressed', activeCastId === c.id ? 'true' : 'false');
     btn.innerHTML = isUnlocked
       ? `<span class="avatar-chip"><img src="../assets/avatars/avatar-frame.svg" alt="" width="40" height="40"><span class="avatar-letter">${c.letter}</span></span>
-         <span class="cast-meta"><span class="cast-name">${c.name}</span><span class="cast-status">${isIlluminated ? 'Stall Open' : 'Open'}</span></span>`
+         <span class="cast-meta"><span class="cast-name">${c.name}</span><span class="cast-status">${statusLabel}</span></span>`
       : `<span class="avatar-chip"><img src="${c.lockedImg}" alt="" width="40" height="40"></span>
          <span class="cast-meta"><span class="cast-name">${c.name}</span><span class="cast-status">Locked</span></span>`;
     btn.addEventListener('click', () => {
@@ -317,8 +397,19 @@ function renderHub() {
   }
 
   const bubbleActions = $('hub-bubble-actions');
-  if (bubbleActions) {
-    bubbleActions.hidden = !(auntieOpen && activeCastId === 'auntie');
+  const bubbleCta = $('hub-ch2-cta');
+  if (bubbleActions && bubbleCta) {
+    if (auntieOpen && activeCastId === 'auntie') {
+      bubbleActions.hidden = false;
+      bubbleCta.textContent = "Visit Auntie Lin's Snack Lane →";
+      bubbleCta.dataset.targetView = 'chapter2';
+    } else if (driverOpen && activeCastId === 'driver') {
+      bubbleActions.hidden = false;
+      bubbleCta.textContent = 'Ride with Uncle Chen (Ch 3) →';
+      bubbleCta.dataset.targetView = 'chapter3';
+    } else {
+      bubbleActions.hidden = true;
+    }
   }
 
   $('stat-tier').textContent = state.placementResult
@@ -327,9 +418,17 @@ function renderHub() {
   const ch1Total = datasets.chapter1Data.dialogue.length;
   $('stat-ch1').textContent = `${doneTurnsByChapter.ch1.size} / ${ch1Total} turns`;
   const ch2Total = datasets.chapter2Data.dialogue.length;
+  const ch3Total = datasets.chapter3Data.dialogue.length;
+  const statCh2Label = $('stat-ch2-label');
   const statCh2 = $('stat-ch2');
   if (statCh2) {
-    statCh2.textContent = auntieOpen ? `${doneTurnsByChapter.ch2.size} / ${ch2Total} turns` : 'Locked';
+    if (driverOpen) {
+      if (statCh2Label) statCh2Label.textContent = 'Chapter 3';
+      statCh2.textContent = `${doneTurnsByChapter.ch3.size} / ${ch3Total} turns`;
+    } else {
+      if (statCh2Label) statCh2Label.textContent = 'Chapter 2';
+      statCh2.textContent = auntieOpen ? `${doneTurnsByChapter.ch2.size} / ${ch2Total} turns` : 'Locked';
+    }
   }
   const due = getDueReviews(state.profile, { limit: 10 });
   $('stat-due').textContent = `${due.length} items`;
@@ -346,7 +445,7 @@ function renderHub() {
     ...Object.entries(state.profile.sandhiStats || {})
       .filter(([, v]) => (v.attempts || 0) > 0)
       .map(([k, v]) => ({
-        label: `Sandhi ${k}`,
+        label: `Sandhi ${k.replace(/->/g, '→')}`,
         emaAccuracy: v.emaAccuracy,
         attempts: v.attempts,
       })),
@@ -359,8 +458,9 @@ function renderHub() {
       .slice(0, 6)
       .map((e) => {
         const pct = Math.round((e.emaAccuracy || 0) * 100);
+        const unit = e.attempts === 1 ? 'try' : 'tries';
         return `<div class="mastery-item">
-          <div class="mastery-top"><span>${e.label}</span><span>${pct}% (${e.attempts})</span></div>
+          <div class="mastery-top"><span>${e.label}</span><span>${pct}% (${e.attempts} ${unit})</span></div>
           <div class="mastery-bar"><div class="mastery-fill" style="width:${pct}%"></div></div>
         </div>`;
       })
@@ -477,7 +577,7 @@ function renderPlacement() {
   }
 }
 
-/* ==================== SHARED CHAPTER STORY VIEW (Ch1 & Ch2) ==================== */
+/* ==================== SHARED CHAPTER STORY VIEW (Ch1, Ch2 & Ch3) ==================== */
 const CHAPTER_META = {
   ch1: {
     dataKey: 'chapter1Data',
@@ -494,6 +594,14 @@ const CHAPTER_META = {
     checklistTitle: 'Chapter 2 Checklist',
     finishLabel: 'Finish Chapter 2',
     recapTitle: 'Snack Lane Regular!',
+  },
+  ch3: {
+    dataKey: 'chapter3Data',
+    subtitle:
+      "Ride along with Uncle Chen's afternoon scooter run — combine all 7 tones, checked-tone sandhi, and neutral-tone endings in natural alley banter.",
+    checklistTitle: 'Chapter 3 Checklist',
+    finishLabel: 'Finish Chapter 3',
+    recapTitle: 'Alley Regular!',
   },
 };
 
@@ -531,41 +639,137 @@ function pulseProgressBar(el) {
   el.classList.add('pulse');
 }
 
-function renderLockedGate() {
+function formatMasteryStat(stat, minAttempts = 2) {
+  if (!stat || (stat.attempts || 0) === 0) {
+    return `Not tried yet (0/${minAttempts})`;
+  }
+  return `${Math.round((stat.emaAccuracy || 0) * 100)}% (${stat.attempts}/${minAttempts})`;
+}
+
+function renderLockedGate(chapterId = 'ch2') {
   $('ch-story-layout').hidden = true;
   $('ch-backflow-panel').hidden = true;
   $('ch-recap-panel').hidden = true;
   $('ch-toggles').hidden = true;
   $('ch-locked-panel').hidden = false;
 
-  const ch1 = state.profile.chapters?.ch1 || {};
-  const ch1Ok = ch1.status === 'completed' && (ch1.bestRoleplayAccuracy || 0) >= 0.7;
-  const t2 = state.profile.toneStats?.T2 || { attempts: 0, emaAccuracy: 0.5 };
-  const s21 = state.profile.sandhiStats?.['2->1'] || { attempts: 0, emaAccuracy: 0.5 };
-  const s17 = state.profile.sandhiStats?.['1->7'] || { attempts: 0, emaAccuracy: 0.5 };
+  const lockedImg = $('ch-locked-img');
+  const lockedBadge = $('ch-locked-badge');
+  const lockedTitle = $('ch-locked-title');
+  const lockedLede = $('ch-locked-lede');
+  const primaryBtn = $('btn-locked-go-ch1');
+  const secondaryBtn = $('btn-locked-go-hub');
 
-  const criteria = [
-    {
-      label: 'Complete Chapter 1 (≥70% accuracy)',
-      met: ch1Ok,
-      status: ch1Ok ? 'Done' : ch1.status === 'completed' ? `${Math.round((ch1.bestRoleplayAccuracy || 0) * 100)}%` : 'In progress',
-    },
-    {
-      label: 'Tone 2 (T2) mastery (≥2 tries, ≥65%)',
-      met: t2.attempts >= 2 && t2.emaAccuracy >= 0.65,
-      status: `${Math.round((t2.emaAccuracy || 0) * 100)}% (${t2.attempts}/2)`,
-    },
-    {
-      label: 'Sandhi 2→1 mastery (≥2 tries, ≥65%)',
-      met: s21.attempts >= 2 && s21.emaAccuracy >= 0.65,
-      status: `${Math.round((s21.emaAccuracy || 0) * 100)}% (${s21.attempts}/2)`,
-    },
-    {
-      label: 'Sandhi 1→7 mastery (≥2 tries, ≥65%)',
-      met: s17.attempts >= 2 && s17.emaAccuracy >= 0.65,
-      status: `${Math.round((s17.emaAccuracy || 0) * 100)}% (${s17.attempts}/2)`,
-    },
-  ];
+  let criteria = [];
+  if (chapterId === 'ch3') {
+    if (lockedImg) {
+      lockedImg.src = '../assets/avatars/uncle-chen-locked.svg';
+      lockedImg.alt = 'Uncle Chen locked silhouette';
+    }
+    if (lockedBadge) lockedBadge.textContent = 'Scooter engine not warmed up yet';
+    if (lockedTitle) lockedTitle.textContent = "Unlock Uncle Chen's Scooter Run";
+    if (lockedLede) {
+      lockedLede.textContent =
+        "First unlock Auntie Lin's Snack Lane (Ch 2), then either finish Chapter 2 or master 5+ tones across 3 daily reviews to ride along with Uncle Chen.";
+    }
+
+    const auntieOpen = Boolean(state.profile.unlocks?.auntie?.unlocked);
+    const ch2 = state.profile.chapters?.ch2 || {};
+    const ch2Ok = ch2.status === 'completed' && (ch2.bestRoleplayAccuracy || 0) >= 0.7;
+    const allStats = [
+      ...Object.values(state.profile.toneStats || {}),
+      ...Object.values(state.profile.sandhiStats || {}),
+    ];
+    const masteredKeys = allStats.filter(
+      (s) => (s.attempts || 0) >= 1 && (s.emaAccuracy || 0) >= 0.75
+    ).length;
+    const reviewSessions = state.profile.reviewSessionsCompleted || 0;
+    const masteryPathOk = masteredKeys >= 5 && reviewSessions >= 3;
+
+    criteria = [
+      {
+        label: "Step 1 · Unlock Auntie Lin's Snack Lane (Ch 2)",
+        met: auntieOpen,
+        status: auntieOpen ? 'Open' : 'Locked',
+      },
+      {
+        label: 'Then Path A · Complete Chapter 2 (≥70% accuracy)',
+        met: ch2Ok,
+        status: ch2Ok
+          ? 'Done'
+          : ch2.status === 'completed'
+          ? `${Math.round((ch2.bestRoleplayAccuracy || 0) * 100)}%`
+          : 'Not completed',
+      },
+      {
+        label: 'Or Path B · Master ≥5 tones/shifts (≥75%) + ≥3 reviews',
+        met: masteryPathOk,
+        status: `${masteredKeys}/5 tones · ${reviewSessions}/3 reviews`,
+      },
+    ];
+
+    if (primaryBtn) {
+      primaryBtn.textContent = auntieOpen ? 'Go to Chapter 2' : 'Unlock Ch 2 via Chapter 1';
+      primaryBtn.dataset.targetView = auntieOpen ? 'chapter2' : 'chapter1';
+    }
+    if (secondaryBtn) {
+      secondaryBtn.textContent = 'Daily Review';
+      secondaryBtn.dataset.targetView = 'review';
+    }
+  } else {
+    if (lockedImg) {
+      lockedImg.src = '../assets/avatars/auntie-lin-locked.svg';
+      lockedImg.alt = 'Auntie Lin locked silhouette';
+    }
+    if (lockedBadge) lockedBadge.textContent = 'Stall lantern not lit yet';
+    if (lockedTitle) lockedTitle.textContent = "Unlock Auntie Lin's Snack Lane";
+    if (lockedLede) {
+      lockedLede.textContent =
+        "Finish Chapter 1 at Bobamama's counter and build steady tone mastery to light up Auntie Lin's stall next door.";
+    }
+
+    const ch1 = state.profile.chapters?.ch1 || {};
+    const ch1Ok = ch1.status === 'completed' && (ch1.bestRoleplayAccuracy || 0) >= 0.7;
+    const t2 = state.profile.toneStats?.T2 || { attempts: 0, emaAccuracy: 0.5 };
+    const s21 = state.profile.sandhiStats?.['2->1'] || { attempts: 0, emaAccuracy: 0.5 };
+    const s17 = state.profile.sandhiStats?.['1->7'] || { attempts: 0, emaAccuracy: 0.5 };
+
+    criteria = [
+      {
+        label: 'Complete Chapter 1 (≥70% accuracy)',
+        met: ch1Ok,
+        status: ch1Ok
+          ? 'Done'
+          : ch1.status === 'completed'
+          ? `${Math.round((ch1.bestRoleplayAccuracy || 0) * 100)}%`
+          : 'In progress',
+      },
+      {
+        label: 'Tone 2 (T2) mastery (≥2 tries, ≥65%)',
+        met: t2.attempts >= 2 && t2.emaAccuracy >= 0.65,
+        status: formatMasteryStat(t2, 2),
+      },
+      {
+        label: 'Sandhi 2→1 mastery (≥2 tries, ≥65%)',
+        met: s21.attempts >= 2 && s21.emaAccuracy >= 0.65,
+        status: formatMasteryStat(s21, 2),
+      },
+      {
+        label: 'Sandhi 1→7 mastery (≥2 tries, ≥65%)',
+        met: s17.attempts >= 2 && s17.emaAccuracy >= 0.65,
+        status: formatMasteryStat(s17, 2),
+      },
+    ];
+
+    if (primaryBtn) {
+      primaryBtn.textContent = 'Practice Chapter 1';
+      primaryBtn.dataset.targetView = 'chapter1';
+    }
+    if (secondaryBtn) {
+      secondaryBtn.textContent = 'Back to Shop Hub';
+      secondaryBtn.dataset.targetView = 'hub';
+    }
+  }
 
   const ul = $('ch2-unlock-criteria');
   ul.innerHTML = criteria
@@ -718,8 +922,10 @@ function renderChapterRecap(chapterId, accuracy, newlyUnlocked) {
   $('recap-title').textContent = meta.recapTitle;
   $('recap-summary').textContent =
     chapterId === 'ch1'
-      ? 'Nice work at Bobamama\'s counter! Your tone shifts are already sounding warmer.'
-      : 'Auntie Lin loved chatting with you! Your 7→3, Tone 5, and checked-tone shifts are coming together.';
+      ? "Nice work at Bobamama's counter! Your tone shifts are already sounding warmer."
+      : chapterId === 'ch2'
+      ? 'Auntie Lin loved chatting with you! Your 7→3, Tone 5, and checked-tone shifts are coming together.'
+      : "You've chatted with everyone on Bobamama's lane! Your tones, sandhi chains, and neutral endings sound like a true alley regular.";
 
   const pct = Math.round(accuracy * 100);
   $('recap-metrics').innerHTML = `
@@ -739,7 +945,7 @@ function renderChapterRecap(chapterId, accuracy, newlyUnlocked) {
     $('recap-unlock-title').textContent = `New stall lit up: ${names}!`;
     $('recap-unlock-body').textContent = newlyUnlocked.includes('auntie')
       ? "Auntie Lin's snack lane next door is now open — pull up a stool for Chapter 2!"
-      : 'Uncle Chen just rolled up on his scooter! Check the Shop Hub to say hi.';
+      : "Uncle Chen just rolled up on his scooter — hop on for Chapter 3's delivery run!";
     showToast(`New stall neighbor unlocked: ${names}!`);
   } else {
     banner.hidden = true;
@@ -750,6 +956,12 @@ function renderChapterRecap(chapterId, accuracy, newlyUnlocked) {
     primaryBtn.onclick = () => {
       sfx.play('sfx_cup_clink');
       setView('chapter2');
+    };
+  } else if (chapterId === 'ch2' && state.profile.unlocks?.driver?.unlocked) {
+    primaryBtn.textContent = "Play Chapter 3 · Uncle Chen's Run →";
+    primaryBtn.onclick = () => {
+      sfx.play('sfx_cup_clink');
+      setView('chapter3');
     };
   } else {
     primaryBtn.textContent = 'Back to Shop Hub';
@@ -769,6 +981,7 @@ function renderChapterRecap(chapterId, accuracy, newlyUnlocked) {
 
 function renderChapter(chapterId) {
   activeChapterId = chapterId;
+  renderChapterSwitcher(chapterId);
   const meta = CHAPTER_META[chapterId] || CHAPTER_META.ch1;
   const chData = getChapterDataset(chapterId);
   $('ch1-title').textContent = chData.titleEn;
@@ -776,7 +989,11 @@ function renderChapter(chapterId) {
   $('ch-checklist-title').textContent = meta.checklistTitle;
 
   if (chapterId === 'ch2' && !state.profile.unlocks?.auntie?.unlocked) {
-    renderLockedGate();
+    renderLockedGate('ch2');
+    return;
+  }
+  if (chapterId === 'ch3' && !state.profile.unlocks?.driver?.unlocked) {
+    renderLockedGate('ch3');
     return;
   }
 
@@ -801,10 +1018,11 @@ function renderChapter(chapterId) {
   fillEl.style.width = `${Math.round((turn.turn / dialogue.length) * 100)}%`;
   pulseProgressBar(fillEl);
 
-  const letterMap = { grandma: 'B', auntie: 'L', aming: 'A', learner: 'Y' };
+  const letterMap = { grandma: 'B', auntie: 'L', driver: 'C', aming: 'A', learner: 'Y' };
   const roleMap = {
     grandma: 'Stall owner',
     auntie: 'Snack lane neighbor',
+    driver: 'Scooter delivery neighbor',
     aming: 'Regular customer',
     learner: 'Your turn to speak',
   };
@@ -824,6 +1042,11 @@ function renderChapter(chapterId) {
 
   const sylWrap = $('ch1-syllables');
   sylWrap.innerHTML = '';
+  const drillTarget = turn.speaker === 'learner' ? getTargetSyllableForTurn(turn) : null;
+  const shouldMaskTarget = Boolean(drillTarget && !doneSet.has(turn.id));
+  let maskedPillToneEl = null;
+  let maskedRevealLabel = '';
+
   for (const syl of turn.syllables) {
     const computed = getSurfaceTone(syl.citationTone, {
       position: syl.position,
@@ -831,17 +1054,29 @@ function renderChapter(chapterId) {
     });
     const surface = computed.primary;
     const shifted = surface !== syl.citationTone && syl.citationTone !== 0;
+    const isTargetSyl = shouldMaskTarget && syl === drillTarget;
     const pill = document.createElement('button');
     pill.type = 'button';
     pill.className = `syl-pill${shifted && showSandhi ? ' sandhi' : ''}`;
-    pill.title = `Click to hear ${syl.text} (Tone ${surface})`;
-    const toneLabel =
+    pill.title = isTargetSyl
+      ? `Target syllable: ${syl.text} — pick its spoken tone below`
+      : `Click to hear ${syl.text} (Tone ${surface})`;
+    const revealedLabel =
       showSandhi && shifted
         ? `T${syl.citationTone}→T${surface}`
         : syl.citationTone === 0
         ? 'Neutral'
         : `T${surface}`;
-    pill.innerHTML = `<span class="syl-text">${syl.text}</span><span class="syl-tone">${toneLabel}</span>`;
+    const displayLabel = isTargetSyl
+      ? shifted
+        ? `T${syl.citationTone}→?`
+        : 'T?'
+      : revealedLabel;
+    pill.innerHTML = `<span class="syl-text">${syl.text}</span><span class="syl-tone">${displayLabel}</span>`;
+    if (isTargetSyl) {
+      maskedPillToneEl = pill.querySelector('.syl-tone');
+      maskedRevealLabel = revealedLabel;
+    }
     pill.addEventListener('click', () => {
       sfx.unlock();
       playToneContour(surface);
@@ -852,7 +1087,7 @@ function renderChapter(chapterId) {
   const drillEl = $('ch1-drill');
   if (turn.speaker === 'learner') {
     drillEl.hidden = false;
-    const target = getTargetSyllableForTurn(turn);
+    const target = drillTarget;
     const expectedTone = target.surfaceTone;
     const sandhiRule = target.sandhiRule && target.sandhiRule !== 'final' ? target.sandhiRule : null;
 
@@ -869,10 +1104,13 @@ function renderChapter(chapterId) {
     const verdict = $('ch1-verdict');
     verdict.setAttribute('data-state', 'idle');
     $('ch1-v-title').textContent =
-      chapterId === 'ch2'
+      chapterId === 'ch3'
+        ? 'Pick the pitch contour Uncle Chen expects.'
+        : chapterId === 'ch2'
         ? 'Pick the pitch contour Auntie Lin expects.'
         : 'Pick the pitch contour Bobamama expects.';
-    $('ch1-v-body').textContent = 'Tap any option to hear the contour and get instant feedback.';
+    $('ch1-v-body').textContent =
+      'Match the dashed pitch curve above — tap any option to see & hear the contour (no audio needed).';
 
     const choiceTones = new Set([expectedTone, target.citationTone]);
     for (const fallback of [1, 2, 3, 5, 7, 8]) {
@@ -891,6 +1129,9 @@ function renderChapter(chapterId) {
         btn.textContent = (TONE_META[toneNum] || TONE_META[7]).label;
         btn.addEventListener('click', () => {
           sfx.unlock();
+          if (maskedPillToneEl && maskedRevealLabel) {
+            maskedPillToneEl.textContent = maskedRevealLabel;
+          }
           choicesWrap
             .querySelectorAll('.chip')
             .forEach((c) => c.setAttribute('aria-pressed', c === btn ? 'true' : 'false'));
@@ -1243,7 +1484,7 @@ const LAB_PHRASES = [
   },
   {
     title: 'Lîm a-î ê ô-á-tsian',
-    gloss: "Auntie Lin's oyster omelet (Ch2 · Compare Tone 5 Lîm/ê/ô: General 5→7 vs Northern 5→3)",
+    gloss: "Auntie Lin's oyster omelet (Compare Tone 5 Lîm/ê/ô: General 5→7 vs Northern 5→3)",
     syllables: [
       { text: 'Lîm', citationTone: 5 },
       { text: 'a', citationTone: 1 },
@@ -1256,7 +1497,7 @@ const LAB_PHRASES = [
   },
   {
     title: 'Tsiok hó-tsia̍h! Tāu-hue kap tshàu-tāu-hū',
-    gloss: 'Super delicious! Tofu pudding and stinky tofu (Ch2 · 4p→8, 7→3, 3→2)',
+    gloss: 'Super delicious! Tofu pudding and stinky tofu (4p→8, 7→3, 3→2)',
     syllables: [
       { text: 'Tsiok', citationTone: 4, coda: 'k' },
       { text: 'hó', citationTone: 2 },
@@ -1269,9 +1510,46 @@ const LAB_PHRASES = [
       { text: 'hū', citationTone: 7 },
     ],
   },
+  {
+    title: 'Thinn-khì beh lo̍h-hōo--ah!',
+    gloss: "It's about to rain! (1→7, 4h→2, 8h→3, pre-neutral Tone 7)",
+    syllables: [
+      { text: 'Thinn', citationTone: 1 },
+      { text: 'khì', citationTone: 3, position: 'final' },
+      { text: 'beh', citationTone: 4, coda: 'h' },
+      { text: 'lo̍h', citationTone: 8, coda: 'h' },
+      { text: 'hōo', citationTone: 7 },
+      { text: '--ah', citationTone: 0, neutral: true },
+    ],
+  },
+  {
+    title: 'Lán bîn-á-tsài koh lâi khui-káng!',
+    gloss: "Let's chat again tomorrow! (Compare Tone 5 bîn/lâi: General 5→7 vs Northern 5→3)",
+    syllables: [
+      { text: 'Lán', citationTone: 2 },
+      { text: 'bîn', citationTone: 5 },
+      { text: 'á', citationTone: 2 },
+      { text: 'tsài', citationTone: 3, position: 'final' },
+      { text: 'koh', citationTone: 4, coda: 'h' },
+      { text: 'lâi', citationTone: 5 },
+      { text: 'khui', citationTone: 1 },
+      { text: 'káng', citationTone: 2 },
+    ],
+  },
 ];
 
+function formatLabPosition(item) {
+  if (item.citationTone === 0 || item.ruleKey === 'neutral') return 'Neutral particle';
+  if (item.ruleKey === 'pre-neutral') return 'Before neutral · keeps tone';
+  if (item.position === 'final' || item.ruleKey === 'final') return 'Phrase-final · keeps tone';
+  return `Shifts ${(item.ruleKey || '').replace(/->/g, '→')}`;
+}
+
 function renderLab() {
+  document.querySelectorAll('[data-accent]').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.accent === labAccent ? 'true' : 'false');
+  });
+
   const picker = $('lab-phrases');
   picker.innerHTML = '';
   LAB_PHRASES.forEach((p, idx) => {
@@ -1311,7 +1589,7 @@ function renderLab() {
     card.innerHTML = `
       <span class="lab-syl">${item.text}</span>
       <span class="lab-rule">${shifted ? `T${item.citationTone} → T${surface}` : item.citationTone === 0 ? 'Neutral' : `T${surface} (keeps)`}</span>
-      <span class="lab-pos">${item.position} · ${item.ruleKey}</span>
+      <span class="lab-pos">${formatLabPosition(item)}</span>
     `;
     card.addEventListener('click', () => {
       sfx.unlock();
@@ -1323,20 +1601,29 @@ function renderLab() {
 
 /* ==================== BOOTSTRAP ==================== */
 async function init() {
-  const [sandhiRules, placementData, chapter1Data, chapter2Data, feedbackTemplates] =
+  const [sandhiRules, placementData, chapter1Data, chapter2Data, chapter3Data, feedbackTemplates] =
     await Promise.all([
       fetch('./learning/data/sandhi-rules.json').then((r) => r.json()),
       fetch('./learning/data/placement-v1.json').then((r) => r.json()),
       fetch('./learning/data/chapter1-boba-shop.json').then((r) => r.json()),
       fetch('./learning/data/chapter2-snack-lane.json').then((r) => r.json()),
+      fetch('./learning/data/chapter3-scooter-run.json').then((r) => r.json()),
       fetch('./learning/data/feedback-templates.json').then((r) => r.json()),
     ]);
 
-  datasets = { sandhiRules, placementData, chapter1Data, chapter2Data, feedbackTemplates };
+  datasets = {
+    sandhiRules,
+    placementData,
+    chapter1Data,
+    chapter2Data,
+    chapter3Data,
+    feedbackTemplates,
+  };
   state = loadState();
   doneTurnsByChapter = {
     ch1: new Set(state.completedTurnsByChapter?.ch1 || []),
     ch2: new Set(state.completedTurnsByChapter?.ch2 || []),
+    ch3: new Set(state.completedTurnsByChapter?.ch3 || []),
   };
 
   if (state.placementResult?.scaffolding) {
@@ -1349,6 +1636,17 @@ async function init() {
       sfx.unlock();
       sfx.play('sfx_tap_wood');
       setView(btn.dataset.view);
+    });
+  });
+
+  // In-chapter switcher pills (Ch 1 / Ch 2 / Ch 3)
+  document.querySelectorAll('.chapter-pill[data-chapter-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sfx.unlock();
+      sfx.play('sfx_tap_wood');
+      const ch = btn.dataset.chapterTab;
+      const targetView = ch === 'ch3' ? 'chapter3' : ch === 'ch2' ? 'chapter2' : 'chapter1';
+      setView(targetView);
     });
   });
 
@@ -1366,7 +1664,8 @@ async function init() {
   $('btn-start-ch2')?.addEventListener('click', () => {
     sfx.unlock();
     sfx.play('sfx_cup_clink');
-    setView('chapter2');
+    const target = state.profile.unlocks?.driver?.unlocked ? 'chapter3' : 'chapter2';
+    setView(target);
   });
   $('btn-start-review')?.addEventListener('click', () => {
     sfx.unlock();
@@ -1400,18 +1699,20 @@ async function init() {
     const deck = buildWarmupCards(state.profile, datasets, { limit: 4 });
     startReviewSession(deck, 'warmup');
   });
-  $('hub-ch2-cta')?.addEventListener('click', () => {
+  $('hub-ch2-cta')?.addEventListener('click', (e) => {
     sfx.unlock();
     sfx.play('sfx_cup_clink');
-    setView('chapter2');
+    const target = e.currentTarget?.dataset?.targetView || 'chapter2';
+    setView(target);
   });
   $('btn-reset-progress').addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY);
-    chapterTurnIndex = { ch1: 0, ch2: 0 };
-    doneTurnsByChapter = { ch1: new Set(), ch2: new Set() };
+    chapterTurnIndex = { ch1: 0, ch2: 0, ch3: 0 };
+    doneTurnsByChapter = { ch1: new Set(), ch2: new Set(), ch3: new Set() };
     chapterSessionStats = {
       ch1: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
       ch2: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
+      ch3: { attempts: 0, correct: 0, pearls: 0, missedQueue: [] },
     };
     state = loadState();
     sfx.play('sfx_tap_wood');
@@ -1420,15 +1721,17 @@ async function init() {
   });
 
   // Locked gate actions
-  $('btn-locked-go-ch1')?.addEventListener('click', () => {
+  $('btn-locked-go-ch1')?.addEventListener('click', (e) => {
     sfx.unlock();
     sfx.play('sfx_cup_clink');
-    setView('chapter1');
+    const target = e.currentTarget?.dataset?.targetView || 'chapter1';
+    setView(target);
   });
-  $('btn-locked-go-hub')?.addEventListener('click', () => {
+  $('btn-locked-go-hub')?.addEventListener('click', (e) => {
     sfx.unlock();
     sfx.play('sfx_tap_wood');
-    setView('hub');
+    const target = e.currentTarget?.dataset?.targetView || 'hub';
+    setView(target);
   });
 
   // Placement actions

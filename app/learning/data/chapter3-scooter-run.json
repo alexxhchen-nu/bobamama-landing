@@ -1,0 +1,468 @@
+{
+  "schemaVersion": "1.0.0",
+  "chapterId": "ch3",
+  "titleEn": "Uncle Chen's Scooter Run",
+  "titleZh": "第 3 章：陈叔的机车外送",
+  "hubEntryLayer": "hub_counter",
+  "setting": "Warm dusk outside Bobamama's alley stall; Uncle Chen revs his mint-green delivery scooter as clouds roll in and Bobamama hands over packed drinks and tofu pudding.",
+  "targetTones": ["T1", "T2", "T3", "T4", "T5", "T7", "T8"],
+  "targetSandhiRules": ["1->7", "7->3", "3->2", "2->1", "5->7", "4p->8", "4h->2", "8p->4", "8h->3", "pre-neutral"],
+  "dialogue": [
+    {
+      "turn": 1,
+      "id": "ch3_dlg_01",
+      "speaker": "driver",
+      "speakerName": "Uncle Chen",
+      "spriteId": "spr_uncle_open",
+      "audioId": "aud_ch3_dlg_01",
+      "tailo": "A-má, tāu-hue kap ling-tê tsuân-pōo pau hó--ah--bô?",
+      "hanziRef": "阿嬤，豆花佮奶茶全部包好矣無？",
+      "mandarinGloss": "阿嬷，豆花和奶茶全部包好了没？",
+      "englishGloss": "Grandma, are the tofu pudding and milk tea all packed up?",
+      "syllables": [
+        { "text": "A", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "má", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "tāu", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hue", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "kap", "citationTone": 4, "coda": "p", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "ling", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tê", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" },
+        { "text": "tsuân", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "pōo", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "pau", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "hó", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--ah", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "--bô", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 2,
+      "id": "ch3_dlg_02",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch3_dlg_02",
+      "tailo": "Tân tsik hó! A-má kóng beh sàng khì hāng-á-kháu.",
+      "hanziRef": "陳叔好！阿嬤講欲送去巷仔口。",
+      "mandarinGloss": "陈叔好！阿嬷说要送到巷口。",
+      "englishGloss": "Hi Uncle Chen! Grandma says to deliver it to the alley entrance.",
+      "syllables": [
+        { "text": "Tân", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tsik", "citationTone": 4, "coda": "k", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "hó", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "A", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "má", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "kóng", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "sàng", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "khì", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "hāng", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "kháu", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 3,
+      "id": "ch3_dlg_03",
+      "speaker": "driver",
+      "speakerName": "Uncle Chen",
+      "spriteId": "spr_uncle_open",
+      "audioId": "aud_ch3_dlg_03",
+      "tailo": "Thinn-khì beh lo̍h-hōo--ah, guá kín khiâ oo-tóo-bái khì!",
+      "hanziRef": "天氣欲落雨矣，我緊騎歐兜邁去！",
+      "mandarinGloss": "天气快下雨了，我赶紧骑机车去！",
+      "englishGloss": "It's about to rain, I'll hop on my scooter right away!",
+      "syllables": [
+        { "text": "Thinn", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "khì", "citationTone": 3, "position": "final", "surfaceTone": 3, "sandhiRule": "final" },
+        { "text": "beh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "lo̍h", "citationTone": 8, "coda": "h", "position": "non-final", "surfaceTone": 3, "sandhiRule": "8h->3" },
+        { "text": "hōo", "citationTone": 7, "position": "pre-neutral", "surfaceTone": 7, "sandhiRule": "pre-neutral" },
+        { "text": "--ah", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "guá", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "kín", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "khiâ", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "oo", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tóo", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "bái", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "khì", "citationTone": 3, "position": "final", "surfaceTone": 3, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 4,
+      "id": "ch3_dlg_04",
+      "speaker": "grandma",
+      "speakerName": "Bobamama",
+      "spriteId": "spr_bobamama_warm",
+      "audioId": "aud_ch3_dlg_04",
+      "tailo": "Tân tsik, lōo-bīn kút, mài khiâ siunn kín--ooh!",
+      "hanziRef": "陳叔，路面滑，莫騎傷緊喔！",
+      "mandarinGloss": "陈叔，路面滑，别骑太快喔！",
+      "englishGloss": "Uncle Chen, the road is slick—don't ride too fast!",
+      "syllables": [
+        { "text": "Tân", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tsik", "citationTone": 4, "coda": "k", "position": "final", "surfaceTone": 4, "sandhiRule": "final" },
+        { "text": "lōo", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "bīn", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "kút", "citationTone": 8, "coda": "t", "position": "final", "surfaceTone": 8, "sandhiRule": "final" },
+        { "text": "mài", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "khiâ", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "siunn", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "kín", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--ooh", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 5,
+      "id": "ch3_dlg_05",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch3_dlg_05",
+      "tailo": "Tuì tò-pîng uan, tsi̍t-ē-á tō kàu--ah!",
+      "hanziRef": "對倒爿彎，一下仔就到矣！",
+      "mandarinGloss": "往左边转，一会儿就到了！",
+      "englishGloss": "Turn left, and you'll be there in a moment!",
+      "syllables": [
+        { "text": "Tuì", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "tò", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "pîng", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "uan", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "tsi̍t", "citationTone": 8, "coda": "t", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "ē", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "á", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "tō", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "kàu", "citationTone": 3, "position": "pre-neutral", "surfaceTone": 3, "sandhiRule": "pre-neutral" },
+        { "text": "--ah", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 6,
+      "id": "ch3_dlg_06",
+      "speaker": "driver",
+      "speakerName": "Uncle Chen",
+      "spriteId": "spr_uncle_open",
+      "audioId": "aud_ch3_dlg_06",
+      "tailo": "Bô būn-tê! Guá tsit-má tshut-mn̂g, tsa̍p hun-tsing tō tńg--lâi.",
+      "hanziRef": "無問題！我這馬出門，十分鐘就轉來。",
+      "mandarinGloss": "没问题！我现在出门，十分钟就回来。",
+      "englishGloss": "No problem! I'm heading out now and will be back in ten minutes.",
+      "syllables": [
+        { "text": "Bô", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "būn", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "tê", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" },
+        { "text": "Guá", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsit", "citationTone": 4, "coda": "t", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "má", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tshut", "citationTone": 4, "coda": "t", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "mn̂g", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" },
+        { "text": "tsa̍p", "citationTone": 8, "coda": "p", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "hun", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsing", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "tō", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "tńg", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--lâi", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 7,
+      "id": "ch3_dlg_07",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch3_dlg_07",
+      "tailo": "Tńg--lâi tsiah koh lim tsi̍t pue sio tê!",
+      "hanziRef": "轉來才閣啉一杯燒茶！",
+      "mandarinGloss": "回来再喝一杯热茶！",
+      "englishGloss": "Have another cup of hot tea when you get back!",
+      "syllables": [
+        { "text": "Tńg", "citationTone": 2, "position": "pre-neutral", "surfaceTone": 2, "sandhiRule": "pre-neutral" },
+        { "text": "--lâi", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" },
+        { "text": "tsiah", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "koh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "lim", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsi̍t", "citationTone": 8, "coda": "t", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "pue", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "sio", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tê", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "turn": 8,
+      "id": "ch3_dlg_08",
+      "speaker": "driver",
+      "speakerName": "Uncle Chen",
+      "spriteId": "spr_uncle_open",
+      "audioId": "aud_ch3_dlg_08",
+      "tailo": "Lí ê Tâi-gí tsiok tshing-tshó! Ta̍k-ke lóng thiann ū--ooh!",
+      "hanziRef": "你的臺語足清楚！逐家攏聽有喔！",
+      "mandarinGloss": "你的台语超清楚！大家都听得懂喔！",
+      "englishGloss": "Your Taiwanese is crystal clear! Everyone understands you!",
+      "syllables": [
+        { "text": "Lí", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "ê", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "Tâi", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "gí", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "tsiok", "citationTone": 4, "coda": "k", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "tshing", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tshó", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "Ta̍k", "citationTone": 8, "coda": "k", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "ke", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "lóng", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "thiann", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "ū", "citationTone": 7, "position": "pre-neutral", "surfaceTone": 7, "sandhiRule": "pre-neutral" },
+        { "text": "--ooh", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "turn": 9,
+      "id": "ch3_dlg_09",
+      "speaker": "learner",
+      "speakerName": "You",
+      "spriteId": null,
+      "audioId": "aud_ch3_dlg_09",
+      "tailo": "Tân tsik sūn-hong! Lán bîn-á-tsài koh lâi khui-káng!",
+      "hanziRef": "陳叔順風！咱明仔載閣來開講！",
+      "mandarinGloss": "陈叔顺风！我们明天再来聊天！",
+      "englishGloss": "Safe ride, Uncle Chen! Let's chat again tomorrow!",
+      "syllables": [
+        { "text": "Tân", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tsik", "citationTone": 4, "coda": "k", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "sūn", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "hong", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" },
+        { "text": "Lán", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "bîn", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsài", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "koh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "lâi", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "khui", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "káng", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" }
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "voc_tantsik",
+      "audioId": "aud_ch3_voc_tantsik",
+      "tailo": "Tân tsik",
+      "hanziRef": "陳叔",
+      "englishGloss": "Uncle Chen",
+      "mandarinGloss": "陈叔",
+      "targetSkills": ["5->7", "T4"],
+      "commonHeritageError": "Holding 'Tân' rising (Tone 5) instead of shifting to Tone 7 (General) or Tone 3 (Northern).",
+      "syllables": [
+        { "text": "Tân", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "tsik", "citationTone": 4, "coda": "k", "position": "final", "surfaceTone": 4, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_hangakhau",
+      "audioId": "aud_ch3_voc_hangakhau",
+      "tailo": "hāng-á-kháu",
+      "hanziRef": "巷仔口",
+      "englishGloss": "alley entrance",
+      "mandarinGloss": "巷口",
+      "targetSkills": ["7->3", "2->1", "T2"],
+      "commonHeritageError": "Keeping 'hāng' mid-flat instead of dipping 7->3, or dropping 'á' instead of high-flat 2->1.",
+      "syllables": [
+        { "text": "hāng", "citationTone": 7, "position": "non-final", "surfaceTone": 3, "sandhiRule": "7->3" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "kháu", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_lohhoo",
+      "audioId": "aud_ch3_voc_lohhoo",
+      "tailo": "lo̍h-hōo--ah",
+      "hanziRef": "落雨矣",
+      "englishGloss": "it's raining",
+      "mandarinGloss": "下雨了",
+      "targetSkills": ["8h->3", "pre-neutral"],
+      "commonHeritageError": "Keeping 'lo̍h' high-checked instead of dropping 8h->3, or shifting 'hōo' before neutral '--ah'.",
+      "syllables": [
+        { "text": "lo̍h", "citationTone": 8, "coda": "h", "position": "non-final", "surfaceTone": 3, "sandhiRule": "8h->3" },
+        { "text": "hōo", "citationTone": 7, "position": "pre-neutral", "surfaceTone": 7, "sandhiRule": "pre-neutral" },
+        { "text": "--ah", "citationTone": 0, "position": "neutral", "surfaceTone": 0, "sandhiRule": "neutral" }
+      ]
+    },
+    {
+      "id": "voc_topinguan",
+      "audioId": "aud_ch3_voc_topinguan",
+      "tailo": "tuì tò-pîng uan",
+      "hanziRef": "對倒爿彎",
+      "englishGloss": "turn left",
+      "mandarinGloss": "往左边转",
+      "targetSkills": ["3->2", "5->7", "T1"],
+      "commonHeritageError": "Leaving 'tuì' and 'tò' in low Tone 3 instead of jumping up high-falling (3->2).",
+      "syllables": [
+        { "text": "tuì", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "tò", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "pîng", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "uan", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_tsitma",
+      "audioId": "aud_ch3_voc_tsitma",
+      "tailo": "tsit-má tshut-mn̂g",
+      "hanziRef": "這馬出門",
+      "englishGloss": "head out right now",
+      "mandarinGloss": "现在出门",
+      "targetSkills": ["4p->8", "2->1", "T5"],
+      "commonHeritageError": "Keeping 'tsit' and 'tshut' low-checked (Tone 4) instead of popping high-checked (4p->8).",
+      "syllables": [
+        { "text": "tsit", "citationTone": 4, "coda": "t", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "má", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tshut", "citationTone": 4, "coda": "t", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "mn̂g", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_tsaphuntsing",
+      "audioId": "aud_ch3_voc_tsaphuntsing",
+      "tailo": "tsa̍p hun-tsing",
+      "hanziRef": "十分鐘",
+      "englishGloss": "ten minutes",
+      "mandarinGloss": "十分钟",
+      "targetSkills": ["8p->4", "1->7", "T1"],
+      "commonHeritageError": "Holding 'tsa̍p' high-checked instead of dropping crisp low-checked (8p->4).",
+      "syllables": [
+        { "text": "tsa̍p", "citationTone": 8, "coda": "p", "position": "non-final", "surfaceTone": 4, "sandhiRule": "8p->4" },
+        { "text": "hun", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tsing", "citationTone": 1, "position": "final", "surfaceTone": 1, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_taigi",
+      "audioId": "aud_ch3_voc_taigi",
+      "tailo": "Tâi-gí tsiok tshing-tshó",
+      "hanziRef": "臺語足清楚",
+      "englishGloss": "Taiwanese is super clear",
+      "mandarinGloss": "台语超清楚",
+      "targetSkills": ["5->7", "4p->8", "1->7"],
+      "commonHeritageError": "Forgetting 'tsiok' pops high-checked (4p->8) before 'tshing-tshó'.",
+      "syllables": [
+        { "text": "Tâi", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "gí", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" },
+        { "text": "tsiok", "citationTone": 4, "coda": "k", "position": "non-final", "surfaceTone": 8, "sandhiRule": "4p->8" },
+        { "text": "tshing", "citationTone": 1, "position": "non-final", "surfaceTone": 7, "sandhiRule": "1->7" },
+        { "text": "tshó", "citationTone": 2, "position": "final", "surfaceTone": 2, "sandhiRule": "final" }
+      ]
+    },
+    {
+      "id": "voc_binatsai",
+      "audioId": "aud_ch3_voc_binatsai",
+      "tailo": "bîn-á-tsài koh lâi",
+      "hanziRef": "明仔載閣來",
+      "englishGloss": "come again tomorrow",
+      "mandarinGloss": "明天再来",
+      "targetSkills": ["5->7", "2->1", "3->2", "4h->2"],
+      "commonHeritageError": "Skipping the 3->2 jump on 'tsài' or the 4h->2 glide on 'koh'.",
+      "syllables": [
+        { "text": "bîn", "citationTone": 5, "position": "non-final", "surfaceTone": 7, "sandhiRule": "5->7" },
+        { "text": "á", "citationTone": 2, "position": "non-final", "surfaceTone": 1, "sandhiRule": "2->1" },
+        { "text": "tsài", "citationTone": 3, "position": "non-final", "surfaceTone": 2, "sandhiRule": "3->2" },
+        { "text": "koh", "citationTone": 4, "coda": "h", "position": "non-final", "surfaceTone": 2, "sandhiRule": "4h->2" },
+        { "text": "lâi", "citationTone": 5, "position": "final", "surfaceTone": 5, "sandhiRule": "final" }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "listen",
+      "order": 1,
+      "titleEn": "Listen by the Scooter",
+      "titleZh": "沉浸听外送对话",
+      "dialogueTurnIds": [
+        "ch3_dlg_01",
+        "ch3_dlg_02",
+        "ch3_dlg_03",
+        "ch3_dlg_04",
+        "ch3_dlg_05",
+        "ch3_dlg_06",
+        "ch3_dlg_07",
+        "ch3_dlg_08",
+        "ch3_dlg_09"
+      ],
+      "tierBehavior": {
+        "T1": "full_guided",
+        "T2": "fast_track",
+        "T3": "skippable_audio_first",
+        "T4": "skippable_audio_first"
+      }
+    },
+    {
+      "id": "notice",
+      "order": 2,
+      "titleEn": "Notice Checked & Compound Shifts",
+      "titleZh": "综合听辨入声与复合变调",
+      "drills": [
+        {
+          "id": "notice_lohhoo_8hto3",
+          "vocabId": "voc_lohhoo",
+          "focusKey": "8h->3",
+          "contrastAudioIds": ["aud_tone_8", "aud_tone_3", "aud_ch3_voc_lohhoo"],
+          "promptEn": "Hear 'lo̍h' drop cleanly to low Tone 3 while 'hōo' stays steady before neutral '--ah'."
+        },
+        {
+          "id": "notice_tsitma_4pto8",
+          "vocabId": "voc_tsitma",
+          "focusKey": "4p->8",
+          "contrastAudioIds": ["aud_tone_4", "aud_tone_8", "aud_ch3_voc_tsitma"],
+          "promptEn": "Notice both -t checked syllables ('tsit', 'tshut') pop high (4p→8)."
+        },
+        {
+          "id": "notice_tsap_8pto4",
+          "vocabId": "voc_tsaphuntsing",
+          "focusKey": "8p->4",
+          "contrastAudioIds": ["aud_tone_8", "aud_tone_4", "aud_ch3_voc_tsaphuntsing"],
+          "promptEn": "Catch 'tsa̍p' dropping to crisp low-short Tone 4 before 'hun-tsing'."
+        },
+        {
+          "id": "notice_binatsai_chain",
+          "vocabId": "voc_binatsai",
+          "focusKey": "4h->2",
+          "contrastAudioIds": ["aud_tone_4", "aud_tone_2", "aud_ch3_voc_binatsai"],
+          "promptEn": "Follow the full sandhi chain: bîn(5→7) á(2→1) tsài(3→2) koh(4h→2) lâi(5)."
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "order": 3,
+      "titleEn": "Shadow with Uncle Chen",
+      "titleZh": "跟着陈叔逐句跟读",
+      "vocabIds": [
+        "voc_tantsik",
+        "voc_hangakhau",
+        "voc_lohhoo",
+        "voc_topinguan",
+        "voc_binatsai"
+      ],
+      "enableIntraSessionBackflow": true
+    },
+    {
+      "id": "roleplay",
+      "order": 4,
+      "titleEn": "Send Off the Scooter Run",
+      "titleZh": "巷口外送实战对话",
+      "exchanges": [
+        { "promptTurnId": "ch3_dlg_01", "learnerTurnId": "ch3_dlg_02", "focusKeys": ["5->7", "4p->8", "7->3"] },
+        { "promptTurnId": "ch3_dlg_04", "learnerTurnId": "ch3_dlg_05", "focusKeys": ["3->2", "8p->4", "pre-neutral"] },
+        { "promptTurnId": "ch3_dlg_06", "learnerTurnId": "ch3_dlg_07", "focusKeys": ["4h->2", "8p->4", "pre-neutral"] },
+        { "promptTurnId": "ch3_dlg_08", "learnerTurnId": "ch3_dlg_09", "focusKeys": ["5->7", "4p->8", "3->2", "4h->2"] }
+      ],
+      "masteryThreshold": 0.7
+    },
+    {
+      "id": "review",
+      "order": 5,
+      "titleEn": "Alley Regular Finale",
+      "titleZh": "巷口熟客终章小结",
+      "maxDueItems": 5,
+      "hubReviewLayer": "hub_boba_pot",
+      "unlockCheck": true
+    }
+  ]
+}

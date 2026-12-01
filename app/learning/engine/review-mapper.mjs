@@ -43,6 +43,7 @@ function collectSources(datasets) {
   const chapters = [];
   if (datasets?.chapter1Data) chapters.push(datasets.chapter1Data);
   if (datasets?.chapter2Data) chapters.push(datasets.chapter2Data);
+  if (datasets?.chapter3Data) chapters.push(datasets.chapter3Data);
 
   const turnsById = new Map();
   const vocabsById = new Map();
@@ -158,9 +159,13 @@ export function buildWarmupCards(profile, datasets = {}, options = {}) {
 
   const ch1Vocabs = datasets?.chapter1Data?.vocab || datasets?.chapter1Data?.vocabulary || [];
   const ch2Vocabs = datasets?.chapter2Data?.vocab || datasets?.chapter2Data?.vocabulary || [];
+  const ch3Vocabs = datasets?.chapter3Data?.vocab || datasets?.chapter3Data?.vocabulary || [];
   const vocabPool = [...ch1Vocabs];
   if (profile?.unlocks?.auntie?.unlocked && ch2Vocabs.length > 0) {
     vocabPool.push(...ch2Vocabs);
+  }
+  if (profile?.unlocks?.driver?.unlocked && ch3Vocabs.length > 0) {
+    vocabPool.push(...ch3Vocabs);
   }
   if (vocabPool.length === 0) {
     vocabPool.push({ id: 'voc_holim', ...FALLBACK_CARD_SOURCE });
