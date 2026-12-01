@@ -208,7 +208,7 @@ test("A-01..A-04: index.html has OG/Twitter/manifest/theme-color, <picture>, 4 a
     '<meta name="twitter:title"',
     '<meta name="twitter:description"',
     '<meta name="twitter:image" content="assets/og-bobamama.jpg">',
-    '<meta name="theme-color" content="#7A5649">',
+    '<meta name="theme-color" content="#1E352B">',
     '<link rel="manifest" href="manifest.webmanifest">',
     '<picture class="shop-picture">',
     'src="assets/bobamama-characters.jpg"',
