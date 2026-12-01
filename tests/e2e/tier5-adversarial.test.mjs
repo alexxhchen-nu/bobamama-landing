@@ -885,7 +885,7 @@ describe('Tier 5 — scripts/run-e2e.mjs CLI argument matrix (M-04)', () => {
 });
 
 describe('Tier 5 — Landing page app.js DOM edge cases & L-01 drop-in alignment (M-05, L-01)', () => {
-  function runAppInMockDom(elementsById, selectors = {}) {
+  function runAppInMockDom(elementsById, selectors = {}, extra = {}) {
     const code = fs.readFileSync(path.join(REPO_ROOT, 'app.js'), 'utf-8');
     const document = {
       getElementById: (id) => (Object.hasOwn(elementsById, id) ? elementsById[id] : null),
@@ -896,7 +896,9 @@ describe('Tier 5 — Landing page app.js DOM edge cases & L-01 drop-in alignment
       document,
       window: {
         matchMedia: () => ({ matches: true }),
+        location: { search: '' },
       },
+      ...extra,
     };
     vm.runInNewContext(code, sandbox, { filename: 'app.js' });
   }
@@ -931,7 +933,7 @@ describe('Tier 5 — Landing page app.js DOM edge cases & L-01 drop-in alignment
     };
   }
 
-  it('M-05: loads without crashing on partial DOM, blocks prototype lookup & unknown data-try, and awards waitlist pearls only once', () => {
+  it('M-05: loads without crashing on partial DOM, blocks prototype lookup & unknown data-try, and posts the waitlist to a mocked /api/waitlist and awards pearls only once', async () => {
     // 1. Missing #signup & all optional elements
     assert.doesNotThrow(() => runAppInMockDom({}, {}));
 
@@ -954,6 +956,18 @@ describe('Tier 5 — Landing page app.js DOM edge cases & L-01 drop-in alignment
     const badCastBtn = makeMockEl({ 'data-who': 'toString', 'data-open': 'true' });
     const badChip = makeMockEl({ 'data-try': 'unknown_tone' });
 
+    const calls = [];
+    let nextReply = () => ({ ok: true, status: 201, json: async () => ({ status: 'joined' }) });
+    const fakeFetch = (url, init) => {
+      calls.push({ url, init });
+      try {
+        return Promise.resolve(nextReply());
+      } catch (e) {
+        return Promise.reject(e);
+      }
+    };
+    const flush = () => new Promise((r) => setImmediate(r));
+
     runAppInMockDom(
       {
         pearls: pearlEl,
@@ -973,7 +987,8 @@ describe('Tier 5 — Landing page app.js DOM edge cases & L-01 drop-in alignment
         '.hud': hud,
         '.cast-btn': [badCastBtn],
         '.chip': [badChip],
-      }
+      },
+      { fetch: fakeFetch }
     );
 
     assert.doesNotThrow(() => badCastBtn.dispatch('click'));
@@ -983,11 +998,34 @@ describe('Tier 5 — Landing page app.js DOM edge cases & L-01 drop-in alignment
     assert.doesNotThrow(() => badChip.dispatch('click'));
     assert.equal(vTitle.textContent, '');
 
-    form.dispatch('submit');
-    form.dispatch('submit');
-    form.dispatch('submit');
-    assert.equal(pearlEl.textContent, '5');
+    // Each submit posts JSON to /api/waitlist (mocked; no real KV involved).
+    for (let n = 0; n < 3; n += 1) {
+      form.dispatch('submit');
+      await flush();
+    }
+    assert.equal(calls.length, 3);
+    assert.equal(calls[0].url, '/api/waitlist');
+    assert.equal(calls[0].init.method, 'POST');
+    assert.deepEqual(JSON.parse(calls[0].init.body), { email: 'test@example.com', website: '' });
+    assert.equal(pearlEl.textContent, '5', 'pearls are awarded once despite repeated joins');
     assert.equal(thanks.hidden, false);
+    assert.equal(thanks.getAttribute('data-state'), 'ok');
+    assert.match(thanksMsg.textContent, /on the list/);
+
+    // Error paths show a bad state and award no more pearls.
+    nextReply = () => ({ ok: false, status: 429, json: async () => ({}) });
+    form.dispatch('submit');
+    await flush();
+    assert.equal(thanks.getAttribute('data-state'), 'bad');
+    assert.match(thanksMsg.textContent, /Too many tries/);
+
+    nextReply = () => {
+      throw new Error('offline');
+    };
+    form.dispatch('submit');
+    await flush();
+    assert.match(thanksMsg.textContent, /Something went wrong/);
+    assert.equal(pearlEl.textContent, '5');
   });
 
   it('L-01: index.html and styles.css commented Tier 3 drop-in hints use -2x matching asset-manifest.json', () => {
