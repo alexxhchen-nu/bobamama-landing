@@ -153,10 +153,41 @@
   var form = document.getElementById("signup");
   var thanks = document.getElementById("thanks");
   var email = document.getElementById("email");
+  var btn = document.getElementById("signup-btn");
   var joined = false;
+
+  var messages = {
+    joined: "You're on the list! We'll email you when early access opens.",
+    duplicate: "You're already on the list. No need to sign up twice.",
+    invalid: "That email doesn't look right. Please check it and try again.",
+    limited: "Too many tries. Please wait a bit and try again.",
+    error: "Something went wrong. Please try again later.",
+  };
+
+  function show(code) {
+    var ok = code === "joined" || code === "duplicate";
+    if (!Object.hasOwn(messages, code)) code = "error";
+    if (thanks) {
+      thanks.hidden = false;
+      thanks.setAttribute("data-state", ok ? "ok" : "bad");
+      thanks.setAttribute("role", "status");
+    }
+    var thanksMsg = document.getElementById("thanks-msg");
+    if (thanksMsg) thanksMsg.textContent = messages[code];
+    if (code === "joined" && !joined) {
+      joined = true;
+      addPearls(5);
+    }
+  }
+
+  // No-JS form posts come back as /?waitlist=<code>#waitlist.
+  var back = /[?&]waitlist=(\w+)/.exec(window.location.search || "");
+  if (back && thanks) show(back[1]);
 
   if (form && email) {
     form.addEventListener("submit", function (e) {
+      // Without fetch, let the browser post the form natively.
+      if (typeof fetch !== "function") return;
       e.preventDefault();
       if (!email.value || (typeof email.checkValidity === "function" && !email.checkValidity())) {
         if (thanks) thanks.hidden = true;
@@ -164,16 +195,34 @@
         if (typeof email.reportValidity === "function") email.reportValidity();
         return;
       }
-      if (thanks) thanks.hidden = false;
-      var thanksMsg = document.getElementById("thanks-msg");
-      if (thanksMsg) {
-        thanksMsg.textContent =
-          "Saved you a seat at the stall! (Prototype: nothing was sent.)";
-      }
-      if (!joined) {
-        joined = true;
-        addPearls(5);
-      }
+      var hp = document.getElementById("website");
+      if (btn) btn.disabled = true;
+      fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ email: email.value, website: hp ? hp.value : "" }),
+      })
+        .then(function (res) {
+          return res.json().then(
+            function (data) {
+              return { res: res, data: data };
+            },
+            function () {
+              return { res: res, data: {} };
+            }
+          );
+        })
+        .then(function (r) {
+          if (r.res.ok && r.data && r.data.status) return show(r.data.status);
+          if (r.res.status === 400) return show("invalid");
+          if (r.res.status === 429) return show("limited");
+          show("error");
+        })
+        .catch(function () {
+          show("error");
+        })
+        .then(function () {
+          if (btn) btn.disabled = false;
+        });
     });
-  }
-})();
+  }})();

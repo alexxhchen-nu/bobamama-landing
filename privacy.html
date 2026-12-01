@@ -36,12 +36,14 @@
     <p>Bobamama is a Taiwanese Hokkien learning product and its marketing site (the “shop”). This draft describes how we intend to handle information when the product is live.</p>
 
     <h2>What we collect today</h2>
-    <p>The current landing waitlist is a <strong>prototype</strong>: the form does not store your email on a server yet. Anything you type stays in your browser for that demo only.</p>
+    <p>If you join the waitlist, we store your <strong>email address</strong> (lowercased) and the <strong>time you signed up</strong>. We store nothing else about you with it: no name, no stored IP address, no device details.</p>
+    <p>To limit spam, we keep a short-lived counter per visitor. It uses a one-way hash of your IP address, not the address itself, and it expires after one hour.</p>
+    <p>The waitlist is stored in Cloudflare Workers KV on our Cloudflare account.</p>
     <p>Hosting and analytics providers for this static site may log standard technical data (for example IP address, user agent, and pages requested). We do not control those logs beyond what the host offers.</p>
 
     <h2>What we may collect later</h2>
     <ul>
-      <li>Account or waitlist email, if you choose to join</li>
+      <li>Account details, if accounts ship</li>
       <li>Learning progress and preference settings inside the app</li>
       <li>Speech or audio you submit for tone practice, if that feature ships with recording</li>
       <li>Support messages you send us</li>
@@ -51,7 +53,7 @@
     <h2>How we use information</h2>
     <ul>
       <li>To run the shop and learning product</li>
-      <li>To email early-access updates you asked for</li>
+      <li>To email you once when early access opens, because you joined the waitlist</li>
       <li>To improve tone practice and product quality</li>
       <li>To keep the service secure and working</li>
     </ul>
@@ -61,7 +63,7 @@
     <p>We may use processors (hosting, email, analytics, speech tooling) that only handle data to provide their service to us. We will name those processors here when they are chosen.</p>
 
     <h2>Retention</h2>
-    <p>We keep information only as long as needed for the purposes above, or as required by law. Waitlist and account deletion requests: <span class="legal-todo">[contact email]</span>.</p>
+    <p>We keep information only as long as needed for the purposes above, or as required by law. Waitlist emails are kept until early access has opened, or until you ask us to delete yours. To delete your email, write to <span class="legal-todo">[contact email]</span> from the address you signed up with, and we will remove it.</p>
 
     <h2>Your choices</h2>
     <p>Depending on where you live, you may have rights to access, correct, delete, or export personal data, or to object to certain processing. Contact <span class="legal-todo">[contact email]</span>.</p>

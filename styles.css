@@ -428,3 +428,5 @@ img{max-width:100%;height:auto;display:block}
   .shop-picture:hover .shop-art{transform:none!important}
   html{scroll-behavior:auto}
 }
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.thanks[data-state=bad]{background:#FBEAEA;border-color:#B3392F;color:#7A1F18}
