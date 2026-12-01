@@ -241,3 +241,42 @@ text, letters, garbled Chinese characters, pseudo-hanzi, watermarks, logos, purp
 cold blue shadows, pure black ink outlines, glassmorphism, glossy 3D render, anime cel shading,
 pink floral apron, yellow t-shirt, green backpack, missing glasses.
 ```
+
+---
+
+## 8. v0.3 视觉方向升级：宫崎骏清新赛璐璐 × 瓷白抹茶（零黄色）
+
+> **更新依据**：结合 v0.3 瓷白乌龙 × 抹茶翡翠（`#F6F8F7` / `#1E352B` / `#2D7352`）全站 UI 焕新与宫崎骏经典手绘动画参考图提取，正式升级插画质感标准。第 2–7 节保留为 v0.1/v0.2 兼容性与角色设定基线（`DESIGN.md` 16 色 Token 与角色强制特征不变）。
+
+### 8.1 v0.3 宫崎骏晴空色板（零浑浊黄调）
+
+| Token | Hex | 用途与画面角色 |
+|---|---|---|
+| `ghibli-sky` | `#3B93C7` | 晴空钴蓝：天空主色、清晨通透氛围、玻璃窗反光 |
+| `cloud-porcelain` | `#F5F8FA` | 云朵瓷白：白云高光、墙面留白、与网页 `#F6F8F7` 无缝衔接 |
+| `meadow-viridian` | `#4D9E4A` | 日光草绿：巷口绿植、窗台盆栽、鲜活自然生命力 |
+| `linen-cream` | `#F4F0E4` | 亚麻米白：阿嬤围裙、衬衫、帆布包等清爽织物底色 |
+| `chestnut-terracotta` | `#B35C3E` | 栗棕赤陶：发色、暖木柜台局部、红茶/珍珠暖色点缀 |
+| `ink-charcoal` | `#232B30` | 深炭墨线：人物清透手绘线稿描边（替代浑浊棕糊边） |
+| `oolong-deep` | `#1E352B` | 深乌龙绿：UI 顶栏与深色前景锚点 |
+| `matcha-jade` | `#2D7352` | 抹茶翡翠：UI 主 CTA 与品牌青瓷磁砖主色 |
+
+### 8.2 v0.3 画风核心准则（赛璐璐人物 + 通透水粉背景）
+
+1. **人物渲染（Hand-Drawn Anime Cel Shading）**：清晰干净的深炭色细墨线、柔和两段式赛璐璐明暗、自然灵动的神情与比例、简练的日常棉麻穿搭，告别模糊油腻的写实水彩人物。
+2. **背景渲染（Luminous Gouache Background）**：高通透度手绘水粉背景——大片晴朗蓝天、蓬松白云、鲜亮绿植与清爽台北清晨日光，严禁浑浊昏黄/复古泛黄/暗褐滤镜。
+3. **角色强制锁（延续 §4）**：
+   - **Bobamama（阿嬤）**：银灰高发髻 + 圆框细边眼镜 + 亚麻米白围裙（袖口微卷）+ 手持木质珍珠勺，笑容亲切从容。
+   - **A-Ming（阿明）**：暖棕微蓬短发 + 颈挂鼠尾草绿配米白头戴耳机 + 清爽亚麻/浅格纹或米白外套 + 棕色斜挎帆布包。
+   - **Shop Cat（店猫）**：圆润橘白虎斑猫，蜷在柜台右侧打盹。
+4. **首屏构图纪律**：16:9 宽屏，核心人物完整落在通用安全焦区（`x: 34%–66%, y: 14%–52%` 或适度偏右给左侧文案留呼吸感），底部 35%–40% 保持简洁柜台或柔和暗部以便叠加 `.hero-veil` 与标题，招牌与杯身**零文字乱码**。
+
+### 8.3 v0.3 宫崎骏风首页主图 Prompt 基准
+
+```text
+Classic Japanese hand-drawn animated film still (Studio Ghibli inspired aesthetic, crisp cel-shaded characters with clean fine dark charcoal ink outlines, paired with luminous hand-painted gouache backgrounds).
+Scene: A bright, breezy Taipei neighborhood pearl milk tea stall in crisp morning sunlight under a vivid cerulean blue sky (#3B93C7) with fluffy porcelain-white clouds (#F5F8FA) and lush sunlit green potted ferns (#4D9E4A).
+Characters (strictly consistent): Behind a clean pale-wood and celadon-green tiled counter stands a warm, smiling Taiwanese grandmother with a neat silver hair bun, thin round wire glasses, a crisp linen cream apron (#F4F0E4) over a muted sage blouse, gently scooping dark tapioca pearls with a wooden ladle. Across the counter sits a friendly young Taiwanese-American learner with slightly messy warm-brown hair, sage-and-cream over-ear headphones resting around their neck, a crisp cream overshirt, and a brown canvas crossbody satchel, chatting happily. A plump sleeping orange-and-white tabby cat naps peacefully on the right corner of the counter.
+Composition: 16:9 widescreen cinematic framing. Main subjects centered-to-right within the safe focal zone (x 38%-72%, y 16%-56%), leaving airy porcelain-white morning light and calm sky/wall breathing room on the left and a clean low-clutter wooden counter foreground along the bottom 35% for web hero typography.
+Color & Lighting: Fresh morning daylight, cool-neutral porcelain white, cerulean sky blue, sunlit viridian green, celadon matcha tiles, light natural wood, crisp chestnut accents. ZERO yellow sepia tint, ZERO muddy amber/orange glow, ZERO dark shadows, ZERO text, ZERO letters, ZERO watermarks, ZERO 3D render.
+```
