@@ -1,4 +1,4 @@
-# Bobamama - Landing Page
+﻿# Bobamama - Landing Page
 
 Static landing for the Taiwanese Hokkien learning app. World: grandma's pearl milk tea shop. No build step.
 
@@ -45,6 +45,15 @@ npx wrangler kv key delete --namespace-id <NAMESPACE_ID> "email:<address>"   # r
 
 Never commit tokens, account ids or real addresses.
 
+## Deployment
+
+Hosted on Cloudflare Pages (production: https://bobamama-landing.pages.dev). No build step; the repo root is the output directory.
+
+- `_headers`: security headers on every file, plus cache rules. Fonts get a one-year immutable cache. Images and icons get seven days. CSS, JS and learning JSON have no hash in their names, so they get five minutes with `must-revalidate`. HTML uses the Pages default (revalidate every time). The CSP is `Content-Security-Policy-Report-Only` for now. Switch it to `Content-Security-Policy` once the preview shows no violations in the browser console.
+- `/api/*` is a Pages Function; `_headers` does not apply to it, so `functions/api/waitlist.js` sets `Cache-Control: no-store` itself.
+- 404: Pages serves the root `404.html` for unknown paths. `/app/` is a plain page, not a client-routed SPA, so no `_redirects` file is needed.
+- Compression: Cloudflare applies Brotli/gzip automatically. Nothing to configure.
+- `Caddyfile` mirrors the headers, `404.html` and compression for local preview: `caddy run` then open http://localhost:8080. It does not run `functions/`; use `npx wrangler pages dev . --kv WAITLIST` for the API.
 ## Copy rules
 
 From the positioning brief: tone correction + heritage speakers + learning loop. No dictionary/MOE as headline differentiators. English-first. No pricing.
