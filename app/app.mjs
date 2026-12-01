@@ -586,6 +586,9 @@ const CHAPTER_META = {
     checklistTitle: 'Chapter 1 Checklist',
     finishLabel: 'Finish Chapter 1',
     recapTitle: 'First Cup Served!',
+    sceneArt: '../assets/bobamama-shop-hero.jpg',
+    sceneAlt:
+      "First-person view across Grandma Bobamama's Taipei pearl milk tea counter in crisp morning sunlight",
   },
   ch2: {
     dataKey: 'chapter2Data',
@@ -594,6 +597,9 @@ const CHAPTER_META = {
     checklistTitle: 'Chapter 2 Checklist',
     finishLabel: 'Finish Chapter 2',
     recapTitle: 'Snack Lane Regular!',
+    sceneArt: '../assets/ch2-snack-lane.jpg',
+    sceneAlt:
+      "First-person view at Auntie Lin's sunlit Taipei alley douhua stall as she ladles warm tofu pudding with peanuts and pearls",
   },
   ch3: {
     dataKey: 'chapter3Data',
@@ -602,6 +608,9 @@ const CHAPTER_META = {
     checklistTitle: 'Chapter 3 Checklist',
     finishLabel: 'Finish Chapter 3',
     recapTitle: 'Alley Regular!',
+    sceneArt: '../assets/ch3-scooter-run.jpg',
+    sceneAlt:
+      'First-person view in a sunlit Taipei alley as Uncle Chen smiles from his mint-grey scooter handing you two iced pearl milk teas',
   },
 };
 
@@ -987,6 +996,11 @@ function renderChapter(chapterId) {
   $('ch1-title').textContent = chData.titleEn;
   $('ch1-subtitle').textContent = meta.subtitle;
   $('ch-checklist-title').textContent = meta.checklistTitle;
+  const asideArt = $('ch-aside-art');
+  if (asideArt && meta.sceneArt) {
+    asideArt.src = meta.sceneArt;
+    asideArt.alt = meta.sceneAlt || chData.titleEn;
+  }
 
   if (chapterId === 'ch2' && !state.profile.unlocks?.auntie?.unlocked) {
     renderLockedGate('ch2');

@@ -59,9 +59,10 @@ Open (explicitly undecided):
 
 ## Evidence on Hand
 
-- Live landing implementation: `index.html`, `styles.css`, `app.js`
-- Temporary concept art: `assets/bobamama-shop-hero.jpg`, `assets/bobamama-characters.jpg`
-- Design notes: `docs/superpowers/specs/2026-11-24-bobamama-boba-shop-landing-design.md`
+- Live landing implementation: `index.html`, `styles.css`, `app.js` (Porcelain `#F6F8F7` × Deep Oolong `#1E352B` × Matcha Jade `#2D7352` with local Playfair Display / Inter / JetBrains Mono fonts)
+- Interactive learning app MVP: `app/` (Shop Hub, Placement, Chapters 1–3, Boba Pot Daily SRS Review, Tone Sandhi Lab)
+- v0.3 First-Person Studio Ghibli Taipei Morning illustration suite (GPT Image 2): `assets/bobamama-shop-hero.jpg`, `assets/bobamama-characters.jpg`, `assets/ch2-snack-lane.jpg`, `assets/ch3-scooter-run.jpg`, `assets/og-bobamama.jpg`
+- Art direction & design specs: `DESIGN.md`, `docs/assets/ART-BIBLE.md` (§8 v0.3 First-Person Ghibli direction), `docs/superpowers/specs/2026-11-24-bobamama-boba-shop-landing-design.md`
 - Do **not** invent testimonials, press, or metrics beyond the draft list in the PRD
 
 ## Product Principles
