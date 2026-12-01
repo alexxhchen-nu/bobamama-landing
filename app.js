@@ -44,10 +44,92 @@
     auntie: "Auntie Lin",
     driver: "Uncle Chen",
   };
+  var dossiers = {
+    grandma: {
+      no: "NO. 01",
+      role: "The Stall Keeper",
+      art: "assets/cards/card_bobamama.webp",
+      alt: "Bobamama character card",
+      phrase: "阿嬤 (a-má) · Tone 2",
+      focus: "Falling pitch & warm stall greetings",
+      unlock: "Open · Chapter 1",
+      locked: false,
+    },
+    // shortcut: A-Ming has no v0.3 card art yet (art ""), the card shows a placeholder; add assets/cards/card_aming.webp and set art.
+    learner: {
+      no: "NO. 02",
+      role: "The Heritage Visitor",
+      art: "",
+      alt: "",
+      phrase: "食飽未 (tsia̍h-pá--bē) · Sandhi",
+      focus: "Closing the hear-to-speak gap at the counter",
+      unlock: "Open · Chapter 1",
+      locked: false,
+    },
+    auntie: {
+      no: "NO. 03",
+      role: "The Alleyway Neighbor",
+      art: "assets/cards/card_auntie.webp",
+      alt: "Auntie Lin character card, sealed",
+      phrase: "好食 (hó-tsia̍h) · Market Talk",
+      focus: "Night-market snacks & lively neighborhood banter",
+      unlock: "Sealed · Chapter 2",
+      locked: true,
+    },
+    driver: {
+      no: "NO. 04",
+      role: "The Scooter Regular",
+      art: "assets/cards/card_uncle.webp",
+      alt: "Uncle Chen character card, sealed",
+      phrase: "歹勢 (pháinn-sè) · Tone Sandhi",
+      focus: "Everyday street idioms & rapid tone chains",
+      unlock: "Sealed · Chapter 3",
+      locked: true,
+    },
+  };
   var idx = {};
   var who = document.getElementById("who");
   var say = document.getElementById("say");
   var bubble = document.getElementById("bubble");
+  var castDossier = document.getElementById("cast-dossier");
+  var dossierCard = document.getElementById("dossier-card");
+  var dossierNo = document.getElementById("dossier-no");
+  var dossierArt = document.getElementById("dossier-art");
+  var dossierName = document.getElementById("dossier-name");
+  var dossierRole = document.getElementById("dossier-role");
+  var dossierPhrase = document.getElementById("dossier-phrase");
+  var dossierFocus = document.getElementById("dossier-focus");
+  var dossierUnlock = document.getElementById("dossier-unlock");
+  var castBtns = document.querySelectorAll(".cast-btn");
+
+  function showDossier(key) {
+    if (!Object.hasOwn(dossiers, key)) return;
+    var d = dossiers[key];
+    if (castDossier) {
+      castDossier.setAttribute("data-locked", d.locked ? "true" : "false");
+      castDossier.setAttribute("data-placeholder", d.art ? "false" : "true");
+    }
+    if (dossierNo) dossierNo.textContent = d.no;
+    if (dossierArt && d.art) {
+      dossierArt.setAttribute("src", d.art);
+      dossierArt.setAttribute("alt", d.alt);
+    }
+    if (dossierName) dossierName.textContent = Object.hasOwn(names, key) ? names[key] : key;
+    if (dossierRole) dossierRole.textContent = d.role;
+    if (dossierPhrase) dossierPhrase.textContent = d.phrase;
+    if (dossierFocus) dossierFocus.textContent = d.focus;
+    if (dossierUnlock) dossierUnlock.textContent = d.unlock;
+    if (dossierCard && dossierCard.classList) {
+      dossierCard.classList.remove("flip");
+      if (!still()) {
+        void dossierCard.offsetWidth;
+        dossierCard.classList.add("flip");
+      }
+    }
+    castBtns.forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-who") === key);
+    });
+  }
 
   function speak(key) {
     if (typeof key !== "string" || !Object.hasOwn(lines, key)) return;
@@ -64,9 +146,9 @@
         bubble.classList.add("swap");
       }
     }
+    showDossier(key);
   }
 
-  var castBtns = document.querySelectorAll(".cast-btn");
   castBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-who");

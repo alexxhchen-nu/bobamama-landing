@@ -171,12 +171,12 @@
       "id": "avatar_bobamama_2x",
       "featureId": "A-04",
       "track": "landing",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "avatar",
       "files": [{ "path": "assets/avatars/bobamama-2x.webp", "format": "webp", "width": 512, "height": 512 }],
       "dependencies": ["doc_art_bible", "ui_avatar_frame"],
-      "notes": "External illustrator deliverable: full-color Bobamama circular avatar."
+      "notes": "Interim crop of the v0.3 shop-stage art (assets/bobamama-characters.jpg). Replace with a dedicated avatar render."
     },
     {
       "id": "avatar_aming_2x",
@@ -1738,6 +1738,50 @@
       ],
       "dependencies": ["doc_audio_production_spec"],
       "notes": "Chapter 3 Vocab: bîn-á-tsài koh lâi (明仔載閣來)."
+    },
+    {
+      "id": "card_bobamama",
+      "featureId": "A-04",
+      "track": "landing",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "scene",
+      "files": [{ "path": "assets/cards/card_bobamama.webp", "format": "webp", "width": 480, "height": 720 }],
+      "dependencies": ["doc_art_bible"],
+      "notes": "Interim 2:3 collector card crop of v0.3 Bobamama art."
+    },
+    {
+      "id": "card_auntie",
+      "featureId": "A-04",
+      "track": "landing",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "scene",
+      "files": [{ "path": "assets/cards/card_auntie.webp", "format": "webp", "width": 480, "height": 720 }],
+      "dependencies": ["doc_art_bible"],
+      "notes": "Interim 2:3 collector card crop of v0.3 Chapter 2 art."
+    },
+    {
+      "id": "card_uncle",
+      "featureId": "A-04",
+      "track": "landing",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "scene",
+      "files": [{ "path": "assets/cards/card_uncle.webp", "format": "webp", "width": 480, "height": 720 }],
+      "dependencies": ["doc_art_bible"],
+      "notes": "Interim 2:3 collector card crop of v0.3 Chapter 3 art."
+    },
+    {
+      "id": "card_aming",
+      "featureId": "A-04",
+      "track": "landing",
+      "tier": 3,
+      "status": "external_required",
+      "category": "scene",
+      "files": [{ "path": "assets/cards/card_aming.webp", "format": "webp", "width": 480, "height": 720 }],
+      "dependencies": ["doc_art_bible"],
+      "notes": "Missing: A-Ming has no v0.3 art on main. UI shows a placeholder until generated."
     }
   ]
 }
