@@ -212,3 +212,18 @@ export function buildWarmupCards(profile, datasets = {}, options = {}) {
 
   return scored.slice(0, limit).map((s) => s.card);
 }
+
+/**
+ * Copy shown BEFORE the learner answers a review card.
+ * Must never name the answer (surface tone) or the sandhi rule (e.g. "2->1").
+ */
+export function getReviewPrompt(card) {
+  const target = card.targetSyllable;
+  const shifts = Boolean(target.sandhiRule && target.sandhiRule !== 'final');
+  return {
+    kicker: shifts ? 'Tone shift challenge' : 'Final-position tone',
+    prompt: shifts
+      ? `Alone it's Tone ${target.citationTone} \u2014 before the next word it shifts. Which pitch do you say?`
+      : 'Say the last syllable at the end of the phrase. Which contour matches?',
+  };
+}
