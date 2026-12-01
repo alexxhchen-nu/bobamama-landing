@@ -28,7 +28,7 @@ Unlike generic language apps that skip Taiwanese or only play recordings, Bobama
 
 - Now: marketing / waitlist landing (`index.html`)
 - Later: learning app whose hub screen is the boba shop
-- Prototype waitlist does not store email until a backend is chosen
+- Waitlist stores emails in Cloudflare KV (binding `WAITLIST`) via a Pages Function; `privacy.html` must match what is collected
 - Claims must stay within the positioning brief (2026-11-20)
 
 ## Capabilities and Constraints
@@ -45,7 +45,7 @@ Open (explicitly undecided):
 - Points / pearls / cards economy
 - Character unlock rules and chapter count
 - Speech recognition approach (on-device vs server)
-- Waitlist backend & CRM
+- CRM and any waitlist use beyond storage and early-access notice (the storage backend itself is decided: Cloudflare KV)
 - Final illustration pipeline (concept art is temporary)
 - Pricing (freemium + ~US$30–40/yr floated; not approved for page)
 
@@ -70,7 +70,7 @@ Open (explicitly undecided):
 1. **Heritage first** — start from what people already understand.
 2. **Correct the tone** — feedback beats “listen and hope.”
 3. **Shop before systems** — the boba stall world leads; economy mechanics wait until designed.
-4. **Honest prototype** — waitlist and drills may be demo-only until backends exist; say so in UI.
+4. **Honest prototype** — drills may be demo-only until their backends exist; say so in UI. The waitlist is real and stores emails in Cloudflare KV.
 5. **Claim discipline** — only brief-approved differentiators on marketing surfaces.
 
 ## Accessibility & Inclusion

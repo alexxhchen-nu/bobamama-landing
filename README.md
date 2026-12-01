@@ -9,6 +9,8 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
+Static servers have no Cloudflare Functions, so `/api/waitlist` does not work in the preview above (the form shows an error). To run the form locally with a KV binding, use `npx wrangler pages dev . --kv WAITLIST`.
+
 ## Checks
 
 ```bash
@@ -28,9 +30,20 @@ CI runs both on every PR. See `AGENTS.md` for the project layout and rules.
 
 | Item | Notes |
 |---|---|
-| Waitlist form | Backend being connected, see the separate PR. Until it lands, the form does not store email |
+| Waitlist form | Live. `functions/api/waitlist.js` (Cloudflare Pages Function) stores emails in KV binding `WAITLIST`. See "Waitlist storage" below |
 | Illustrations | v0.3 art; final 2x masters pending |
 | Game systems | Check-ins / points / cards intentionally undefined |
+
+## Waitlist storage
+
+Waitlist emails are stored in Cloudflare KV (binding `WAITLIST`, one key per address: `email:<lowercase address>`, with `createdAt` in the key metadata). Export and delete with wrangler, using the KV namespace id from the Cloudflare dashboard:
+
+```bash
+npx wrangler kv key list --namespace-id <NAMESPACE_ID> --prefix "email:"      # export the list
+npx wrangler kv key delete --namespace-id <NAMESPACE_ID> "email:<address>"   # remove one person
+```
+
+Never commit tokens, account ids or real addresses.
 
 ## Copy rules
 

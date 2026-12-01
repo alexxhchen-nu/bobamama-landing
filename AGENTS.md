@@ -5,6 +5,7 @@ Bobamama: a static landing page plus a small learning app for Taiwanese Hokkien 
 
 ## Layout
 - `index.html`, `styles.css`, `app.js`, `privacy.html`, `terms.html`, `404.html`: landing site
+- `functions/api/waitlist.js`: Cloudflare Pages Function. Stores waitlist emails in KV binding `WAITLIST`. `app.js` submits with fetch; without JS the form POSTs natively and gets a 303 back to `/?waitlist=<status>#waitlist`
 - `app/`: learning app (`app/learning/data/*.json` curriculum, `app/learning/engine/*.mjs` pure ESM engines)
 - `assets/`: images, UI icons, avatars, SFX engine, `asset-manifest.json`
 - `docs/`: design, asset and learning specs (`docs/assets`, `docs/learning`, `docs/prd`)
@@ -13,12 +14,13 @@ Bobamama: a static landing page plus a small learning app for Taiwanese Hokkien 
 - `openspec/`: change specs. `PROJECT.md`: project history and interface contracts
 
 ## Run
-- Preview: `python3 -m http.server 8000`
+- Preview: `python3 -m http.server 8000` (static only: `/api/waitlist` is unavailable here). Run the form locally with `npx wrangler pages dev . --kv WAITLIST`
+- Waitlist export: `npx wrangler kv key list --namespace-id <NAMESPACE_ID> --prefix "email:"`. Delete one: `npx wrangler kv key delete --namespace-id <NAMESPACE_ID> "email:<address>"`
 - Unit tests: `node --test tests/unit`
 - Asset check: `python scripts/validate-assets.py` (needs `pip install Pillow`)
 
 ## CI
-`.github/workflows/ci.yml` runs on pushes to `main` and on every PR: `node --test tests/unit` and `python scripts/validate-assets.py`. Both must pass. E2E tests are not in CI.
+`.github/workflows/ci.yml` runs on pushes to `main` and on every PR: `node --test tests/unit` and `python scripts/validate-assets.py`. Both must pass. E2E tests are not in CI. E2E tests mock `/api/waitlist`; they never touch real KV.
 
 ## Rules
 - Taiwanese Hokkien content (Tai-lo spelling, tone sandhi, dialogue, vocab) must be reviewed by a native speaker before it is treated as final.
