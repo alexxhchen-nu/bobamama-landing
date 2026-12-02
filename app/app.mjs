@@ -371,8 +371,12 @@ function renderHub() {
     btn.type = 'button';
     btn.className = `cast-card${isUnlocked ? '' : ' locked'}${isIlluminated ? ' illuminated' : ''}`;
     btn.setAttribute('aria-pressed', activeCastId === c.id ? 'true' : 'false');
+    const openAvatarInner =
+      c.id === 'grandma'
+        ? `<img class="avatar-photo" src="../assets/avatars/bobamama-2x.webp" alt="" width="32" height="32">`
+        : `<span class="avatar-letter">${c.letter}</span>`;
     btn.innerHTML = isUnlocked
-      ? `<span class="avatar-chip"><img src="../assets/avatars/avatar-frame.svg" alt="" width="40" height="40"><span class="avatar-letter">${c.letter}</span></span>
+      ? `<span class="avatar-chip"><img src="../assets/avatars/avatar-frame.svg" alt="" width="40" height="40">${openAvatarInner}</span>
          <span class="cast-meta"><span class="cast-name">${c.name}</span><span class="cast-status">${statusLabel}</span></span>`
       : `<span class="avatar-chip"><img src="${c.lockedImg}" alt="" width="40" height="40"></span>
          <span class="cast-meta"><span class="cast-name">${c.name}</span><span class="cast-status">Locked</span></span>`;
@@ -1040,7 +1044,14 @@ function renderChapter(chapterId) {
     aming: 'Regular customer',
     learner: 'Your turn to speak',
   };
-  $('ch1-avatar-letter').textContent = letterMap[turn.speaker] || 'B';
+  const avatarPhoto = $('ch1-avatar-photo');
+  const avatarLetter = $('ch1-avatar-letter');
+  const showGrandmaPhoto = turn.speaker === 'grandma';
+  if (avatarPhoto) avatarPhoto.hidden = !showGrandmaPhoto;
+  if (avatarLetter) {
+    avatarLetter.textContent = letterMap[turn.speaker] || 'B';
+    avatarLetter.hidden = showGrandmaPhoto;
+  }
   $('ch1-speaker-name').textContent = turn.speakerName;
   $('ch1-speaker-role').textContent = roleMap[turn.speaker] || '';
 

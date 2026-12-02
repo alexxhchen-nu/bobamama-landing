@@ -1,4 +1,4 @@
-﻿# Cloudflare Pages response headers for static files.
+# Cloudflare Pages response headers for static files.
 # Not applied to Pages Functions: functions/api/waitlist.js sets its own Cache-Control: no-store.
 # Pages merges every matching rule, so the Cache-Control rules below must not overlap.
 # HTML is not listed: Pages' default (max-age=0, must-revalidate) already revalidates it.
@@ -10,8 +10,10 @@
   Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=()
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
-# Fonts: stable file names but never edited in place.
+# Fonts and Vite content-hashed bundles: immutable long-term cache.
 /fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/build/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Images, icons, audio: stable names (no content hash), so no immutable.

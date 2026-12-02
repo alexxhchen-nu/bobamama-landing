@@ -1,0 +1,52 @@
+import { useEffect, useState } from 'react';
+import { Toaster } from '@/components/ui/sonner';
+import { LandingPage } from '@/pages/LandingPage';
+import { AppShell } from '@/pages/AppShell';
+import { LegalPage } from '@/pages/LegalPage';
+import { NotFoundPage } from '@/pages/NotFoundPage';
+
+function normalizePath(pathname: string) {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  return clean;
+}
+
+export function App() {
+  const [path, setPath] = useState(() => normalizePath(window.location.pathname));
+
+  useEffect(() => {
+    const onPop = () => setPath(normalizePath(window.location.pathname));
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  function navigate(nextPath: string) {
+    const clean = normalizePath(nextPath);
+    if (clean !== path) {
+      window.history.pushState(null, '', clean);
+      setPath(clean);
+      window.scrollTo({ top: 0 });
+    }
+  }
+
+  let page;
+  if (path === '/' || path === '/index.html') {
+    page = <LandingPage onNavigate={navigate} />;
+  } else if (path === '/app' || path.startsWith('/app/')) {
+    page = <AppShell onNavigate={navigate} />;
+  } else if (path === '/privacy' || path === '/privacy.html') {
+    page = <LegalPage kind="privacy" onNavigate={navigate} />;
+  } else if (path === '/terms' || path === '/terms.html') {
+    page = <LegalPage kind="terms" onNavigate={navigate} />;
+  } else {
+    page = <NotFoundPage onNavigate={navigate} />;
+  }
+
+  return (
+    <>
+      {page}
+      <Toaster position="bottom-right" />
+    </>
+  );
+}
+
+export default App;

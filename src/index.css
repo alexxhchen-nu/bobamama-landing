@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/playfair-display-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/playfair-display-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: #F6F8F7;
+  --foreground: #17231E;
+  --card: #FFFFFF;
+  --card-foreground: #17231E;
+  --popover: #FFFFFF;
+  --popover-foreground: #17231E;
+  --primary: #2D7352;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E6F2EC;
+  --secondary-foreground: #1D5239;
+  --muted: #EFF4F1;
+  --muted-foreground: #51635B;
+  --accent: #E6F2EC;
+  --accent-foreground: #1D5239;
+  --destructive: #B3392F;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(23, 35, 30, 0.13);
+  --input: rgba(23, 35, 30, 0.22);
+  --ring: #2D7352;
+  --oolong: #1E352B;
+  --oolong-light: #213B30;
+  --ghibli-sky: #2E8BC0;
+  --meadow: #4D9E4A;
+}
+
+@theme inline {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Playfair Display', 'Songti SC', 'Noto Serif TC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-oolong: var(--oolong);
+  --color-oolong-light: var(--oolong-light);
+  --color-ghibli-sky: var(--ghibli-sky);
+  --color-meadow: var(--meadow);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-clip;
+    background-image:
+      radial-gradient(1080px 540px at 8% -6%, rgba(45, 115, 82, 0.08), transparent 58%),
+      radial-gradient(860px 500px at 95% 18%, rgba(134, 191, 163, 0.10), transparent 54%),
+      linear-gradient(180deg, #EDF3F0 0%, #F6F8F7 26%, #F3F6F5 100%);
+  }
+  h1, h2, h3 {
+    @apply font-serif font-medium tracking-tight text-foreground;
+    text-wrap: balance;
+  }
+}
+
+@keyframes ken {
+  from { transform: scale(1.06); }
+  to { transform: scale(1.02); }
+}
+
+.hero-ken {
+  transform: scale(1.02);
+  animation: ken 22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ken {
+    animation: none !important;
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
