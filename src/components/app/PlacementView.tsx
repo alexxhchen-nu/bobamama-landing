@@ -118,7 +118,7 @@ export function PlacementView({
                 Bobamama · {remaining === 1 ? 'Last quick check' : `${remaining} quick checks left`}
               </p>
               <p className="font-serif italic text-base text-[#6E5643] mt-0.5">
-                &ldquo;No trick questions — just tell me what sounds familiar to your ear.&rdquo;
+                &ldquo;No trick questions. Just pick what sounds familiar to your ear.&rdquo;
               </p>
             </div>
           </div>
@@ -159,10 +159,8 @@ export function PlacementView({
                     aria-pressed={active}
                     onClick={() => setSelectedOpt(opt.id)}
                     className={cn(
-                      'w-full rounded-xl border px-5 py-3.5 text-left flex items-center gap-3.5 transition-[transform,box-shadow,background-color,border-color] duration-150 active:scale-[0.985] cursor-pointer',
-                      active
-                        ? 'bg-[#241912] text-[#FCF9F2] border-[#241912] shadow-[0_2px_0_#2775B6] -translate-y-0.5'
-                        : 'bg-white text-[#241912] border-[#5D3D21]/25 hover:bg-[#F9F1DB]/75 hover:border-[#2775B6]'
+                      'w-full rounded-xl px-5 py-3.5 text-left flex items-center gap-3.5 cursor-pointer',
+                      active ? 'option-3d-active' : 'option-3d'
                     )}
                   >
                     <span

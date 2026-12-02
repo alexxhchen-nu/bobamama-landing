@@ -16,7 +16,7 @@ const CHOICES: ToneChoice[] = [
     label: 'High flat (Tone 1)',
     pitchPath: 'M 24 22 L 216 22',
     correct: false,
-    title: 'Close — that stays high and flat.',
+    title: 'Close. That stays high and flat.',
     body: 'A steady high tone sounds like a different word. For a-má (阿嬤), start high and drop cleanly.',
   },
   {
@@ -24,24 +24,24 @@ const CHOICES: ToneChoice[] = [
     label: 'High falling (Tone 2)',
     pitchPath: 'M 24 20 Q 120 34 216 74',
     correct: true,
-    title: 'Spot on — Tone 2 high falling.',
-    body: 'Warm, crisp, unmistakable a-má (阿嬤). That falling contour is the heart of calling grandma.',
+    title: 'Spot on. Tone 2 drops from high to low.',
+    body: 'That clear falling pitch is how you call a-má (阿嬤).',
   },
   {
     id: 't5',
     label: 'Rising (Tone 5)',
     pitchPath: 'M 24 66 Q 120 56 216 20',
     correct: false,
-    title: 'Almost — that rises like a question.',
-    body: 'Tone 5 climbs upward (like tê 茶). Flip the direction for a-má: start bright and glide down.',
+    title: 'Almost. That rises like a question.',
+    body: 'Tone 5 climbs upward, like tê (茶). For a-má, start high and glide down.',
   },
   {
     id: 't7',
     label: 'Mid level (Tone 7)',
     pitchPath: 'M 24 46 L 216 46',
     correct: false,
-    title: 'Gentle middle — a bit too level.',
-    body: 'Tone 7 sits evenly in the middle. Give má a clear downward drop from high to low.',
+    title: 'A bit too level in the middle.',
+    body: 'Tone 7 stays flat in the middle. Give má a clear downward drop.',
   },
 ];
 
@@ -72,7 +72,7 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
             Tones people <em className="italic text-[#5D3D21]">actually</em> understand
           </h2>
           <p className="font-serif text-lg text-[#6E5643] leading-relaxed">
-            Taiwanese has seven tones, and they shift when words connect. Pick the pitch shape for calling grandma right here, 100% visually.
+            Taiwanese has seven tones, and they shift when words connect. Try picking the pitch shape for calling grandma right here with sound off.
           </p>
         </div>
 
@@ -140,7 +140,7 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
               {active ? active.title : 'Tap any pitch contour above to test your ear.'}
             </p>
             <p className="font-serif text-sm sm:text-base text-[#6E5643] mt-1 leading-relaxed">
-              {active ? active.body : 'Bobamama shows you the exact pitch shape immediately — even with sound muted.'}
+              {active ? active.body : 'Bobamama shows the pitch curve right away, even with sound muted.'}
             </p>
           </div>
         </div>

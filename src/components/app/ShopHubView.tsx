@@ -125,7 +125,7 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
           <p className="font-serif text-lg text-[#6E5643] leading-relaxed">
             {state.placementResult
               ? `Tuned to ${state.placementResult.tierId} (${state.placementResult.label}). Pick up right where you left off.`
-              : 'Choose how you want to start today — jump straight into ordering or take a 2-minute ear check first.'}
+              : 'Pick how you want to start today: jump straight into ordering, or take a 2-minute ear check first.'}
           </p>
         </div>
 
@@ -154,7 +154,7 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
             <button
               type="button"
               onClick={() => onNavigateView('chapter1')}
-              className="paper-sheet group rounded-xl p-6 text-left flex flex-col gap-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#241912] hover:bg-[#FBF2E3]/60 cursor-pointer"
+              className="option-3d group rounded-xl p-6 text-left flex flex-col gap-3 cursor-pointer"
             >
               <span className="inline-flex items-center justify-center size-10 rounded-full border border-[#241912]/70 bg-[#FBF2E3] text-[#5D3D21]">
                 <Coffee className="size-5" strokeWidth={1.6} />
@@ -171,7 +171,7 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
             <button
               type="button"
               onClick={() => onNavigateView('placement')}
-              className="paper-sheet group rounded-xl p-6 text-left flex flex-col gap-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2775B6] hover:bg-[#F9F1DB]/70 cursor-pointer"
+              className="option-3d group rounded-xl p-6 text-left flex flex-col gap-3 cursor-pointer"
             >
               <span className="inline-flex items-center justify-center size-10 rounded-full border border-[#2775B6]/70 bg-[#F9F1DB] text-[#2775B6]">
                 <Compass className="size-5" strokeWidth={1.6} />
@@ -259,10 +259,10 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
               type="button"
               onClick={() => onNavigateView(ch.id)}
               className={cn(
-                'rounded-xl border p-5 text-left flex flex-col gap-2.5 transition-all duration-200 cursor-pointer',
+                'rounded-xl p-5 text-left flex flex-col gap-2.5 cursor-pointer',
                 ch.open
-                  ? 'bg-white border-[#5D3D21]/25 hover:-translate-y-0.5 hover:border-[#241912] shadow-[2px_3px_0_rgba(93,61,33,0.07)]'
-                  : 'bg-[#F5ECE0]/70 border-[#5D3D21]/15 text-[#6E5643]'
+                  ? 'option-3d'
+                  : 'border border-[#5D3D21]/20 bg-[#F5ECE0]/75 text-[#6E5643] hover:border-[#241912]/40 transition-colors'
               )}
             >
               <div className="flex items-center justify-between gap-2">

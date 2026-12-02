@@ -42,16 +42,16 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
         </h2>
 
         <p>
-          Let us tell you how we got here.
-          <br />
-          Not the textbook version. The real one.
+          Many of us grew up hearing Taiwanese across the kitchen table, while a
+          grandma rinsed tapioca pearls or called out from the stove. We
+          understood what she meant, yet froze the moment we tried to answer
+          back.
         </p>
 
         <p>
-          Most of us grew up hearing Taiwanese across the kitchen table, from a
-          grandma rinsing tapioca pearls or calling out from the stove. Our ears
-          knew every warm phrase by heart. The moment we tried to answer back,
-          our voice froze.
+          When we looked for a way to practice, most apps started from zero with
+          isolated vocabulary decks and rarely explained why tones shift as soon
+          as words connect in a real sentence.
         </p>
       </div>
 
@@ -84,22 +84,15 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
       {/* Closing letter column + handwritten signature */}
       <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.0625rem] sm:text-[1.125rem] leading-[1.8] text-[#35261B]">
         <p>
-          And here is what we saw. Language apps got flashier. Streaks got
-          louder. Yet none of them started from what a heritage ear already
-          knows, or sat down to explain why tones shift when you actually speak
-          a sentence aloud.
+          So we built Bobamama around what a heritage ear already recognizes.
+          Instead of memorizing loose words, you sit at a familiar counter,
+          order a drink, and see how each tone glides in context.
         </p>
 
         <p>
-          That is when it clicked. You do not need another sterile deck of
-          isolated words. You need a familiar counter, a patient grandma who
-          hears what you meant, and neighbors down the alley who give you a
-          reason to answer back.
-        </p>
-
-        <p>
-          That is how we got to Bobamama. One cup, one tone, one chapter at a
-          time, built for the moment you finally reply without freezing.
+          As you finish a scene, you walk down the alley to meet Auntie Lin at
+          her douhua cart and ride along with Uncle Chen. Every chapter is made
+          for that everyday moment when you reply out loud in Taiwanese.
         </p>
 
         {/* Signature block (zhongguose 鹿皮褐 #D99156 ink) */}

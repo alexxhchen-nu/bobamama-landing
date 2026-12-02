@@ -240,19 +240,19 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
               className="order-3 md:order-2 w-full md:w-auto overflow-x-auto md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden font-sans"
             >
               <TabsList className="bg-transparent p-0 gap-1.5 h-auto">
-                <TabsTrigger value="hub" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
+                <TabsTrigger value="hub" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
                   Shop Hub
                 </TabsTrigger>
-                <TabsTrigger value="placement" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
+                <TabsTrigger value="placement" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
                   Placement
                 </TabsTrigger>
-                <TabsTrigger value="chapters" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
+                <TabsTrigger value="chapters" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
                   Chapters
                 </TabsTrigger>
-                <TabsTrigger value="review" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
+                <TabsTrigger value="review" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
                   Review
                 </TabsTrigger>
-                <TabsTrigger value="lab" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
+                <TabsTrigger value="lab" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
                   Sandhi Lab
                 </TabsTrigger>
               </TabsList>

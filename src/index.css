@@ -151,39 +151,87 @@
   }
 }
 
-/* Superr-inspired tactile paper stamp controls */
+/* Superr-inspired high-contrast 3D tactile paper stamp controls */
 .btn-stamp {
-  border: 1px solid #241912;
+  border: 1.5px solid #241912;
   background-color: #FCF9F2;
   color: #241912;
-  box-shadow: 0 2px 0 #241912;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+  box-shadow: 0 3px 0 #241912;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
 }
 .btn-stamp:hover:not(:disabled) {
-  transform: translateY(-1.5px);
+  transform: translateY(-2px);
   background-color: #FBF2E3;
-  box-shadow: 0 3.5px 0 #241912;
+  box-shadow: 0 5px 0 #241912;
 }
 .btn-stamp:active:not(:disabled) {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(2px);
+  background-color: #F2E6CE;
   box-shadow: 0 0.5px 0 #241912;
 }
 
 .btn-stamp-dark {
-  border: 1px solid #241912;
+  border: 1.5px solid #241912;
   background-color: #241912;
   color: #FCF9F2;
-  box-shadow: 0 2px 0 #986524;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+  box-shadow: 0 3px 0 #986524;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
 }
 .btn-stamp-dark:hover:not(:disabled) {
-  transform: translateY(-1.5px);
+  transform: translateY(-2px);
   background-color: #3B2616;
-  box-shadow: 0 3.5px 0 #986524;
+  box-shadow: 0 5px 0 #986524;
 }
 .btn-stamp-dark:active:not(:disabled) {
-  transform: translateY(1px) scale(0.985);
+  transform: translateY(2px);
   box-shadow: 0 0.5px 0 #986524;
+}
+
+/* High-contrast 3D tactile nav pills (flat at rest, crisp stamped lift on hover/active) */
+.nav-pill-3d {
+  border: 1.5px solid transparent;
+  color: #5D3D21;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.nav-pill-3d:hover {
+  color: #241912;
+  background-color: #FBF2E3;
+  border-color: #241912;
+  box-shadow: 0 2.5px 0 #241912;
+  transform: translateY(-1.5px);
+}
+.nav-pill-3d:active {
+  color: #241912;
+  background-color: #F2E6CE;
+  border-color: #241912;
+  box-shadow: 0 0.5px 0 #241912;
+  transform: translateY(1.5px);
+}
+
+/* Tactile 3D paper option/card rows for quizzes and hub entries */
+.option-3d {
+  border: 1.5px solid rgba(36, 25, 18, 0.28);
+  background-color: #FFFFFF;
+  color: #241912;
+  box-shadow: 0 2.5px 0 rgba(36, 25, 18, 0.14);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease;
+}
+.option-3d:hover:not(:disabled) {
+  background-color: #FBF2E3;
+  border-color: #241912;
+  box-shadow: 0 4px 0 #241912;
+  transform: translateY(-2px);
+}
+.option-3d:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 0.5px 0 #241912;
+}
+.option-3d-active {
+  border: 1.5px solid #241912;
+  background-color: #241912;
+  color: #FCF9F2;
+  box-shadow: 0 3px 0 var(--scene-accent, #986524);
+  transform: translateY(-1px);
 }
 
 .paper-frame {

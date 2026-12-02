@@ -42,14 +42,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             <span>Bobamama</span>
           </a>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-1 font-sans">
-            <a href="#shop" className="px-3.5 py-1.5 rounded-full text-sm text-[#6E5643] hover:text-[#241912] hover:bg-[#FBF2E3]/80 transition-colors">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-1.5 font-sans">
+            <a href="#shop" className="nav-pill-3d px-3.5 py-1.5 rounded-full text-sm font-medium">
               The shop
             </a>
-            <a href="#tones" className="px-3.5 py-1.5 rounded-full text-sm text-[#6E5643] hover:text-[#241912] hover:bg-[#FBF2E3]/80 transition-colors">
+            <a href="#tones" className="nav-pill-3d px-3.5 py-1.5 rounded-full text-sm font-medium">
               Tone stall
             </a>
-            <a href="#heritage" className="px-3.5 py-1.5 rounded-full text-sm text-[#6E5643] hover:text-[#241912] hover:bg-[#FBF2E3]/80 transition-colors">
+            <a href="#heritage" className="nav-pill-3d px-3.5 py-1.5 rounded-full text-sm font-medium">
               Our story
             </a>
             <a
@@ -58,7 +58,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 e.preventDefault();
                 onNavigate('/app');
               }}
-              className="px-3.5 py-1.5 rounded-full text-sm text-[#6E5643] hover:text-[#241912] hover:bg-[#FBF2E3]/80 transition-colors"
+              className="nav-pill-3d px-3.5 py-1.5 rounded-full text-sm font-medium"
             >
               Try app
             </a>
@@ -85,7 +85,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 Learn Taiwanese in <em className="italic text-[#5D3D21]">grandma&apos;s</em> boba shop
               </h1>
               <p className="font-serif text-lg sm:text-[1.25rem] leading-[1.72] text-[#6E5643] max-w-[42ch]">
-                You already understand it at home. Now speak it back with tones people actually understand, one chat and one chapter at a time.
+                You grew up hearing Taiwanese at home. Practice speaking it back with clear tones, one conversation at a time.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2 font-sans">
                 <a
@@ -104,7 +104,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 </button>
               </div>
               <p className="font-sans text-xs text-[#6E5643]">
-                Free to join. Try Chapters 1–3 right now in the interactive prototype.
+                Free to join. Chapters 1 to 3 are open in the prototype now.
               </p>
             </div>
 

@@ -30,7 +30,7 @@ export function FocusedTopBar({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 -ml-3 text-sm text-[#6E5643] hover:text-[#241912] hover:bg-[#FBF2E3] transition-colors cursor-pointer shrink-0"
+          className="nav-pill-3d inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 -ml-3 text-sm font-medium cursor-pointer shrink-0"
         >
           <ArrowLeft className="size-4" strokeWidth={1.75} />
           <span className="hidden sm:inline">{backLabel}</span>
@@ -141,7 +141,7 @@ export function FocusedActionFooter({
             </>
           ) : (
             <p className="font-serif italic text-sm text-[#6E5643]">
-              Take your time — grandma hears what you mean.
+              Take your time. Grandma hears what you mean.
             </p>
           )}
         </div>

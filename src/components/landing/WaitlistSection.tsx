@@ -5,13 +5,13 @@ type WaitlistStatus = 'idle' | 'submitting' | 'joined' | 'exists' | 'invalid' | 
 
 const STATUS_COPY: Record<Exclude<WaitlistStatus, 'idle' | 'submitting'>, { title: string; body: string; ok: boolean }> = {
   joined: {
-    title: "You're on the counter list!",
-    body: "We'll send one note when the full shop opens — zero spam, zero noise.",
+    title: "You're on the counter list.",
+    body: "We'll send one email when the full shop opens. Nothing else.",
     ok: true,
   },
   exists: {
-    title: "You're already saved!",
-    body: 'That email is already on our early-access list. Grandma kept your seat warm.',
+    title: "You're already on the list.",
+    body: 'That email is already saved for early access.',
     ok: true,
   },
   invalid: {
@@ -20,8 +20,8 @@ const STATUS_COPY: Record<Exclude<WaitlistStatus, 'idle' | 'submitting'>, { titl
     ok: false,
   },
   rate_limited: {
-    title: 'Easy there — too many tries',
-    body: 'Wait a minute and try again, or jump straight into the interactive prototype app.',
+    title: 'Too many tries right now',
+    body: 'Wait a minute and try again, or open the interactive prototype app.',
     ok: false,
   },
   error: {
@@ -136,7 +136,7 @@ export function WaitlistSection({ onJoined }: { onJoined: () => void }) {
         </form>
 
         <p className="font-sans text-xs text-[#6E5643]">
-          Stored securely in Cloudflare KV. Zero spam, unsubscribe anytime.
+          Stored in Cloudflare KV. Unsubscribe anytime.
         </p>
 
         {feedback && (

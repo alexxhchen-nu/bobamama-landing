@@ -126,8 +126,8 @@ export function DailyReviewView({
         </h1>
         <p className="font-serif text-lg text-[#6E5643] leading-relaxed max-w-[42ch]">
           {dueQueue.length > 0
-            ? 'Run a quiet 2-minute tone check to keep your sandhi shifts fresh — 100% visual even with sound muted.'
-            : 'No tones are overdue right now. Run a quick 4-card warm-up targeting the shifts you are still sharpening.'}
+            ? 'Run a quiet 2-minute tone check to keep your sandhi shifts fresh. Everything works visually with sound muted.'
+            : 'No tones are overdue right now. Run a quick 4-card warm-up on the shifts you are still practicing.'}
         </p>
 
         <div className="flex flex-wrap justify-center gap-3 pt-2 font-sans">
@@ -215,8 +215,8 @@ export function DailyReviewView({
           picked === null
             ? undefined
             : isCorrect
-              ? `Spot on — Tone ${card.surfaceTone}!`
-              : `Close — target is Tone ${card.surfaceTone}`
+              ? `Spot on. Tone ${card.surfaceTone}.`
+              : `Close. Target is Tone ${card.surfaceTone}.`
         }
         body={
           picked === null

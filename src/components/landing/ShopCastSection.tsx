@@ -91,18 +91,18 @@ const CAST: CastMember[] = [
 const LOOP_STEPS = [
   {
     num: '01',
-    title: 'Enter a story chapter',
-    body: 'Each chapter is a scene in the neighborhood: grandma’s counter, snack lane, scooter run. Not a dry vocab list.',
+    title: 'Step into a chapter',
+    body: 'Each chapter is a short neighborhood scene: grandma’s counter, the douhua stall, and the morning scooter run.',
   },
   {
     num: '02',
-    title: 'Speak, get corrected',
-    body: 'Bobamama listens and shows exactly which tone slipped and how sandhi shifts it in real speech.',
+    title: 'Pick the tone you hear',
+    body: 'Bobamama shows which tone slipped and how sandhi shifts it when syllables connect in a phrase.',
   },
   {
     num: '03',
-    title: 'Unlock the alley',
-    body: 'Master a chapter to meet Auntie Lin and Uncle Chen, while your Boba Pot schedules quick 2-minute tone reviews.',
+    title: 'Unlock the next neighbor',
+    body: 'Finish a chapter to meet Auntie Lin and Uncle Chen, and use the Boba Pot for two-minute reviews.',
   },
 ];
 
@@ -132,7 +132,7 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
             The shop is your <em className="italic text-[#5D3D21]">home screen</em>
           </h2>
           <p className="font-serif text-lg text-[#6E5643] leading-relaxed">
-            Walk into the pearl milk tea stall. Meet the neighbors. Open storylines as you go — the world comes first.
+            Walk into the pearl milk tea stall, meet the neighbors, and practice Taiwanese through everyday counter scenes.
           </p>
         </div>
 
