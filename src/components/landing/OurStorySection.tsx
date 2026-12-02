@@ -30,13 +30,13 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
     <section
       id="heritage"
       aria-labelledby="our-story-heading"
-      className="relative overflow-x-clip border-t border-[#5D3D21]/14 bg-[#FCF9F2] py-20 sm:py-28 px-5 sm:px-6"
+      className="relative overflow-x-clip bg-[#FCF9F2] py-20 sm:py-28 px-5 sm:px-6"
     >
       {/* Opening letter column */}
-      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.0625rem] sm:text-[1.125rem] leading-[1.8] text-[#35261B]">
+      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.1rem] sm:text-[1.18rem] leading-[1.82] text-[#35261B]">
         <h2
           id="our-story-heading"
-          className="font-serif text-3xl sm:text-[2.125rem] font-medium tracking-tight text-[#241912] mb-1"
+          className="text-4xl sm:text-5xl text-[#241912] mb-1"
         >
           Our Story
         </h2>

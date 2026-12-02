@@ -57,12 +57,24 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
     sfx.setMuted(next);
   }
 
+  function switchTab(nextTab: AppTab, nextChapter?: ChapterId) {
+    const commit = () => {
+      if (nextChapter) setActiveChapter(nextChapter);
+      setTab(nextTab);
+    };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    if (typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(commit);
+    } else {
+      commit();
+    }
+  }
+
   function handleNavigateView(view: 'placement' | 'chapter1' | 'chapter2' | 'chapter3' | 'review' | 'lab') {
     if (view === 'chapter1' || view === 'chapter2' || view === 'chapter3') {
-      setActiveChapter(view === 'chapter2' ? 'ch2' : view === 'chapter3' ? 'ch3' : 'ch1');
-      setTab('chapters');
+      switchTab('chapters', view === 'chapter2' ? 'ch2' : view === 'chapter3' ? 'ch3' : 'ch1');
     } else {
-      setTab(view);
+      switchTab(view);
     }
   }
 
@@ -168,16 +180,17 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
   return (
     <div className="min-h-screen flex flex-col bg-[#FCF9F2] text-[#241912]">
       <header className="sticky top-0 z-40 bg-[#FCF9F2]/94 backdrop-blur-md text-[#241912] border-b border-[#5D3D21]/14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-3">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-3">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="flex items-center gap-2 font-serif text-xl font-medium text-[#241912] shrink-0"
+            className="flex items-center gap-2 text-2xl text-[#241912] shrink-0"
+            style={{ fontFamily: 'var(--font-display)' }}
           >
-            <span className="inline-flex items-center justify-center size-8 rounded-full border border-[#241912]/80 bg-[#FBF2E3] shadow-[0_1.5px_0_#241912]">
+            <span className="inline-flex items-center justify-center size-8 rounded-full border border-[#241912]/80 bg-[#FBF2E3] shadow-[0_1.5px_0_#241912] transition-transform duration-200 hover:-rotate-6">
               <img src="/favicon.svg" alt="" width={18} height={18} className="size-4.5" />
             </span>
             <span>Bobamama</span>
@@ -185,8 +198,8 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
 
           <Tabs
             value={tab}
-            onValueChange={(v) => setTab(v as AppTab)}
-            className="order-3 md:order-2 w-full md:w-auto overflow-x-auto md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            onValueChange={(v) => switchTab(v as AppTab)}
+            className="order-3 md:order-2 w-full md:w-auto overflow-x-auto md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden font-sans"
           >
             <TabsList className="bg-transparent p-0 gap-1.5 h-auto">
               <TabsTrigger value="hub" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
@@ -232,7 +245,8 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
         </div>
       </header>
 
-      <main className="flex-1 mx-auto max-w-6xl w-full px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 mx-auto max-w-4xl w-full px-4 sm:px-6 py-8 sm:py-10">
+        <div key={`${tab}-${activeChapter}`} className="animate-paper-settle">
         {tab === 'hub' && (
           <ShopHubView
             state={state}
@@ -269,6 +283,7 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
           />
         )}
         {tab === 'lab' && <SandhiLabView />}
+        </div>
       </main>
     </div>
   );

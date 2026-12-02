@@ -21,10 +21,17 @@ export function App() {
 
   function navigate(nextPath: string) {
     const clean = normalizePath(nextPath);
-    if (clean !== path) {
+    if (clean === path) return;
+    const commit = () => {
       window.history.pushState(null, '', clean);
       setPath(clean);
       window.scrollTo({ top: 0 });
+    };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    if (typeof doc.startViewTransition === 'function') {
+      doc.startViewTransition(commit);
+    } else {
+      commit();
     }
   }
 
