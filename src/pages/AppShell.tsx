@@ -166,8 +166,8 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 bg-gradient-to-b from-oolong-light to-oolong text-white border-b border-white/10 shadow-md">
+    <div className="min-h-screen flex flex-col bg-[#FCF9F2] text-[#241912]">
+      <header className="sticky top-0 z-40 bg-[#FCF9F2]/94 backdrop-blur-md text-[#241912] border-b border-[#5D3D21]/14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-3">
           <a
             href="/"
@@ -175,9 +175,11 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
               e.preventDefault();
               onNavigate('/');
             }}
-            className="flex items-center gap-2 font-serif text-xl font-medium text-white shrink-0"
+            className="flex items-center gap-2 font-serif text-xl font-medium text-[#241912] shrink-0"
           >
-            <img src="/favicon.svg" alt="" width={24} height={24} className="size-6" />
+            <span className="inline-flex items-center justify-center size-8 rounded-full border border-[#241912]/80 bg-[#FBF2E3] shadow-[0_1.5px_0_#241912]">
+              <img src="/favicon.svg" alt="" width={18} height={18} className="size-4.5" />
+            </span>
             <span>Bobamama</span>
           </a>
 
@@ -186,41 +188,41 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
             onValueChange={(v) => setTab(v as AppTab)}
             className="order-3 md:order-2 w-full md:w-auto overflow-x-auto md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <TabsList className="bg-transparent p-0 gap-1 h-auto">
-              <TabsTrigger value="hub" className="rounded-full px-3.5 py-1.5 text-sm text-white/80 data-[state=active]:bg-white data-[state=active]:text-oolong">
+            <TabsList className="bg-transparent p-0 gap-1.5 h-auto">
+              <TabsTrigger value="hub" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
                 Shop Hub
               </TabsTrigger>
-              <TabsTrigger value="placement" className="rounded-full px-3.5 py-1.5 text-sm text-white/80 data-[state=active]:bg-white data-[state=active]:text-oolong">
+              <TabsTrigger value="placement" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
                 Placement
               </TabsTrigger>
-              <TabsTrigger value="chapters" className="rounded-full px-3.5 py-1.5 text-sm text-white/80 data-[state=active]:bg-white data-[state=active]:text-oolong">
+              <TabsTrigger value="chapters" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
                 Chapters
               </TabsTrigger>
-              <TabsTrigger value="review" className="rounded-full px-3.5 py-1.5 text-sm text-white/80 data-[state=active]:bg-white data-[state=active]:text-oolong">
+              <TabsTrigger value="review" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
                 Review
               </TabsTrigger>
-              <TabsTrigger value="lab" className="rounded-full px-3.5 py-1.5 text-sm text-white/80 data-[state=active]:bg-white data-[state=active]:text-oolong">
+              <TabsTrigger value="lab" className="rounded-full px-3.5 py-1.5 text-sm text-[#6E5643] border border-transparent hover:bg-[#FBF2E3] data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_1.5px_0_#986524]">
                 Sandhi Lab
               </TabsTrigger>
             </TabsList>
           </Tabs>
 
           <div className="ml-auto order-2 md:order-3 flex items-center gap-2">
-            <Badge className="hidden lg:inline-flex rounded-full bg-white/15 text-white border-white/20 font-medium">
+            <Badge className="hidden lg:inline-flex rounded-full bg-[#FBF2E3] text-[#5C3719] border-[#5D3D21]/25 font-medium">
               {state.placementResult ? `${state.placementResult.tierId} · ${state.placementResult.label}` : 'New Regular'}
             </Badge>
-            <Badge variant="secondary" className="rounded-full bg-white text-oolong font-mono px-3 py-1 gap-1.5">
+            <Badge variant="secondary" className="rounded-full bg-[#FBF2E3] text-[#241912] border border-[#5D3D21]/25 font-mono px-3 py-1 gap-1.5">
               <span
                 aria-hidden="true"
                 className="size-2.5 rounded-full inline-block"
-                style={{ background: 'radial-gradient(circle at 32% 30%, #68A385 0 18%, #1E352B 22%)' }}
+                style={{ background: 'radial-gradient(circle at 32% 30%, #D99156 0 24%, #3B2616 32%)' }}
               />
               {state.pearls}
             </Badge>
             <Button
               size="icon"
               variant="secondary"
-              className="rounded-full size-8 bg-white text-oolong hover:bg-white/90"
+              className="btn-stamp rounded-full size-8"
               aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
               onClick={toggleMute}
             >

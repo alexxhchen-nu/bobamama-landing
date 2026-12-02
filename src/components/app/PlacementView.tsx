@@ -111,7 +111,7 @@ export function PlacementView({ state, onCompletePlacement, onStartChapter1 }: P
           </CardContent>
         </Card>
       ) : nextItem ? (
-        <Card className="bg-gradient-to-b from-[#EDF3F0] to-[#E5EEE9] border-[#C8D8D0] shadow-md">
+        <Card className="paper-sheet bg-[#FBF2E3]/70 border-[#5D3D21]/25">
           <CardContent className="pt-6">
             <Card className="shadow-xs">
               <CardHeader className="gap-4">

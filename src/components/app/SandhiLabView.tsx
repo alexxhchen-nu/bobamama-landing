@@ -88,7 +88,7 @@ export function SandhiLabView() {
         ))}
       </ToggleGroup>
 
-      <Card className="bg-gradient-to-b from-[#EDF3F0] to-[#E5EEE9] border-[#C8D8D0] shadow-md">
+      <Card className="paper-sheet bg-[#FBF2E3]/70 border-[#5D3D21]/25">
         <CardHeader className="flex-row items-center justify-between gap-3 flex-wrap">
           <div>
             <CardTitle className="text-2xl sm:text-3xl">{phrase.label}</CardTitle>

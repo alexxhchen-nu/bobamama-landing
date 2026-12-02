@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, Sparkles } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 interface ToneChoice {
@@ -66,79 +64,79 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
   }
 
   return (
-    <section id="tones" className="py-16 md:py-20 px-4 sm:px-6 border-t">
-      <div className="mx-auto max-w-4xl flex flex-col gap-8">
-        <div className="flex flex-col gap-3 max-w-2xl">
-          <h2 className="text-3xl sm:text-4xl">Tones people actually understand</h2>
-          <p className="text-muted-foreground text-base sm:text-lg">
-            Taiwanese has seven tones — and they shift when words connect. Try picking the pitch shape for calling grandma right here, 100% visually.
+    <section id="tones" className="py-20 sm:py-24 px-5 sm:px-6 border-t border-[#5D3D21]/14 bg-[#FCF9F2]">
+      <div className="mx-auto max-w-3xl flex flex-col gap-10">
+        <div className="mx-auto max-w-[540px] flex flex-col gap-3 text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#986524]">
+            Mini Tone Check · Zero Audio Needed
+          </p>
+          <h2 className="text-3xl sm:text-4xl text-[#241912]">Tones people actually understand</h2>
+          <p className="font-serif text-base sm:text-lg text-[#6E5643] leading-relaxed">
+            Taiwanese has seven tones, and they shift when words connect. Try picking the pitch shape for calling grandma right here, 100% visually.
           </p>
         </div>
 
-        <Card className="bg-gradient-to-b from-[#EDF3F0] to-[#E5EEE9] border-[#C8D8D0] shadow-md">
-          <CardHeader className="text-center items-center gap-2">
-            <Badge variant="secondary" className="font-mono uppercase tracking-wider">
-              Mini Tone Check · Zero Audio Needed
-            </Badge>
-            <CardTitle className="text-3xl sm:text-4xl font-serif">a-má</CardTitle>
-            <p className="text-sm text-muted-foreground">Grandma · Which pitch contour fits the second syllable “má”?</p>
-          </CardHeader>
+        <div className="paper-sheet rounded-xl p-6 sm:p-8 flex flex-col gap-6 bg-[#FFFFFF]">
+          <div className="text-center flex flex-col items-center gap-1.5">
+            <h3 className="text-4xl sm:text-5xl font-serif text-[#241912]">a-má</h3>
+            <p className="text-sm text-[#6E5643]">
+              Grandma · Which pitch contour fits the second syllable &ldquo;má&rdquo;?
+            </p>
+          </div>
 
-          <CardContent className="flex flex-col gap-5">
-            <div className="mx-auto w-full max-w-md rounded-xl border bg-card p-3">
-              <svg viewBox="0 0 240 96" className="w-full h-auto" role="img" aria-label="Pitch contour preview">
-                <line x1="20" y1="22" x2="220" y2="22" stroke="rgba(23,35,30,0.10)" strokeDasharray="4 4" />
-                <line x1="20" y1="48" x2="220" y2="48" stroke="rgba(23,35,30,0.10)" strokeDasharray="4 4" />
-                <line x1="20" y1="74" x2="220" y2="74" stroke="rgba(23,35,30,0.10)" strokeDasharray="4 4" />
-                <text x="6" y="26" fontSize="9" fill="#51635B" fontFamily="monospace">Hi</text>
-                <text x="6" y="52" fontSize="9" fill="#51635B" fontFamily="monospace">Mid</text>
-                <text x="6" y="78" fontSize="9" fill="#51635B" fontFamily="monospace">Lo</text>
-                <path
-                  d={active ? active.pitchPath : 'M 24 48 L 216 48'}
-                  fill="none"
-                  stroke={active ? (active.correct ? '#2D7352' : '#B3392F') : '#86BFA3'}
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  className="transition-all duration-300"
-                />
-              </svg>
-            </div>
+          <div className="mx-auto w-full max-w-md rounded-lg border border-[#5D3D21]/20 bg-[#FCF9F2] p-4">
+            <svg viewBox="0 0 240 96" className="w-full h-auto" role="img" aria-label="Pitch contour preview">
+              <line x1="20" y1="22" x2="220" y2="22" stroke="rgba(93,61,33,0.16)" strokeDasharray="4 4" />
+              <line x1="20" y1="48" x2="220" y2="48" stroke="rgba(93,61,33,0.16)" strokeDasharray="4 4" />
+              <line x1="20" y1="74" x2="220" y2="74" stroke="rgba(93,61,33,0.16)" strokeDasharray="4 4" />
+              <text x="6" y="26" fontSize="9" fill="#6E5643" fontFamily="monospace">Hi</text>
+              <text x="6" y="52" fontSize="9" fill="#6E5643" fontFamily="monospace">Mid</text>
+              <text x="6" y="78" fontSize="9" fill="#6E5643" fontFamily="monospace">Lo</text>
+              <path
+                d={active ? active.pitchPath : 'M 24 48 L 216 48'}
+                fill="none"
+                stroke={active ? (active.correct ? '#5D3D21' : '#8E443D') : '#D99156'}
+                strokeWidth="5"
+                strokeLinecap="round"
+                className="transition-all duration-300"
+              />
+            </svg>
+          </div>
 
-            <ToggleGroup
-              type="single"
-              value={picked}
-              onValueChange={handleValueChange}
-              className="flex flex-wrap justify-center gap-2.5 w-full"
-            >
-              {CHOICES.map((c) => (
-                <ToggleGroupItem
-                  key={c.id}
-                  value={c.id}
-                  variant="outline"
-                  className="rounded-full px-4 py-2 h-auto bg-card data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:border-primary"
-                >
-                  {c.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
+          <ToggleGroup
+            type="single"
+            value={picked}
+            onValueChange={handleValueChange}
+            className="flex flex-wrap justify-center gap-2.5 w-full"
+          >
+            {CHOICES.map((c) => (
+              <ToggleGroupItem
+                key={c.id}
+                value={c.id}
+                variant="outline"
+                className="rounded-full px-4 py-2 h-auto border-[#241912]/70 bg-[#FCF9F2] text-[#241912] shadow-[0_1.5px_0_#241912] hover:bg-[#FBF2E3] data-[state=on]:bg-[#241912] data-[state=on]:text-[#FCF9F2] data-[state=on]:border-[#241912]"
+              >
+                {c.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
 
-            <Alert
-              className={
-                !active
-                  ? 'bg-card'
-                  : active.correct
-                    ? 'bg-secondary border-primary text-secondary-foreground'
-                    : 'bg-[#FDF0F2] border-[#D46A7A] text-[#7A1F18]'
-              }
-            >
-              {active?.correct ? <CheckCircle2 className="size-4" /> : <Sparkles className="size-4" />}
-              <AlertTitle>{active ? active.title : 'Tap any pitch contour above to test your ear.'}</AlertTitle>
-              <AlertDescription>
-                {active ? active.body : 'Bobamama shows you the exact pitch shape immediately — even with sound muted.'}
-              </AlertDescription>
-            </Alert>
-          </CardContent>
-        </Card>
+          <Alert
+            className={
+              !active
+                ? 'bg-[#FCF9F2] border-[#5D3D21]/20 text-[#241912]'
+                : active.correct
+                  ? 'bg-[#FBF2E3] border-[#986524] text-[#241912]'
+                  : 'bg-[#FAF0EE] border-[#8E443D] text-[#5C231D]'
+            }
+          >
+            {active?.correct ? <CheckCircle2 className="size-4 text-[#986524]" /> : <Sparkles className="size-4 text-[#D99156]" />}
+            <AlertTitle>{active ? active.title : 'Tap any pitch contour above to test your ear.'}</AlertTitle>
+            <AlertDescription>
+              {active ? active.body : 'Bobamama shows you the exact pitch shape immediately — even with sound muted.'}
+            </AlertDescription>
+          </Alert>
+        </div>
       </div>
     </section>
   );

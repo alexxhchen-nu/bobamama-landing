@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { Lock } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { cn } from '@/lib/utils';
 
@@ -124,23 +122,28 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
   }
 
   return (
-    <section id="shop" className="py-16 md:py-20 px-4 sm:px-6">
-      <div className="mx-auto max-w-5xl flex flex-col gap-8">
-        <div className="flex flex-col gap-3 max-w-2xl">
-          <h2 className="text-3xl sm:text-4xl">The shop is your home screen</h2>
-          <p className="text-muted-foreground text-base sm:text-lg">
+    <section id="shop" className="py-20 sm:py-24 px-5 sm:px-6 border-t border-[#5D3D21]/14 bg-[#FCF9F2]">
+      <div className="mx-auto max-w-5xl flex flex-col gap-10">
+        <div className="mx-auto max-w-[540px] flex flex-col gap-3 text-center">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#986524]">
+            The Neighborhood
+          </p>
+          <h2 className="text-3xl sm:text-4xl text-[#241912]">The shop is your home screen</h2>
+          <p className="font-serif text-base sm:text-lg text-[#6E5643] leading-relaxed">
             Walk into the pearl milk tea stall. Unlock neighbors. Chat in Taiwanese. Open storylines as you go — the world comes first.
           </p>
         </div>
 
-        <div className="flex flex-col gap-5">
-          <div className="overflow-hidden rounded-2xl border bg-card shadow-md">
-            <ResponsivePicture
-              assetId="bobamama-characters"
-              alt="First-person view across the sunlit boba counter as Grandma Bobamama hands you a fresh glass of pearl milk tea while a tabby cat naps beside the window"
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="w-full h-auto block"
-            />
+        <div className="flex flex-col gap-6">
+          <div className="paper-frame p-2">
+            <div className="overflow-hidden bg-[#FBF2E3]">
+              <ResponsivePicture
+                assetId="bobamama-characters"
+                alt="First-person view across the sunlit boba counter as Grandma Bobamama hands you a fresh glass of pearl milk tea while a tabby cat naps beside the window"
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="w-full h-auto block"
+              />
+            </div>
           </div>
 
           <div
@@ -158,36 +161,36 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
                   onClick={() => handleSelect(member)}
                   className={cn(
                     'relative flex items-center gap-3 rounded-xl border p-3 text-left transition-all cursor-pointer min-w-0',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#986524] focus-visible:ring-offset-2',
                     member.open
                       ? isSelected
-                        ? 'bg-secondary border-primary shadow-sm'
-                        : 'bg-card hover:bg-secondary/60 border-border shadow-xs'
+                        ? 'bg-[#FBF2E3] border-[#241912] shadow-[0_2px_0_#241912]'
+                        : 'bg-white hover:bg-[#FBF2E3]/70 border-[#5D3D21]/25'
                       : isSelected
-                        ? 'bg-muted border-primary/50'
-                        : 'bg-muted/80 border-border/80'
+                        ? 'bg-[#F5ECE0] border-[#5D3D21]/70'
+                        : 'bg-[#F5ECE0]/75 border-[#5D3D21]/18'
                   )}
                 >
-                  <Avatar className="size-10 shrink-0 border border-border">
+                  <Avatar className="size-10 shrink-0 border border-[#5D3D21]/25">
                     {member.avatarSrc ? (
                       <AvatarImage src={member.avatarSrc} alt={member.name} className="object-cover" />
                     ) : member.lockedAvatarSrc ? (
                       <AvatarImage src={member.lockedAvatarSrc} alt="" className="object-cover" />
                     ) : null}
-                    <AvatarFallback className="font-serif bg-secondary text-secondary-foreground">
+                    <AvatarFallback className="font-serif bg-[#FBF2E3] text-[#5C3719]">
                       {member.monogram}
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col min-w-0">
-                    <span className="font-semibold text-sm text-foreground truncate">{member.name}</span>
-                    <span className={cn('text-xs font-medium', member.open ? 'text-primary' : 'text-muted-foreground')}>
+                    <span className="font-semibold text-sm text-[#241912] truncate">{member.name}</span>
+                    <span className={cn('text-xs font-medium', member.open ? 'text-[#986524]' : 'text-[#6E5643]')}>
                       {member.open ? 'Open' : 'Locked'}
                     </span>
                   </div>
                   {isSelected && (
                     <span
                       aria-hidden="true"
-                      className="absolute top-2.5 right-2.5 size-2 rounded-full bg-primary ring-4 ring-primary/15"
+                      className="absolute top-2.5 right-2.5 size-2 rounded-full bg-[#D99156] ring-4 ring-[#D99156]/20"
                     />
                   )}
                 </button>
@@ -195,12 +198,12 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
             })}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-[224px_minmax(0,1fr)] gap-5 items-start">
-            <Card className="overflow-hidden p-3 gap-3 max-w-[240px] mx-auto md:mx-0 w-full">
-              <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-secondary">
-                <Badge className="absolute top-2.5 left-2.5 z-10 bg-oolong text-white font-mono text-[11px] border-0">
+          <div className="grid grid-cols-1 md:grid-cols-[224px_minmax(0,1fr)] gap-6 items-start">
+            <div className="paper-frame p-2.5 flex flex-col gap-2.5 max-w-[240px] mx-auto md:mx-0 w-full">
+              <div className="relative aspect-[2/3] overflow-hidden bg-[#FBF2E3]">
+                <span className="absolute top-2 left-2 z-10 rounded-full bg-[#241912] text-[#FCF9F2] font-mono text-[10px] px-2 py-0.5 tracking-wider">
                   {active.cardNo}
-                </Badge>
+                </span>
                 {active.cardSrc ? (
                   <img
                     src={active.cardSrc}
@@ -211,74 +214,64 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
                     )}
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-secondary to-muted">
-                    <span className="font-serif text-lg text-secondary-foreground">{active.name}</span>
-                    <span className="text-xs text-muted-foreground mt-1">Portrait card simmering</span>
+                  <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#FBF2E3]">
+                    <span className="font-serif text-lg text-[#5C3719]">{active.name}</span>
+                    <span className="text-xs text-[#6E5643] mt-1">Portrait card simmering</span>
                   </div>
                 )}
                 {!active.open && (
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="size-20 rounded-full bg-oolong/90 text-white border-2 border-dashed border-white/60 flex flex-col items-center justify-center -rotate-12 font-mono text-[11px] tracking-widest">
+                    <div className="size-20 rounded-full bg-[#241912]/90 text-[#FCF9F2] border-2 border-dashed border-[#D99156]/80 flex flex-col items-center justify-center -rotate-12 font-mono text-[11px] tracking-widest">
                       <Lock className="size-4 mb-0.5" />
                       SEALED
                     </div>
                   </div>
                 )}
               </div>
-              <div className="text-center border-t border-dashed pt-2">
-                <p className="font-serif text-lg leading-tight text-foreground">{active.name}</p>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mt-0.5">
+              <div className="text-center border-t border-dashed border-[#5D3D21]/25 pt-2">
+                <p className="font-serif text-lg leading-tight text-[#241912]">{active.name}</p>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-[#6E5643] mt-0.5">
                   {active.role}
                 </p>
               </div>
-            </Card>
+            </div>
 
             <div className="flex flex-col gap-4 min-w-0">
-              <Card className="border-l-4 border-l-primary shadow-xs">
-                <CardHeader className="pb-2">
-                  <CardTitle className="font-sans text-base font-semibold">{active.name}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground leading-relaxed" role="status" aria-live="polite">
-                    {currentLine}
-                  </p>
-                </CardContent>
-              </Card>
+              <div className="paper-sheet rounded-xl p-5 border-l-4 border-l-[#D99156]">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#986524] mb-1.5">
+                  {active.name} says
+                </p>
+                <p className="font-serif text-lg text-[#241912] leading-relaxed" role="status" aria-live="polite">
+                  &ldquo;{currentLine}&rdquo;
+                </p>
+              </div>
 
-              <Card className="bg-muted/70 border-dashed shadow-none">
-                <CardContent className="pt-5 grid gap-2.5 text-sm">
-                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 items-baseline">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Signature</span>
-                    <span className="font-medium text-foreground break-words" lang="zh-Hant">{active.signature}</span>
-                  </div>
-                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 items-baseline">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Focus</span>
-                    <span className="font-medium text-foreground break-words">{active.focus}</span>
-                  </div>
-                  <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 items-baseline">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</span>
-                    <span className="font-medium text-foreground break-words">{active.statusText}</span>
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="rounded-xl border border-dashed border-[#5D3D21]/30 bg-[#FBF2E3]/65 p-5 grid gap-2.5 text-sm">
+                <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 items-baseline">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">Signature</span>
+                  <span className="font-medium text-[#241912] break-words" lang="zh-Hant">{active.signature}</span>
+                </div>
+                <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 items-baseline">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">Focus</span>
+                  <span className="font-medium text-[#241912] break-words">{active.focus}</span>
+                </div>
+                <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-3 items-baseline">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">Status</span>
+                  <span className="font-medium text-[#241912] break-words">{active.statusText}</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 list-none p-0 m-0">
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-5 list-none p-0 m-0 pt-2">
           {LOOP_STEPS.map((step) => (
-            <li key={step.num}>
-              <Card className="h-full shadow-xs">
-                <CardHeader className="gap-3">
-                  <Badge variant="secondary" className="w-fit font-mono rounded-full px-2.5 py-1">
-                    {step.num}
-                  </Badge>
-                  <CardTitle className="text-xl">{step.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-sm leading-relaxed">{step.body}</CardDescription>
-                </CardContent>
-              </Card>
+            <li key={step.num} className="paper-sheet rounded-xl p-6 flex flex-col gap-3">
+              <span className="w-fit font-mono text-xs rounded-full border border-[#5D3D21]/25 bg-[#FBF2E3] text-[#5C3719] px-2.5 py-0.5">
+                {step.num}
+              </span>
+              <h3 className="font-serif text-xl text-[#241912]">{step.title}</h3>
+              <p className="text-sm text-[#6E5643] leading-relaxed">{step.body}</p>
             </li>
           ))}
         </ol>

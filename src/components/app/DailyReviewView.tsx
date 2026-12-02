@@ -121,7 +121,7 @@ export function DailyReviewView({ state, onRecordReview, onFinishSession }: Dail
           </CardContent>
         </Card>
       ) : card ? (
-        <Card className="bg-gradient-to-b from-[#EDF3F0] to-[#E5EEE9] border-[#C8D8D0] shadow-md">
+        <Card className="paper-sheet bg-[#FBF2E3]/70 border-[#5D3D21]/25">
           <CardHeader className="gap-3">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <Badge variant="secondary" className="font-mono">
@@ -155,7 +155,7 @@ export function DailyReviewView({ state, onRecordReview, onFinishSession }: Dail
                 className={
                   picked === card.surfaceTone
                     ? 'bg-secondary border-primary text-secondary-foreground'
-                    : 'bg-[#FDF0F2] border-[#D46A7A] text-[#7A1F18]'
+                    : 'bg-[#FAF0EE] border-[#8E443D] text-[#5C231D]'
                 }
               >
                 {picked === card.surfaceTone ? <CheckCircle2 className="size-4" /> : <Sparkles className="size-4" />}

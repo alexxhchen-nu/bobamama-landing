@@ -324,7 +324,7 @@ export function ChapterStoryView({
             </Card>
 
             {isLearnerTurn && targetSyl && (
-              <Card className="bg-gradient-to-b from-[#EDF3F0] to-[#E5EEE9] border-[#C8D8D0] shadow-md">
+              <Card className="paper-sheet bg-[#FBF2E3]/70 border-[#5D3D21]/25">
                 <CardHeader className="text-center items-center gap-1">
                   <Badge variant="secondary" className="font-mono uppercase tracking-wider">
                     Your Turn · Pick the Surface Tone
@@ -343,7 +343,7 @@ export function ChapterStoryView({
                       <path
                         d={pitchInfo ? pitchInfo.d : 'M 24 48 L 216 48'}
                         fill="none"
-                        stroke={feedback ? (feedback.ok ? '#2D7352' : '#B3392F') : '#86BFA3'}
+                        stroke={feedback ? (feedback.ok ? '#5D3D21' : '#8E443D') : '#D99156'}
                         strokeWidth="5"
                         strokeLinecap="round"
                       />
@@ -370,7 +370,7 @@ export function ChapterStoryView({
                         ? 'bg-card'
                         : feedback.ok
                           ? 'bg-secondary border-primary text-secondary-foreground'
-                          : 'bg-[#FDF0F2] border-[#D46A7A] text-[#7A1F18]'
+                          : 'bg-[#FAF0EE] border-[#8E443D] text-[#5C231D]'
                     }
                   >
                     {feedback?.ok ? <CheckCircle2 className="size-4" /> : <Sparkles className="size-4" />}

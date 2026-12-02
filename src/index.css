@@ -50,31 +50,44 @@
   src: url('/fonts/jetbrains-mono-500.woff2') format('woff2');
 }
 
+/*
+ * Bobamama Universal Editorial Paper Palette (zhongguose-grounded, zero green)
+ * - 宣纸暖白 / 粉白 (#FCF9F2 / #FBF2E3)
+ * - 荔肉白 (#F2E6CE)
+ * - 茶褐 / 古铜褐 (#5D3D21 / #5C3719)
+ * - 鹿皮褐 / 山鸡褐 (#D99156 / #986524)
+ * - 檀褐 (#8E443D)
+ */
 :root {
-  --radius: 0.875rem;
-  --background: #F6F8F7;
-  --foreground: #17231E;
+  --radius: 0.75rem;
+  --background: #FCF9F2;
+  --foreground: #241912;
   --card: #FFFFFF;
-  --card-foreground: #17231E;
+  --card-foreground: #241912;
   --popover: #FFFFFF;
-  --popover-foreground: #17231E;
-  --primary: #2D7352;
-  --primary-foreground: #FFFFFF;
-  --secondary: #E6F2EC;
-  --secondary-foreground: #1D5239;
-  --muted: #EFF4F1;
-  --muted-foreground: #51635B;
-  --accent: #E6F2EC;
-  --accent-foreground: #1D5239;
-  --destructive: #B3392F;
-  --destructive-foreground: #FFFFFF;
-  --border: rgba(23, 35, 30, 0.13);
-  --input: rgba(23, 35, 30, 0.22);
-  --ring: #2D7352;
-  --oolong: #1E352B;
-  --oolong-light: #213B30;
-  --ghibli-sky: #2E8BC0;
-  --meadow: #4D9E4A;
+  --popover-foreground: #241912;
+  --primary: #5D3D21;
+  --primary-foreground: #FCF9F2;
+  --secondary: #FBF2E3;
+  --secondary-foreground: #5C3719;
+  --muted: #F5ECE0;
+  --muted-foreground: #6E5643;
+  --accent: #FBF2E3;
+  --accent-foreground: #5C3719;
+  --destructive: #8E443D;
+  --destructive-foreground: #FCF9F2;
+  --border: rgba(93, 61, 33, 0.18);
+  --input: rgba(93, 61, 33, 0.28);
+  --ring: #986524;
+  --oolong: #2F2016;
+  --oolong-light: #442E1E;
+  --ghibli-sky: #986524;
+  --meadow: #D99156;
+  --caramel: #D99156;
+  --paper-warm: #FBF2E3;
+  --paper-edge: #F2E6CE;
+  --ink: #241912;
+  --tea-brown: #5D3D21;
 }
 
 @theme inline {
@@ -104,6 +117,11 @@
   --color-oolong-light: var(--oolong-light);
   --color-ghibli-sky: var(--ghibli-sky);
   --color-meadow: var(--meadow);
+  --color-caramel: var(--caramel);
+  --color-paper-warm: var(--paper-warm);
+  --color-paper-edge: var(--paper-edge);
+  --color-ink: var(--ink);
+  --color-tea-brown: var(--tea-brown);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -120,10 +138,7 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased overflow-x-clip;
-    background-image:
-      radial-gradient(1080px 540px at 8% -6%, rgba(45, 115, 82, 0.08), transparent 58%),
-      radial-gradient(860px 500px at 95% 18%, rgba(134, 191, 163, 0.10), transparent 54%),
-      linear-gradient(180deg, #EDF3F0 0%, #F6F8F7 26%, #F3F6F5 100%);
+    background-color: #FCF9F2;
   }
   h1, h2, h3 {
     @apply font-serif font-medium tracking-tight text-foreground;
@@ -131,21 +146,54 @@
   }
 }
 
-@keyframes ken {
-  from { transform: scale(1.06); }
-  to { transform: scale(1.02); }
+/* Superr-inspired tactile paper stamp controls */
+.btn-stamp {
+  border: 1px solid #241912;
+  background-color: #FCF9F2;
+  color: #241912;
+  box-shadow: 0 2px 0 #241912;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.btn-stamp:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: #FBF2E3;
+  box-shadow: 0 3px 0 #241912;
+}
+.btn-stamp:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #241912;
 }
 
-.hero-ken {
-  transform: scale(1.02);
-  animation: ken 22s cubic-bezier(0.16, 1, 0.3, 1) both;
+.btn-stamp-dark {
+  border: 1px solid #241912;
+  background-color: #241912;
+  color: #FCF9F2;
+  box-shadow: 0 2px 0 #986524;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.btn-stamp-dark:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background-color: #3B2616;
+  box-shadow: 0 3px 0 #986524;
+}
+.btn-stamp-dark:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #986524;
+}
+
+.paper-frame {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(36, 25, 18, 0.78);
+  box-shadow: 3px 4px 0 rgba(93, 61, 33, 0.14);
+}
+
+.paper-sheet {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(93, 61, 33, 0.24);
+  box-shadow: 2px 3px 0 rgba(93, 61, 33, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-ken {
-    animation: none !important;
-    transform: none !important;
-  }
   html {
     scroll-behavior: auto;
   }

@@ -30,24 +30,24 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
     <section
       id="heritage"
       aria-labelledby="our-story-heading"
-      className="relative overflow-x-clip border-t border-[#5D3D21]/12 bg-[#FCF9F2] py-20 sm:py-28 px-5 sm:px-6"
+      className="relative overflow-x-clip border-t border-[#5D3D21]/14 bg-[#FCF9F2] py-20 sm:py-28 px-5 sm:px-6"
     >
       {/* Opening letter column */}
-      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.0625rem] sm:text-[1.125rem] leading-[1.78] text-[#1D2923]">
+      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.0625rem] sm:text-[1.125rem] leading-[1.8] text-[#35261B]">
         <h2
           id="our-story-heading"
-          className="font-serif text-3xl sm:text-[2.125rem] font-medium tracking-tight text-[#17231E] mb-1"
+          className="font-serif text-3xl sm:text-[2.125rem] font-medium tracking-tight text-[#241912] mb-1"
         >
           Our Story
         </h2>
 
-        <p className="text-[#2C3A33]">
+        <p>
           Let us tell you how we got here.
           <br />
           Not the textbook version. The real one.
         </p>
 
-        <p className="text-[#2C3A33]">
+        <p>
           Most of us grew up hearing Taiwanese across the kitchen table, from a
           grandma rinsing tapioca pearls or calling out from the stove. Our ears
           knew every warm phrase by heart. The moment we tried to answer back,
@@ -55,7 +55,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
         </p>
       </div>
 
-      {/* Wide horizontal illustrated postcard strip (Superr-inspired break-out) */}
+      {/* Wide horizontal illustrated postcard strip */}
       <div className="mx-auto max-w-5xl my-14 sm:my-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-7 items-center">
           {POSTCARDS.map((card) => (
@@ -63,7 +63,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
               key={card.assetId}
               className={`group transition-transform duration-300 ease-out hover:rotate-0 hover:-translate-y-1 ${card.tilt}`}
             >
-              <div className="bg-white p-1.5 border border-[#1E352B]/80 shadow-[3px_4px_0_rgba(93,61,33,0.14)]">
+              <div className="paper-frame p-1.5">
                 <div className="aspect-[16/10] overflow-hidden bg-[#FBF2E3]">
                   <ResponsivePicture
                     assetId={card.assetId}
@@ -73,7 +73,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
                   />
                 </div>
               </div>
-              <figcaption className="mt-2.5 text-center font-mono text-[11px] tracking-wide text-[#5D3D21]/80">
+              <figcaption className="mt-2.5 text-center font-mono text-[11px] tracking-wide text-[#6E5643]">
                 {card.caption}
               </figcaption>
             </figure>
@@ -82,7 +82,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
       </div>
 
       {/* Closing letter column + handwritten signature */}
-      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.0625rem] sm:text-[1.125rem] leading-[1.78] text-[#2C3A33]">
+      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.0625rem] sm:text-[1.125rem] leading-[1.8] text-[#35261B]">
         <p>
           And here is what we saw. Language apps got flashier. Streaks got
           louder. Yet none of them started from what a heritage ear already
@@ -99,7 +99,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
 
         <p>
           That is how we got to Bobamama. One cup, one tone, one chapter at a
-          time — built for the moment you finally reply without freezing.
+          time, built for the moment you finally reply without freezing.
         </p>
 
         {/* Signature block (zhongguose 鹿皮褐 #D99156 ink) */}
@@ -125,17 +125,17 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
                 strokeLinecap="round"
               />
             </svg>
-            <p className="font-sans text-xs text-[#51635B] leading-snug">
+            <p className="font-sans text-xs text-[#6E5643] leading-snug">
               From the counter,
               <br />
-              <span className="font-semibold text-[#17231E]">Bobamama</span>
+              <span className="font-semibold text-[#241912]">Bobamama</span>
             </p>
           </div>
 
           <button
             type="button"
             onClick={onOpenApp}
-            className="self-start sm:self-end inline-flex items-center justify-center rounded-full border border-[#1E352B] bg-[#FCF9F2] px-5 py-2 font-sans text-sm font-medium text-[#17231E] shadow-[0_2px_0_#1E352B] transition-all hover:-translate-y-0.5 hover:bg-[#FBF2E3] hover:shadow-[0_3px_0_#1E352B] active:translate-y-0 active:shadow-[0_1px_0_#1E352B] cursor-pointer"
+            className="btn-stamp self-start sm:self-end inline-flex items-center justify-center rounded-full px-5 py-2 font-sans text-sm font-medium cursor-pointer"
           >
             Pull up a stool
           </button>

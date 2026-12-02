@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { ShopCastSection } from '@/components/landing/ShopCastSection';
 import { ToneStallSection } from '@/components/landing/ToneStallSection';
@@ -23,38 +20,40 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[#FCF9F2] text-[#241912]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-primary text-primary-foreground px-4 py-2 rounded-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-[#241912] text-[#FCF9F2] px-4 py-2 rounded-full text-sm"
       >
         Skip to content
       </a>
 
-      {/* Deep Oolong Top Bar */}
-      <header className="sticky top-0 z-40 bg-gradient-to-b from-oolong-light to-oolong text-white border-b border-white/10 shadow-md">
-        <div className="mx-auto max-w-6xl h-16 px-4 sm:px-6 flex items-center gap-4">
+      {/* Superr-inspired minimal warm-paper header */}
+      <header className="sticky top-0 z-40 bg-[#FCF9F2]/92 backdrop-blur-md border-b border-[#5D3D21]/12">
+        <div className="mx-auto max-w-5xl h-16 px-5 sm:px-6 flex items-center gap-4">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="flex items-center gap-2.5 font-serif text-xl font-medium tracking-tight text-white min-w-0 shrink-0"
+            className="flex items-center gap-2.5 font-serif text-xl font-medium tracking-tight text-[#241912] min-w-0 shrink-0"
           >
-            <img src="/favicon.svg" alt="" width={26} height={26} className="size-6 shrink-0" />
+            <span className="inline-flex items-center justify-center size-8 rounded-full border border-[#241912]/80 bg-[#FBF2E3] shadow-[0_1.5px_0_#241912]">
+              <img src="/favicon.svg" alt="" width={18} height={18} className="size-4.5 shrink-0" />
+            </span>
             <span className="truncate">Bobamama</span>
           </a>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-1 ml-2">
-            <a href="#shop" className="px-3 py-1.5 rounded-full text-sm text-white/85 hover:bg-white/10 hover:text-white transition-colors">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-1 ml-3">
+            <a href="#shop" className="px-3 py-1.5 rounded-full text-sm text-[#6E5643] hover:bg-[#FBF2E3] hover:text-[#241912] transition-colors">
               The shop
             </a>
-            <a href="#tones" className="px-3 py-1.5 rounded-full text-sm text-white/85 hover:bg-white/10 hover:text-white transition-colors">
+            <a href="#tones" className="px-3 py-1.5 rounded-full text-sm text-[#6E5643] hover:bg-[#FBF2E3] hover:text-[#241912] transition-colors">
               Tone stall
             </a>
-            <a href="#heritage" className="px-3 py-1.5 rounded-full text-sm text-white/85 hover:bg-white/10 hover:text-white transition-colors">
-              Heritage
+            <a href="#heritage" className="px-3 py-1.5 rounded-full text-sm text-[#6E5643] hover:bg-[#FBF2E3] hover:text-[#241912] transition-colors">
+              Our story
             </a>
             <a
               href="/app"
@@ -62,86 +61,86 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 e.preventDefault();
                 onNavigate('/app');
               }}
-              className="px-3 py-1.5 rounded-full text-sm text-white/85 hover:bg-white/10 hover:text-white transition-colors"
+              className="px-3 py-1.5 rounded-full text-sm text-[#6E5643] hover:bg-[#FBF2E3] hover:text-[#241912] transition-colors"
             >
               Try app
             </a>
           </nav>
 
           <div className="ml-auto flex items-center gap-2.5">
-            <Badge variant="secondary" className="rounded-full bg-white/95 text-oolong px-3 py-1.5 font-mono gap-1.5">
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#5D3D21]/25 bg-[#FBF2E3] px-3 py-1 font-mono text-xs text-[#241912]"
+              title="Pearls earned"
+            >
               <span
                 aria-hidden="true"
-                className="size-3 rounded-full inline-block"
-                style={{ background: 'radial-gradient(circle at 32% 30%, #68A385 0 18%, #1E352B 22%)' }}
+                className="size-2.5 rounded-full inline-block"
+                style={{ background: 'radial-gradient(circle at 32% 30%, #D99156 0 24%, #3B2616 32%)' }}
               />
               <span>{pearls}</span>
-              <span className="hidden sm:inline font-sans text-xs text-muted-foreground font-medium">pearls</span>
-            </Badge>
-            <Button asChild size="sm" className="rounded-full">
-              <a href="#waitlist">Join waitlist</a>
-            </Button>
+              <span className="hidden sm:inline font-sans text-[#6E5643]">pearls</span>
+            </span>
+            <a
+              href="#waitlist"
+              className="btn-stamp inline-flex items-center justify-center rounded-full px-4 py-1.5 text-sm font-medium"
+            >
+              I call dibs!
+            </a>
           </div>
         </div>
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* Hero — First-person Ghibli Grandma + Porcelain Morning Mist (crisp HiDPI AVIF/WebP <picture>) */}
-        <section className="relative min-h-[min(84vh,760px)] grid items-end md:items-center overflow-hidden border-b bg-[#EDF3F0]">
-          <ResponsivePicture
-            assetId="bobamama-shop-hero"
-            alt="First-person Studio Ghibli morning view across Grandma Bobamama's Taipei pearl milk tea stall"
-            sizes="100vw"
-            priority
-            pictureClassName="absolute inset-0 block w-full h-full pointer-events-none select-none"
-            className="w-full h-full object-cover object-[74%_16%] md:object-right"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 md:hidden"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(246,248,247,0) 0%, rgba(246,248,247,0.38) 28%, rgba(246,248,247,0.94) 56%, rgba(246,248,247,0.99) 100%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 hidden md:block"
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(246,248,247,0.95) 0%, rgba(246,248,247,0.88) 34%, rgba(246,248,247,0.24) 50%, rgba(246,248,247,0) 64%), linear-gradient(180deg, rgba(246,248,247,0.04) 0%, rgba(246,248,247,0) 78%, rgba(246,248,247,0.36) 100%)',
-            }}
-          />
-
-          <div className="relative z-10 mx-auto max-w-6xl w-full px-5 sm:px-6 py-10 md:py-16">
-            <div className="max-w-md flex flex-col gap-4">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-secondary-foreground">
-                Bobamama
+        {/* Editorial Hero: generous warm-paper whitespace + framed Taipei morning scene */}
+        <section className="px-5 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
+          <div className="mx-auto max-w-5xl flex flex-col items-center gap-10 sm:gap-12">
+            <div className="mx-auto max-w-[600px] text-center flex flex-col items-center gap-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#986524]">
+                Taipei Morning · Taiwanese Hokkien
               </p>
-              <h1 className="text-4xl sm:text-5xl md:text-[3.25rem] leading-[1.12] max-w-[13ch]">
+              <h1 className="font-serif text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.1] tracking-tight text-[#241912]">
                 Learn Taiwanese in grandma&apos;s boba shop
               </h1>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-[36ch] leading-relaxed">
-                You understand it at home. Now speak it, with tones people actually understand, one chat and one chapter at a time.
+              <p className="font-serif text-lg sm:text-[1.2rem] leading-[1.7] text-[#6E5643] max-w-[44ch]">
+                You already understand it at home. Now speak it back with tones people actually understand, one chat and one chapter at a time.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                <Button asChild size="lg" className="rounded-full px-6">
-                  <a href="#waitlist">Get early access</a>
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full px-6 bg-card/95"
-                  onClick={() => onNavigate('/app')}
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a
+                  href="#waitlist"
+                  className="btn-stamp-dark inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-medium"
                 >
-                  Open interactive app
-                  <ArrowRight data-icon="inline-end" />
-                </Button>
+                  Get early access
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/app')}
+                  className="btn-stamp inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium cursor-pointer"
+                >
+                  <span>Open interactive app</span>
+                  <ArrowRight className="size-4" />
+                </button>
               </div>
-              <p className="text-xs sm:text-sm text-muted-foreground">
+              <p className="text-xs text-[#6E5643]">
                 Free to join. Try Chapters 1–3 right now in the interactive prototype.
               </p>
             </div>
+
+            <figure className="w-full max-w-4xl">
+              <div className="paper-frame p-2 sm:p-2.5">
+                <div className="aspect-[16/9] overflow-hidden bg-[#FBF2E3]">
+                  <ResponsivePicture
+                    assetId="bobamama-shop-hero"
+                    alt="First-person Studio Ghibli morning view across Grandma Bobamama's Taipei pearl milk tea stall"
+                    sizes="(max-width: 1024px) 100vw, 896px"
+                    priority
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <figcaption className="mt-3 text-center font-mono text-[11px] tracking-wide text-[#6E5643]">
+                Morning shift at Ah-ma&apos;s stall · Pull up a stool and order in Taiwanese
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -154,24 +153,24 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
         <WaitlistSection onJoined={() => addPearl('+1 pearl — seat saved!')} />
       </main>
 
-      <footer className="bg-gradient-to-b from-oolong-light to-oolong text-[#EDF4F0] border-t border-white/10 py-10 px-4 sm:px-6">
-        <div className="mx-auto max-w-5xl flex flex-col gap-3">
-          <div className="flex items-center gap-2 font-serif text-lg text-white">
-            <img src="/favicon.svg" alt="" width={22} height={22} className="size-5" />
+      <footer className="border-t border-[#5D3D21]/14 bg-[#FBF2E3]/65 text-[#241912] py-12 px-5 sm:px-6">
+        <div className="mx-auto max-w-5xl flex flex-col gap-4">
+          <div className="flex items-center gap-2.5 font-serif text-lg text-[#241912]">
+            <img src="/favicon.svg" alt="" width={20} height={20} className="size-5" />
             <span>Bobamama</span>
           </div>
-          <p className="text-sm text-[#EDF4F0]/80">
+          <p className="text-sm text-[#6E5643] max-w-xl leading-relaxed">
             Design prototype. Native Taiwanese audio recordings are in progress; all drills work 100% visually.
           </p>
-          <Separator className="bg-white/15 my-1" />
-          <div className="flex flex-wrap gap-4 text-sm">
+          <div className="h-px bg-[#5D3D21]/15 my-1" />
+          <div className="flex flex-wrap items-center gap-5 text-sm text-[#5D3D21]">
             <a
               href="/app"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/app');
               }}
-              className="underline underline-offset-4 hover:text-[#86BFA3]"
+              className="underline decoration-[#D99156] underline-offset-4 hover:text-[#241912]"
             >
               Interactive App
             </a>
@@ -181,7 +180,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 e.preventDefault();
                 onNavigate('/privacy');
               }}
-              className="underline underline-offset-4 hover:text-[#86BFA3]"
+              className="underline decoration-[#D99156] underline-offset-4 hover:text-[#241912]"
             >
               Privacy
             </a>
@@ -191,7 +190,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 e.preventDefault();
                 onNavigate('/terms');
               }}
-              className="underline underline-offset-4 hover:text-[#86BFA3]"
+              className="underline decoration-[#D99156] underline-offset-4 hover:text-[#241912]"
             >
               Terms
             </a>
