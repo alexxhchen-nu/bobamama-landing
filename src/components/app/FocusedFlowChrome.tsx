@@ -1,0 +1,261 @@
+import type { ReactNode } from 'react';
+import { ArrowLeft, ArrowRight, Volume2, VolumeX } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+interface FocusedTopBarProps {
+  backLabel?: string;
+  onBack: () => void;
+  progress: number;
+  stepText?: string;
+  pearls: number;
+  muted: boolean;
+  onToggleMute: () => void;
+  extra?: ReactNode;
+}
+
+export function FocusedTopBar({
+  backLabel = 'Counter',
+  onBack,
+  progress,
+  stepText,
+  pearls,
+  muted,
+  onToggleMute,
+  extra,
+}: FocusedTopBarProps) {
+  const clamped = Math.max(0, Math.min(100, Math.round(progress)));
+  return (
+    <header className="sticky top-0 z-40 bg-[#FCF9F2]/94 backdrop-blur-md border-b border-[#5D3D21]/14">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 h-14 flex items-center gap-3 sm:gap-4 font-sans">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-[#6E5643] hover:text-[#241912] hover:bg-[#FBF2E3] transition-colors cursor-pointer shrink-0"
+        >
+          <ArrowLeft className="size-4" strokeWidth={1.75} />
+          <span className="hidden sm:inline">{backLabel}</span>
+        </button>
+
+        <div className="flex-1 flex items-center gap-3 min-w-0">
+          <div
+            role="progressbar"
+            aria-valuenow={clamped}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-2 flex-1 rounded-full bg-[#5D3D21]/14 overflow-hidden"
+          >
+            <div
+              className="h-full rounded-full transition-all duration-300 ease-out"
+              style={{ width: `${clamped}%`, backgroundColor: 'var(--scene-accent, #D99156)' }}
+            />
+          </div>
+          {stepText && (
+            <span className="font-mono text-xs text-[#6E5643] shrink-0">{stepText}</span>
+          )}
+        </div>
+
+        {extra}
+
+        <div className="flex items-center gap-2 shrink-0">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FBF2E3] text-[#241912] border border-[#5D3D21]/25 font-mono text-xs px-2.5 py-1"
+            title="Pearls earned"
+          >
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full inline-block"
+              style={{ background: 'radial-gradient(circle at 32% 30%, #D99156 0 24%, #3B2616 32%)' }}
+            />
+            {pearls}
+          </span>
+          <button
+            type="button"
+            className="btn-stamp inline-flex items-center justify-center rounded-full size-8 cursor-pointer"
+            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
+            onClick={onToggleMute}
+          >
+            {muted ? <VolumeX className="size-4" strokeWidth={1.75} /> : <Volume2 className="size-4" strokeWidth={1.75} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+interface FocusedActionFooterProps {
+  tone?: 'neutral' | 'ok' | 'warn';
+  title?: string;
+  body?: string;
+  primaryLabel: string;
+  primaryDisabled?: boolean;
+  onPrimary: () => void;
+  secondaryLabel?: string;
+  secondaryDisabled?: boolean;
+  onSecondary?: () => void;
+}
+
+export function FocusedActionFooter({
+  tone = 'neutral',
+  title,
+  body,
+  primaryLabel,
+  primaryDisabled = false,
+  onPrimary,
+  secondaryLabel,
+  secondaryDisabled = false,
+  onSecondary,
+}: FocusedActionFooterProps) {
+  return (
+    <div
+      className={cn(
+        'sticky bottom-0 z-30 border-t transition-colors duration-200 backdrop-blur-md',
+        tone === 'ok'
+          ? 'bg-[#FBF2E3]/96 border-[#986524]/35'
+          : tone === 'warn'
+            ? 'bg-[#FAF0EE]/96 border-[#8E443D]/35'
+            : 'bg-[#FCF9F2]/94 border-[#5D3D21]/14'
+      )}
+    >
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div
+          key={`${tone}-${title || ''}`}
+          role="status"
+          aria-live="polite"
+          className="animate-paper-settle min-w-0 flex-1"
+        >
+          {title ? (
+            <>
+              <p
+                className={cn(
+                  'font-serif text-base font-medium leading-snug',
+                  tone === 'warn' ? 'text-[#8E443D]' : 'text-[#241912]'
+                )}
+              >
+                {title}
+              </p>
+              {body && <p className="font-serif text-sm text-[#6E5643] leading-snug mt-0.5">{body}</p>}
+            </>
+          ) : (
+            <p className="font-serif italic text-sm text-[#6E5643]">
+              Take your time — grandma hears what you mean.
+            </p>
+          )}
+        </div>
+
+        <div className="flex items-center justify-end gap-2.5 shrink-0 font-sans">
+          {secondaryLabel && onSecondary && (
+            <button
+              type="button"
+              disabled={secondaryDisabled}
+              onClick={onSecondary}
+              className="btn-stamp rounded-full px-4 py-2 text-sm font-medium cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            >
+              {secondaryLabel}
+            </button>
+          )}
+          <button
+            type="button"
+            disabled={primaryDisabled}
+            onClick={onPrimary}
+            className="btn-stamp-dark inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            <span>{primaryLabel}</span>
+            <ArrowRight className="size-4" strokeWidth={1.75} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+interface SessionCompleteCardProps {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  leftMetricLabel: string;
+  leftMetricValue: string;
+  rightMetricLabel: string;
+  rightMetricValue: string;
+  primaryLabel: string;
+  onPrimary: () => void;
+  secondaryLabel?: string;
+  onSecondary?: () => void;
+  extraNote?: string;
+}
+
+export function SessionCompleteCard({
+  eyebrow,
+  title,
+  subtitle,
+  leftMetricLabel,
+  leftMetricValue,
+  rightMetricLabel,
+  rightMetricValue,
+  primaryLabel,
+  onPrimary,
+  secondaryLabel,
+  onSecondary,
+  extraNote,
+}: SessionCompleteCardProps) {
+  return (
+    <div className="animate-paper-settle mx-auto max-w-xl py-8 sm:py-12 flex flex-col items-center text-center gap-7">
+      <div className="flex flex-col items-center gap-2.5">
+        <p
+          className="font-mono text-[11px] uppercase tracking-[0.2em]"
+          style={{ color: 'var(--scene-accent, #986524)' }}
+        >
+          {eyebrow}
+        </p>
+        <h1 className="text-4xl sm:text-5xl text-[#241912]">{title}</h1>
+        <p className="font-serif text-lg text-[#6E5643] leading-relaxed max-w-[40ch]">{subtitle}</p>
+      </div>
+
+      {/* Duolingo-inspired dual metric stamp cards */}
+      <div className="grid grid-cols-2 gap-4 w-full max-w-md">
+        <div className="paper-frame p-5 flex flex-col items-center gap-1 -rotate-[0.8deg]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6E5643]">
+            {leftMetricLabel}
+          </span>
+          <span className="text-4xl text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>
+            {leftMetricValue}
+          </span>
+        </div>
+        <div className="paper-frame p-5 flex flex-col items-center gap-1 rotate-[0.8deg]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6E5643]">
+            {rightMetricLabel}
+          </span>
+          <span
+            className="text-4xl"
+            style={{ fontFamily: 'var(--font-display)', color: 'var(--scene-accent-deep, #5D3D21)' }}
+          >
+            {rightMetricValue}
+          </span>
+        </div>
+      </div>
+
+      {extraNote && (
+        <p className="font-serif italic text-sm text-[#6E5643] max-w-[42ch]">{extraNote}</p>
+      )}
+
+      <div className="flex flex-wrap items-center justify-center gap-3 pt-2 font-sans">
+        {secondaryLabel && onSecondary && (
+          <button
+            type="button"
+            onClick={onSecondary}
+            className="btn-stamp rounded-full px-5 py-2.5 text-sm font-medium cursor-pointer"
+          >
+            {secondaryLabel}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onPrimary}
+          className="btn-stamp-dark inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium cursor-pointer"
+        >
+          <span>{primaryLabel}</span>
+          <ArrowRight className="size-4" strokeWidth={1.75} />
+        </button>
+      </div>
+    </div>
+  );
+}

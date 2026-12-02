@@ -1,13 +1,9 @@
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Sparkles } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useEffect, useState } from 'react';
+import { Lock } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
+import { FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
 import {
   CHAPTER_META,
   TONE_PITCH_PATHS,
@@ -17,6 +13,7 @@ import {
   type ChapterId,
 } from '@/lib/learning';
 import type { PersistedAppState } from '@/lib/state';
+import type { FlowProgress } from '@/pages/AppShell';
 import { cn } from '@/lib/utils';
 
 interface ChapterStoryViewProps {
@@ -26,6 +23,7 @@ interface ChapterStoryViewProps {
   onRecordTurnAttempt: (chapterId: ChapterId, turnId: string, targetSyl: any, pickedTone: number, isCorrect: boolean) => void;
   onCompleteChapter: (chapterId: ChapterId, accuracy: number) => void;
   onGoHub: () => void;
+  onProgressChange?: (p: FlowProgress) => void;
 }
 
 const TONE_OPTIONS = [1, 2, 3, 4, 5, 7, 8];
@@ -53,6 +51,7 @@ export function ChapterStoryView({
   onRecordTurnAttempt,
   onCompleteChapter,
   onGoHub,
+  onProgressChange,
 }: ChapterStoryViewProps) {
   const [turnIdx, setTurnIdx] = useState(0);
   const [showTailo, setShowTailo] = useState(true);
@@ -61,6 +60,7 @@ export function ChapterStoryView({
   const [pickedTone, setPickedTone] = useState<number | null>(null);
   const [answeredTurns, setAnsweredTurns] = useState<Record<string, boolean>>({});
   const [showRecap, setShowRecap] = useState(false);
+  const [finalAccuracy, setFinalAccuracy] = useState(100);
 
   const meta = CHAPTER_META[chapterId];
   const chData = getChapterDataset(chapterId);
@@ -74,8 +74,20 @@ export function ChapterStoryView({
   const targetSyl = isLearnerTurn ? getTargetSyllable(turn) : null;
   const turnKey = `${chapterId}:${turn.id}`;
   const hasAnsweredCurrent = Boolean(answeredTurns[turnKey]);
-
   const doneSet = new Set(state.completedTurnsByChapter[chapterId] || []);
+
+  useEffect(() => {
+    if (isLocked) {
+      onProgressChange?.({ percent: 0, stepText: 'Locked' });
+    } else if (showRecap) {
+      onProgressChange?.({ percent: 100, stepText: 'Done' });
+    } else {
+      onProgressChange?.({
+        percent: Math.round(((safeIdx + 1) / dialogue.length) * 100),
+        stepText: `${safeIdx + 1}/${dialogue.length}`,
+      });
+    }
+  }, [isLocked, showRecap, safeIdx, dialogue.length, onProgressChange]);
 
   function switchChapter(next: ChapterId) {
     setTurnIdx(0);
@@ -105,6 +117,7 @@ export function ChapterStoryView({
       const learnerTurns = dialogue.filter((d: any) => d.speaker === 'learner');
       const correctCount = learnerTurns.filter((d: any) => answeredTurns[`${chapterId}:${d.id}`] || doneSet.has(d.id)).length;
       const accuracy = learnerTurns.length > 0 ? Math.max(0.75, correctCount / learnerTurns.length) : 1;
+      setFinalAccuracy(Math.round(accuracy * 100));
       onCompleteChapter(chapterId, accuracy);
       setShowRecap(true);
     }
@@ -118,8 +131,8 @@ export function ChapterStoryView({
             title: `Clean Tone ${targetSyl.surfaceTone}!`,
             body:
               targetSyl.citationTone !== targetSyl.surfaceTone
-                ? `Citation Tone ${targetSyl.citationTone} shifts to Tone ${targetSyl.surfaceTone} before the next syllable — spot on.`
-                : `Tone ${targetSyl.surfaceTone} holds steady in this position — warm and clear!`,
+                ? `Citation Tone ${targetSyl.citationTone} shifts to Tone ${targetSyl.surfaceTone} before the next syllable.`
+                : `Tone ${targetSyl.surfaceTone} holds steady in this position — warm and clear.`,
           }
         : (() => {
             const fb = resolveFeedback(
@@ -144,40 +157,100 @@ export function ChapterStoryView({
   const roleMap: Record<string, string> = {
     grandma: 'Stall owner',
     auntie: 'Snack lane neighbor',
-    driver: 'Scooter delivery neighbor',
+    driver: 'Scooter delivery',
     aming: 'Regular customer',
-    learner: 'Your turn to speak',
+    learner: 'Your turn to reply',
   };
 
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center gap-2">
-        {(['ch1', 'ch2', 'ch3'] as ChapterId[]).map((id) => {
-          const m = CHAPTER_META[id];
-          const locked = Boolean(m.unlockKey && !unlocks[m.unlockKey]?.unlocked);
-          const active = id === chapterId;
-          return (
-            <Button
-              key={id}
-              size="sm"
-              variant={active ? 'default' : 'outline'}
-              className="rounded-full"
-              onClick={() => switchChapter(id)}
-            >
-              {locked && <Lock data-icon="inline-start" />}
-              {m.shortLabel}
-            </Button>
-          );
-        })}
-      </div>
+  const turnsRemaining = Math.max(0, dialogue.length - 1 - safeIdx);
+  const lifeHint =
+    chapterId === 'ch1'
+      ? turnsRemaining > 0
+        ? `${turnsRemaining} more line${turnsRemaining > 1 ? 's' : ''} to open Auntie Lin’s douhua stall.`
+        : 'Last line — finish up to unlock Auntie Lin!'
+      : chapterId === 'ch2'
+        ? turnsRemaining > 0
+          ? `${turnsRemaining} more line${turnsRemaining > 1 ? 's' : ''} to unlock Uncle Chen’s scooter run.`
+          : 'Last line — Uncle Chen is revving up!'
+        : turnsRemaining > 0
+          ? `${turnsRemaining} more alley banter turn${turnsRemaining > 1 ? 's' : ''} on the scooter run.`
+          : 'Final alley reply!';
 
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="max-w-2xl">
-          <h1 className="text-3xl sm:text-4xl">{chData.titleEn}</h1>
-          <p className="text-muted-foreground mt-1">{meta.subtitle}</p>
+  if (isLocked) {
+    return (
+      <div className="flex-1 mx-auto max-w-xl w-full px-5 sm:px-6 py-12 flex flex-col justify-center items-center text-center gap-6">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5D3D21]/25 bg-[#FBF2E3] px-3 py-1 font-mono text-xs text-[#5D3D21]">
+          <Lock className="size-3.5" strokeWidth={1.75} />
+          Chapter Locked
+        </span>
+        <h1 className="text-4xl text-[#241912]">{meta.lockedTitle}</h1>
+        <p className="font-serif text-lg text-[#6E5643] leading-relaxed">{meta.lockedCopy}</p>
+        <div className="flex flex-wrap justify-center gap-3 pt-2 font-sans">
+          <button
+            type="button"
+            className="btn-stamp-dark rounded-full px-6 py-2.5 text-sm font-medium cursor-pointer"
+            onClick={() => switchChapter(chapterId === 'ch3' && unlocks.auntie?.unlocked ? 'ch2' : 'ch1')}
+          >
+            Go to {chapterId === 'ch3' && unlocks.auntie?.unlocked ? 'Chapter 2' : 'Chapter 1'}
+          </button>
+          <button type="button" className="btn-stamp rounded-full px-5 py-2.5 text-sm font-medium cursor-pointer" onClick={onGoHub}>
+            Back to counter
+          </button>
         </div>
+      </div>
+    );
+  }
 
-        {!isLocked && (
+  if (showRecap) {
+    const nextCh = chapterId === 'ch1' ? 'ch2' : chapterId === 'ch2' ? 'ch3' : null;
+    return (
+      <div className="flex-1 flex flex-col justify-center px-5 sm:px-6 py-6">
+        <SessionCompleteCard
+          eyebrow={`${meta.shortLabel} Complete`}
+          title={meta.recapTitle}
+          subtitle={`You finished all ${dialogue.length} turns in ${chData.titleEn}. Today's sandhi patterns are now simmering in your Boba Pot.`}
+          leftMetricLabel="Pearls Earned"
+          leftMetricValue="+5"
+          rightMetricLabel="Tone Accuracy"
+          rightMetricValue={`${finalAccuracy}%`}
+          primaryLabel={nextCh ? `Continue to ${CHAPTER_META[nextCh].shortLabel}` : 'Back to counter'}
+          onPrimary={() => (nextCh ? switchChapter(nextCh) : onGoHub())}
+          secondaryLabel="Replay chapter"
+          onSecondary={() => goToTurn(0)}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex-1 flex flex-col">
+      <div className="flex-1 mx-auto max-w-3xl w-full px-5 sm:px-6 py-6 sm:py-9 flex flex-col gap-7">
+        {/* Quiet chapter & scaffolding bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#5D3D21]/12 font-sans">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(['ch1', 'ch2', 'ch3'] as ChapterId[]).map((id) => {
+              const m = CHAPTER_META[id];
+              const locked = Boolean(m.unlockKey && !unlocks[m.unlockKey]?.unlocked);
+              const active = id === chapterId;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => switchChapter(id)}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all cursor-pointer border',
+                    active
+                      ? 'bg-[#241912] text-[#FCF9F2] border-[#241912]'
+                      : 'bg-white/80 text-[#6E5643] border-[#5D3D21]/20 hover:bg-[#FBF2E3] hover:text-[#241912]'
+                  )}
+                >
+                  {locked && <Lock className="size-3" strokeWidth={1.75} />}
+                  {m.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+
           <ToggleGroup
             type="multiple"
             value={[
@@ -192,250 +265,168 @@ export function ChapterStoryView({
             }}
             className="flex flex-wrap gap-1.5"
           >
-            <ToggleGroupItem value="tailo" variant="outline" className="rounded-full text-xs px-3 h-8 bg-card">
+            <ToggleGroupItem value="tailo" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-white/85 border-[#5D3D21]/25 data-[state=on]:bg-[#FBF2E3] data-[state=on]:border-[#241912]">
               Tâi-lô
             </ToggleGroupItem>
-            <ToggleGroupItem value="sandhi" variant="outline" className="rounded-full text-xs px-3 h-8 bg-card">
-              Sandhi arrows
+            <ToggleGroupItem value="sandhi" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-white/85 border-[#5D3D21]/25 data-[state=on]:bg-[#FBF2E3] data-[state=on]:border-[#241912]">
+              Sandhi
             </ToggleGroupItem>
-            <ToggleGroupItem value="hanzi" variant="outline" className="rounded-full text-xs px-3 h-8 bg-card">
+            <ToggleGroupItem value="hanzi" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-white/85 border-[#5D3D21]/25 data-[state=on]:bg-[#FBF2E3] data-[state=on]:border-[#241912]">
               Hanzi
             </ToggleGroupItem>
           </ToggleGroup>
-        )}
-      </div>
+        </div>
 
-      {isLocked ? (
-        <Card className="max-w-2xl shadow-md">
-          <CardHeader>
-            <Badge variant="secondary" className="w-fit font-mono gap-1.5">
-              <Lock className="size-3" />
-              Chapter Locked
-            </Badge>
-            <CardTitle className="text-2xl mt-2">{meta.lockedTitle}</CardTitle>
-            <CardDescription className="text-base">{meta.lockedCopy}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
-            <Button className="rounded-full" onClick={() => switchChapter(chapterId === 'ch3' && unlocks.auntie?.unlocked ? 'ch2' : 'ch1')}>
-              Go to {chapterId === 'ch3' && unlocks.auntie?.unlocked ? 'Chapter 2' : 'Chapter 1'}
-            </Button>
-            <Button variant="outline" className="rounded-full" onClick={onGoHub}>
-              Back to Shop Hub
-            </Button>
-          </CardContent>
-        </Card>
-      ) : showRecap ? (
-        <Card className="max-w-2xl shadow-md">
-          <CardHeader>
-            <Badge variant="secondary" className="w-fit font-mono">
-              Chapter Complete
-            </Badge>
-            <CardTitle className="text-3xl mt-1">{meta.recapTitle}</CardTitle>
-            <CardDescription className="text-base">
-              You finished all {dialogue.length} turns in {chData.titleEn}. Your Boba Pot has queued today&apos;s key sandhi patterns for review.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
-            {chapterId === 'ch1' && (
-              <Button className="rounded-full" onClick={() => switchChapter('ch2')}>
-                Continue to Chapter 2 · Auntie Lin
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-            )}
-            {chapterId === 'ch2' && (
-              <Button className="rounded-full" onClick={() => switchChapter('ch3')}>
-                Continue to Chapter 3 · Uncle Chen
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-            )}
-            <Button variant="outline" className="rounded-full" onClick={() => goToTurn(0)}>
-              Replay chapter
-            </Button>
-            <Button variant="ghost" className="rounded-full" onClick={onGoHub}>
-              Back to Shop Hub
-            </Button>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-6 items-start">
-          <div className="flex flex-col gap-4 min-w-0">
-            <div className="flex items-center gap-3">
-              <Badge variant="secondary" className="font-mono shrink-0">
-                Turn {turn.turn} / {dialogue.length}
-              </Badge>
-              <Progress value={Math.round((turn.turn / dialogue.length) * 100)} className="h-2.5 flex-1" />
+        {/* Compact framed scene banner + living progress whisper */}
+        <div className="grid grid-cols-1 sm:grid-cols-[168px_minmax(0,1fr)] gap-5 items-center">
+          <div className="paper-frame p-1.5 sm:-rotate-[1deg] hover:rotate-0 max-w-[200px]">
+            <div className="aspect-[16/10] overflow-hidden bg-[#FBF2E3]">
+              <ResponsivePicture
+                assetId={meta.sceneAssetId}
+                alt={meta.sceneAlt}
+                sizes="200px"
+                className="w-full h-full object-cover"
+              />
             </div>
+          </div>
+          <div className="flex flex-col gap-1">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: 'var(--scene-accent, #986524)' }}>
+              {chData.titleEn} · Turn {turn.turn} of {dialogue.length}
+            </p>
+            <p className="font-serif italic text-base text-[#6E5643]">{lifeHint}</p>
+          </div>
+        </div>
 
-            <Card className="shadow-md">
-              <CardHeader className="gap-3">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <Avatar className="size-10 border border-border">
-                    {turn.speaker === 'grandma' && (
-                      <AvatarImage src="/assets/avatars/bobamama-2x.webp" alt="Bobamama" className="object-cover" />
-                    )}
-                    <AvatarFallback className="font-serif bg-secondary text-secondary-foreground">
-                      {letterMap[turn.speaker] || 'B'}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="min-w-0">
-                    <p className="font-semibold text-sm text-foreground">{turn.speakerName}</p>
-                    <p className="text-xs text-muted-foreground">{roleMap[turn.speaker] || ''}</p>
-                  </div>
-                </div>
-
-                <p className="font-serif text-2xl sm:text-3xl text-foreground leading-snug">
-                  {showTailo ? turn.tailo : 'Listen & focus on pitch shape — toggle Tâi-lô to peek'}
-                </p>
-                {showHanzi && turn.hanziRef && <p className="text-lg text-muted-foreground">{turn.hanziRef}</p>}
-                <p className="text-sm text-muted-foreground">{turn.englishGloss}</p>
-              </CardHeader>
-
-              <CardContent className="flex flex-wrap gap-2">
-                {(turn.syllables || []).map((syl: any, i: number) => {
-                  const isTarget = isLearnerTurn && targetSyl && syl === targetSyl;
-                  const hideSpoiler = isTarget && !hasAnsweredCurrent && pickedTone === null;
-                  const shifted = syl.surfaceTone !== syl.citationTone && syl.sandhiRule !== 'neutral';
-                  return (
-                    <div
-                      key={`${syl.text}-${i}`}
-                      className={cn(
-                        'inline-flex flex-col items-center rounded-xl border px-3 py-2 min-w-[58px]',
-                        isTarget
-                          ? 'bg-secondary border-primary ring-2 ring-primary/15'
-                          : shifted
-                            ? 'bg-secondary/50 border-primary/35'
-                            : 'bg-background border-border'
-                      )}
-                    >
-                      <span className="font-semibold text-sm text-foreground">{syl.text}</span>
-                      <span className="font-mono text-[11px] text-primary">
-                        {hideSpoiler
-                          ? `T${syl.citationTone}→?`
-                          : syl.sandhiRule === 'neutral'
-                            ? 'Neutral'
-                            : showSandhi && shifted
-                              ? `T${syl.citationTone}→T${syl.surfaceTone}`
-                              : `T${syl.surfaceTone}`}
-                      </span>
-                    </div>
-                  );
-                })}
-              </CardContent>
-            </Card>
-
-            {isLearnerTurn && targetSyl && (
-              <Card className="paper-sheet bg-[#FBF2E3]/70 border-[#5D3D21]/25">
-                <CardHeader className="text-center items-center gap-1">
-                  <Badge variant="secondary" className="font-mono uppercase tracking-wider">
-                    Your Turn · Pick the Surface Tone
-                  </Badge>
-                  <CardTitle className="text-3xl font-serif">{targetSyl.text}</CardTitle>
-                  <CardDescription>
-                    Citation Tone {targetSyl.citationTone} — what tone does it sound like inside this phrase?
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  <div className="mx-auto w-full max-w-sm rounded-xl border bg-card p-2.5">
-                    <svg viewBox="0 0 240 96" className="w-full h-auto" role="img" aria-label="Tone pitch contour">
-                      <line x1="20" y1="22" x2="220" y2="22" stroke="rgba(23,35,30,0.10)" strokeDasharray="4 4" />
-                      <line x1="20" y1="48" x2="220" y2="48" stroke="rgba(23,35,30,0.10)" strokeDasharray="4 4" />
-                      <line x1="20" y1="74" x2="220" y2="74" stroke="rgba(23,35,30,0.10)" strokeDasharray="4 4" />
-                      <path
-                        d={pitchInfo ? pitchInfo.d : 'M 24 48 L 216 48'}
-                        fill="none"
-                        stroke={feedback ? (feedback.ok ? '#5D3D21' : '#8E443D') : '#D99156'}
-                        strokeWidth="5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </div>
-
-                  <div className="flex flex-wrap justify-center gap-2">
-                    {TONE_OPTIONS.map((t) => (
-                      <Button
-                        key={t}
-                        size="sm"
-                        variant={pickedTone === t ? 'default' : 'outline'}
-                        className="rounded-full font-mono bg-card data-[selected=true]:bg-primary"
-                        onClick={() => handlePickTone(t)}
-                      >
-                        Tone {t}
-                      </Button>
-                    ))}
-                  </div>
-
-                  <Alert
-                    className={
-                      !feedback
-                        ? 'bg-card'
-                        : feedback.ok
-                          ? 'bg-secondary border-primary text-secondary-foreground'
-                          : 'bg-[#FAF0EE] border-[#8E443D] text-[#5C231D]'
-                    }
-                  >
-                    {feedback?.ok ? <CheckCircle2 className="size-4" /> : <Sparkles className="size-4" />}
-                    <AlertTitle>{feedback ? feedback.title : 'Pick the tone Bobamama expects.'}</AlertTitle>
-                    <AlertDescription>
-                      {feedback ? feedback.body : 'Non-final syllables follow the tone sandhi circle (1→7→3→2→1, 5→7).'}
-                    </AlertDescription>
-                  </Alert>
-                </CardContent>
-              </Card>
-            )}
-
-            <div className="flex items-center justify-between gap-3">
-              <Button variant="outline" className="rounded-full" disabled={safeIdx === 0} onClick={() => goToTurn(safeIdx - 1)}>
-                <ArrowLeft data-icon="inline-start" />
-                Previous
-              </Button>
-              <Button className="rounded-full" onClick={handleNext}>
-                {safeIdx === dialogue.length - 1 ? meta.finishLabel : 'Next line'}
-                <ArrowRight data-icon="inline-end" />
-              </Button>
+        {/* Focused single turn */}
+        <div key={turnKey} className="animate-paper-settle flex flex-col gap-6">
+          <div className="flex items-start gap-3.5">
+            <Avatar className="size-11 shrink-0 border border-[#241912]/40">
+              {turn.speaker === 'grandma' && (
+                <AvatarImage src="/assets/avatars/bobamama-2x.webp" alt="Bobamama" className="object-cover" />
+              )}
+              <AvatarFallback className="font-serif bg-[#FBF2E3] text-[#5D3D21]">
+                {letterMap[turn.speaker] || 'B'}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex flex-col gap-1.5 min-w-0 flex-1 border-l-2 pl-4 py-0.5" style={{ borderColor: 'var(--scene-accent, #D99156)' }}>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">
+                {turn.speakerName} · {roleMap[turn.speaker] || ''}
+              </p>
+              <p className="text-3xl sm:text-4xl leading-[1.18] text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>
+                {showTailo ? turn.tailo : 'Listen & focus on pitch shape — toggle Tâi-lô to peek'}
+              </p>
+              {showHanzi && turn.hanziRef && (
+                <p className="font-serif text-lg text-[#5D3D21]" lang="zh-Hant">{turn.hanziRef}</p>
+              )}
+              <p className="font-serif text-base text-[#6E5643]">{turn.englishGloss}</p>
             </div>
           </div>
 
-          <aside className="min-w-0">
-            <Card className="shadow-sm">
-              <CardContent className="pt-5 flex flex-col gap-4">
-                <div className="overflow-hidden rounded-xl border bg-muted">
-                  <ResponsivePicture
-                    assetId={meta.sceneAssetId}
-                    alt={meta.sceneAlt}
-                    sizes="(max-width: 1024px) 100vw, 420px"
-                    className="w-full h-auto block"
-                  />
+          {/* Syllable tiles directly on paper */}
+          <div className="flex flex-wrap gap-2">
+            {(turn.syllables || []).map((syl: any, i: number) => {
+              const isTarget = isLearnerTurn && targetSyl && syl === targetSyl;
+              const hideSpoiler = isTarget && !hasAnsweredCurrent && pickedTone === null;
+              const shifted = syl.surfaceTone !== syl.citationTone && syl.sandhiRule !== 'neutral';
+              return (
+                <div
+                  key={`${syl.text}-${i}`}
+                  className={cn(
+                    'inline-flex flex-col items-center rounded-xl border px-3.5 py-2 min-w-[60px] transition-colors',
+                    isTarget
+                      ? 'bg-[#FBF2E3] border-[#241912] shadow-[0_2px_0_#241912]'
+                      : shifted
+                        ? 'bg-white/90 border-[#5D3D21]/35'
+                        : 'bg-white/65 border-[#5D3D21]/18'
+                  )}
+                >
+                  <span className="font-serif text-base font-medium text-[#241912]">{syl.text}</span>
+                  <span className="font-mono text-[11px]" style={{ color: isTarget ? 'var(--scene-accent-deep, #5D3D21)' : '#6E5643' }}>
+                    {hideSpoiler
+                      ? `T${syl.citationTone}→?`
+                      : syl.sandhiRule === 'neutral'
+                        ? 'Neutral'
+                        : showSandhi && shifted
+                          ? `T${syl.citationTone}→T${syl.surfaceTone}`
+                          : `T${syl.surfaceTone}`}
+                  </span>
                 </div>
-                <h3 className="text-lg">{meta.checklistTitle}</h3>
-                <ul className="flex flex-col gap-1.5 list-none p-0 m-0">
-                  {dialogue.map((d: any, idx: number) => {
-                    const isActive = idx === safeIdx;
-                    const isDone = doneSet.has(d.id) || Boolean(answeredTurns[`${chapterId}:${d.id}`]);
-                    return (
-                      <li key={d.id}>
-                        <button
-                          type="button"
-                          onClick={() => goToTurn(idx)}
-                          className={cn(
-                            'w-full text-left text-xs rounded-lg border px-3 py-2 transition-colors cursor-pointer',
-                            isActive
-                              ? 'bg-primary text-primary-foreground border-primary font-semibold'
-                              : isDone
-                                ? 'bg-secondary/70 border-primary/30 text-secondary-foreground font-medium'
-                                : 'bg-background border-border text-muted-foreground hover:bg-secondary/50'
-                          )}
-                        >
-                          {d.turn}. {d.speakerName}: {d.englishGloss}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </CardContent>
-            </Card>
-          </aside>
+              );
+            })}
+          </div>
+
+          {/* Learner tone selection (zero nested cards) */}
+          {isLearnerTurn && targetSyl && (
+            <div className="pt-4 border-t border-dashed border-[#5D3D21]/20 flex flex-col items-center text-center gap-5">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: 'var(--scene-accent, #986524)' }}>
+                  Your Turn · Pick the Surface Tone for &ldquo;{targetSyl.text}&rdquo;
+                </p>
+                <p className="font-serif text-base text-[#6E5643] mt-1">
+                  Citation Tone {targetSyl.citationTone} — what tone does it land on inside this phrase?
+                </p>
+              </div>
+
+              <div className="w-full max-w-sm">
+                <svg viewBox="0 0 240 96" className="w-full h-auto" role="img" aria-label="Tone pitch contour">
+                  <line x1="20" y1="22" x2="220" y2="22" stroke="rgba(93,61,33,0.16)" strokeDasharray="3 5" />
+                  <line x1="20" y1="48" x2="220" y2="48" stroke="rgba(93,61,33,0.16)" strokeDasharray="3 5" />
+                  <line x1="20" y1="74" x2="220" y2="74" stroke="rgba(93,61,33,0.16)" strokeDasharray="3 5" />
+                  <path
+                    d={pitchInfo ? pitchInfo.d : 'M 24 48 L 216 48'}
+                    fill="none"
+                    stroke={feedback ? (feedback.ok ? '#5D3D21' : '#8E443D') : 'var(--scene-accent, #D99156)'}
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    className="transition-all duration-300"
+                  />
+                </svg>
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-2 font-sans">
+                {TONE_OPTIONS.map((t) => {
+                  const selected = pickedTone === t;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => handlePickTone(t)}
+                      className={cn(
+                        'btn-stamp rounded-full px-4 py-1.5 font-mono text-sm cursor-pointer',
+                        selected && 'bg-[#241912]! text-[#FCF9F2]! border-[#241912]!'
+                      )}
+                    >
+                      Tone {t}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
+
+      <FocusedActionFooter
+        tone={!feedback ? 'neutral' : feedback.ok ? 'ok' : 'warn'}
+        title={
+          feedback
+            ? feedback.title
+            : isLearnerTurn
+              ? 'Pick the surface tone above to answer.'
+              : 'Read along, then continue to the next line.'
+        }
+        body={
+          feedback
+            ? feedback.body
+            : isLearnerTurn
+              ? 'Non-final syllables follow the tone sandhi circle (1→7→3→2→1, 5→7).'
+              : undefined
+        }
+        secondaryLabel={safeIdx > 0 ? 'Previous' : undefined}
+        onSecondary={safeIdx > 0 ? () => goToTurn(safeIdx - 1) : undefined}
+        primaryLabel={safeIdx === dialogue.length - 1 ? meta.finishLabel : 'Continue'}
+        onPrimary={handleNext}
+      />
     </div>
   );
 }

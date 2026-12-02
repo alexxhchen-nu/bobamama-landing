@@ -1,35 +1,56 @@
-import { useMemo, useState } from 'react';
-import { CheckCircle2, Sparkles } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Progress } from '@/components/ui/progress';
+import { useEffect, useMemo, useState } from 'react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
 import { buildReviewCards, buildWarmupCards, datasets, getDueReviews, getReviewPrompt } from '@/lib/learning';
 import type { PersistedAppState } from '@/lib/state';
+import type { FlowProgress } from '@/pages/AppShell';
+import { cn } from '@/lib/utils';
 
 interface DailyReviewViewProps {
   state: PersistedAppState;
   onRecordReview: (card: any, pickedTone: number, isCorrect: boolean) => void;
   onFinishSession: () => void;
+  onGoHub: () => void;
+  onProgressChange?: (p: FlowProgress) => void;
 }
 
 const TONE_OPTIONS = [1, 2, 3, 4, 5, 7, 8];
 
-export function DailyReviewView({ state, onRecordReview, onFinishSession }: DailyReviewViewProps) {
+export function DailyReviewView({
+  state,
+  onRecordReview,
+  onFinishSession,
+  onGoHub,
+  onProgressChange,
+}: DailyReviewViewProps) {
   const [deck, setDeck] = useState<any[] | null>(null);
   const [idx, setIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
+  const [hits, setHits] = useState(0);
   const [finished, setFinished] = useState(false);
 
   const dueQueue = useMemo(() => getDueReviews(state.profile, { nowIso: new Date().toISOString() }), [state.profile]);
   const sessionsDone = state.profile.reviewSessionsCompleted || 0;
+
+  useEffect(() => {
+    if (finished) {
+      onProgressChange?.({ percent: 100, stepText: 'Done' });
+    } else if (deck && deck.length > 0) {
+      onProgressChange?.({
+        percent: Math.round(((idx + (picked !== null ? 1 : 0)) / deck.length) * 100),
+        stepText: `${idx + 1}/${deck.length}`,
+      });
+    } else {
+      onProgressChange?.({ percent: 0, stepText: 'Boba Pot' });
+    }
+  }, [deck, idx, picked, finished, onProgressChange]);
 
   function startDueSession() {
     const cards = buildReviewCards(dueQueue.slice(0, 6), datasets);
     setDeck(cards);
     setIdx(0);
     setPicked(null);
+    setHits(0);
     setFinished(false);
   }
 
@@ -38,6 +59,7 @@ export function DailyReviewView({ state, onRecordReview, onFinishSession }: Dail
     setDeck(cards);
     setIdx(0);
     setPicked(null);
+    setHits(0);
     setFinished(false);
   }
 
@@ -47,8 +69,10 @@ export function DailyReviewView({ state, onRecordReview, onFinishSession }: Dail
 
   function handlePick(tone: number) {
     if (!card) return;
+    const firstTry = picked === null;
     setPicked(tone);
     const ok = tone === card.surfaceTone;
+    if (firstTry && ok) setHits((h) => h + 1);
     onRecordReview(card, tone, ok);
   }
 
@@ -63,119 +87,139 @@ export function DailyReviewView({ state, onRecordReview, onFinishSession }: Dail
     }
   }
 
-  return (
-    <div className="flex flex-col gap-6 max-w-3xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl sm:text-4xl">Boba Pot Daily Review</h1>
-          <p className="text-muted-foreground mt-1">
-            Quick 2-minute tone tune-up powered by 5-box Leitner spaced repetition. Works 100% visually with sound muted.
-          </p>
-        </div>
-        <Badge variant="secondary" className="font-mono w-fit">
-          {sessionsDone} sessions done
-        </Badge>
+  if (finished) {
+    const total = deck?.length || 4;
+    const acc = Math.round((hits / Math.max(1, total)) * 100);
+    const sessionsUntilChen = Math.max(0, 3 - (sessionsDone + 1));
+    return (
+      <div className="flex-1 flex flex-col justify-center px-5 sm:px-6 py-6">
+        <SessionCompleteCard
+          eyebrow="Dihua Boba Pot · Simmered"
+          title="Daily review complete"
+          subtitle="Every clean tone moved up a review box so it stays natural when you speak aloud."
+          leftMetricLabel="Pearls Earned"
+          leftMetricValue={`+${3 + hits}`}
+          rightMetricLabel="Tone Accuracy"
+          rightMetricValue={`${acc}%`}
+          extraNote={
+            sessionsUntilChen > 0
+              ? `${sessionsUntilChen} more daily review session${sessionsUntilChen > 1 ? 's' : ''} to unlock Uncle Chen’s scooter run early.`
+              : 'Uncle Chen’s morning scooter run is ready whenever you are.'
+          }
+          primaryLabel="Back to counter"
+          onPrimary={onGoHub}
+          secondaryLabel="Run 4-card warm-up"
+          onSecondary={startWarmup}
+        />
       </div>
+    );
+  }
 
-      {finished ? (
-        <Card className="shadow-md">
-          <CardHeader>
-            <Badge variant="secondary" className="w-fit font-mono">
-              Pot Simmered
-            </Badge>
-            <CardTitle className="text-2xl">Review session complete!</CardTitle>
-            <CardDescription>
-              Every correct card moved up a Leitner box. Complete 3 review sessions to unlock Uncle Chen even before finishing Chapter 2.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
-            <Button className="rounded-full" onClick={startWarmup}>
-              Run another 4-card warm-up
-            </Button>
-            <Button variant="outline" className="rounded-full" onClick={() => { setDeck(null); setFinished(false); }}>
-              Back to Boba Pot overview
-            </Button>
-          </CardContent>
-        </Card>
-      ) : !deck ? (
-        <Card className="shadow-md">
-          <CardHeader>
-            <CardTitle className="text-2xl">
-              {dueQueue.length > 0 ? `${dueQueue.length} tones ready for review` : 'Your Boba Pot is all caught up'}
-            </CardTitle>
-            <CardDescription>
-              {dueQueue.length > 0
-                ? 'Practice your due cards now to promote them up the 5-box Leitner schedule.'
-                : 'No cards are overdue right now — run a 4-item warm-up deck targeting your lowest-EMA sandhi rules.'}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
-            {dueQueue.length > 0 && (
-              <Button className="rounded-full" onClick={startDueSession}>
-                Start Due Review ({Math.min(6, dueQueue.length)})
-              </Button>
+  if (!deck) {
+    return (
+      <div className="flex-1 mx-auto max-w-xl w-full px-5 sm:px-6 py-10 sm:py-16 flex flex-col justify-center gap-7 text-center items-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#CD6227]">
+          Boba Pot Daily Review · {sessionsDone} sessions done
+        </p>
+        <h1 className="text-4xl sm:text-5xl text-[#241912]">
+          {dueQueue.length > 0 ? `${dueQueue.length} tones ready to simmer` : 'Your Boba Pot is all caught up'}
+        </h1>
+        <p className="font-serif text-lg text-[#6E5643] leading-relaxed max-w-[42ch]">
+          {dueQueue.length > 0
+            ? 'Run a quiet 2-minute tone check to keep your sandhi shifts fresh — 100% visual even with sound muted.'
+            : 'No tones are overdue right now. Run a quick 4-card warm-up targeting the shifts you are still sharpening.'}
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-3 pt-2 font-sans">
+          {dueQueue.length > 0 && (
+            <button type="button" onClick={startDueSession} className="btn-stamp-dark rounded-full px-6 py-2.5 text-sm font-medium cursor-pointer">
+              Start Due Review ({Math.min(6, dueQueue.length)})
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={startWarmup}
+            className={cn(
+              'rounded-full px-6 py-2.5 text-sm font-medium cursor-pointer',
+              dueQueue.length > 0 ? 'btn-stamp' : 'btn-stamp-dark'
             )}
-            <Button variant={dueQueue.length > 0 ? 'outline' : 'default'} className="rounded-full" onClick={startWarmup}>
-              Start 4-Card Warm-up
-            </Button>
-          </CardContent>
-        </Card>
-      ) : card ? (
-        <Card className="paper-sheet bg-[#FBF2E3]/70 border-[#5D3D21]/25">
-          <CardHeader className="gap-3">
-            <div className="flex items-center justify-between gap-3 flex-wrap">
-              <Badge variant="secondary" className="font-mono">
-                Card {idx + 1} / {deck.length}
-              </Badge>
-              <Progress value={Math.round(((idx + 1) / deck.length) * 100)} className="h-2.5 flex-1 min-w-[120px]" />
-              <Badge variant="outline" className="font-mono bg-card">
-                Box {card.box ?? 1}
-              </Badge>
-            </div>
-            <CardTitle className="text-3xl font-serif text-center pt-2">{card.syllable || card.tailo}</CardTitle>
-            <CardDescription className="text-center text-base">{promptCopy}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-col gap-4">
-            <div className="flex flex-wrap justify-center gap-2">
-              {TONE_OPTIONS.map((t) => (
-                <Button
+          >
+            Start 4-Card Warm-up
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (!card) return null;
+
+  const isCorrect = picked !== null && picked === card.surfaceTone;
+
+  return (
+    <div className="flex-1 flex flex-col">
+      <div className="flex-1 mx-auto max-w-2xl w-full px-5 sm:px-6 py-8 sm:py-12 flex flex-col justify-center gap-8">
+        <div className="flex items-start gap-3.5">
+          <Avatar className="size-11 shrink-0 border border-[#241912]/40">
+            <AvatarImage src="/assets/avatars/bobamama-2x.webp" alt="Bobamama" className="object-cover" />
+            <AvatarFallback className="font-serif bg-[#FBF2E3] text-[#CD6227]">B</AvatarFallback>
+          </Avatar>
+          <div className="border-l-2 border-[#CD6227] pl-4 py-0.5">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#CD6227]">
+              Boba Pot · Box {card.box ?? 1} · Card {idx + 1} of {deck.length}
+            </p>
+            <p className="font-serif italic text-base text-[#6E5643] mt-0.5">
+              &ldquo;Keeping {deck.length} tricky tones warm for today&apos;s counter chat.&rdquo;
+            </p>
+          </div>
+        </div>
+
+        <div key={`${idx}-${card.syllable || card.tailo}`} className="animate-paper-settle flex flex-col items-center text-center gap-6">
+          <div className="flex flex-col items-center gap-2">
+            <h1 className="text-5xl sm:text-6xl text-[#241912]">{card.syllable || card.tailo}</h1>
+            <p className="font-serif text-lg text-[#6E5643] max-w-[40ch] leading-relaxed">{promptCopy}</p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-2.5 pt-2 font-sans">
+            {TONE_OPTIONS.map((t) => {
+              const selected = picked === t;
+              return (
+                <button
                   key={t}
-                  size="sm"
-                  variant={picked === t ? 'default' : 'outline'}
-                  className="rounded-full font-mono bg-card"
+                  type="button"
                   onClick={() => handlePick(t)}
+                  className={cn(
+                    'btn-stamp rounded-full px-4 py-2 font-mono text-sm cursor-pointer',
+                    selected && 'bg-[#241912]! text-[#FCF9F2]! border-[#241912]! shadow-[0_2px_0_#CD6227]!'
+                  )}
                 >
                   Tone {t}
-                </Button>
-              ))}
-            </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
 
-            {picked !== null && (
-              <Alert
-                className={
-                  picked === card.surfaceTone
-                    ? 'bg-secondary border-primary text-secondary-foreground'
-                    : 'bg-[#FAF0EE] border-[#8E443D] text-[#5C231D]'
-                }
-              >
-                {picked === card.surfaceTone ? <CheckCircle2 className="size-4" /> : <Sparkles className="size-4" />}
-                <AlertTitle>
-                  {picked === card.surfaceTone ? `Spot on — Tone ${card.surfaceTone}!` : `Close — target is Tone ${card.surfaceTone}`}
-                </AlertTitle>
-                <AlertDescription>
-                  {card.phraseTailo ? `In "${card.phraseTailo}", this syllable surfaces as Tone ${card.surfaceTone}.` : `Expected surface Tone ${card.surfaceTone}.`}
-                </AlertDescription>
-              </Alert>
-            )}
-
-            <div className="flex justify-end">
-              <Button className="rounded-full" disabled={picked === null} onClick={handleNext}>
-                {idx === deck.length - 1 ? 'Finish Session' : 'Next Card'}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      ) : null}
+      <FocusedActionFooter
+        tone={picked === null ? 'neutral' : isCorrect ? 'ok' : 'warn'}
+        title={
+          picked === null
+            ? undefined
+            : isCorrect
+              ? `Spot on — Tone ${card.surfaceTone}!`
+              : `Close — target is Tone ${card.surfaceTone}`
+        }
+        body={
+          picked === null
+            ? undefined
+            : card.phraseTailo
+              ? `In "${card.phraseTailo}", this syllable surfaces as Tone ${card.surfaceTone}.`
+              : `Expected surface Tone ${card.surfaceTone}.`
+        }
+        primaryLabel={idx === deck.length - 1 ? 'Finish session' : 'Next card'}
+        primaryDisabled={picked === null}
+        onPrimary={handleNext}
+      />
     </div>
   );
 }

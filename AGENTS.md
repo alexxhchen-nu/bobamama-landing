@@ -23,6 +23,7 @@ Bobamama: a static landing page plus a small learning app for Taiwanese Hokkien 
 `.github/workflows/ci.yml` runs on pushes to `main` and on every PR: `node --test tests/unit` and `python scripts/validate-assets.py`. Both must pass. E2E tests are not in CI. E2E tests mock `/api/waitlist`; they never touch real KV.
 
 ## Rules
+- Visual design system, warm paper palette, typography, and component rules live in `DESIGN.md` (single source of truth).
 - Taiwanese Hokkien content (Tai-lo spelling, tone sandhi, dialogue, vocab) must be reviewed by a native speaker before it is treated as final.
 - Never fake native audio or upscale 1x placeholders as production. Keep `status` in `assets/asset-manifest.json` honest.
 - Copy is English-first, no pricing, no dictionary/MOE as headline claims (see `PRODUCT.md`).
