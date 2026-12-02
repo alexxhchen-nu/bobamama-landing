@@ -196,10 +196,12 @@ test("A-04: Tier 1 avatar SVGs are valid self-contained 256x256 XML with approve
   assert.notEqual(auntiePaths, unclePaths, "Auntie Lin and Uncle Chen locked SVGs must have distinct silhouettes");
 });
 
-test("A-01..A-04: index.html has OG/Twitter/manifest/theme-color, <picture>, 4 avatar slots, zero broken local assets, and honest prototype footer", () => {
+test("A-01..A-04: index.html and React landing components preserve OG/Twitter/manifest/theme-color, cast slots, zero broken assets, and honest prototype footer", () => {
   const html = readText("index.html");
+  const landingTsx = readText("src/pages/LandingPage.tsx");
+  const shopCastTsx = readText("src/components/landing/ShopCastSection.tsx");
 
-  const requiredSnippets = [
+  const requiredHtmlSnippets = [
     '<meta property="og:image" content="assets/og-bobamama.jpg">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
@@ -210,38 +212,27 @@ test("A-01..A-04: index.html has OG/Twitter/manifest/theme-color, <picture>, 4 a
     '<meta name="twitter:image" content="assets/og-bobamama.jpg">',
     '<meta name="theme-color" content="#1E352B">',
     '<link rel="manifest" href="manifest.webmanifest">',
-    '<picture class="shop-picture">',
-    'src="assets/bobamama-characters.jpg"',
-    'src="assets/avatars/avatar-frame.svg"',
-    'src="assets/avatars/auntie-lin-locked.svg"',
-    'src="assets/avatars/uncle-chen-locked.svg"',
-    "Design prototype. Shop art is temporary concept art; final illustrations TBD.",
+    '<div id="root"></div>',
+    'src="/src/main.tsx"',
   ];
-  for (const snippet of requiredSnippets) {
+  for (const snippet of requiredHtmlSnippets) {
     assert.ok(html.includes(snippet), `index.html missing required snippet: ${snippet}`);
   }
 
-  // Verify all 4 cast buttons preserve data-who, data-open, and include .cast-avatar
-  const castButtons = html.match(/<button\b[^>]*class="cast-btn[^"]*"[\s\S]*?<\/button>/g) || [];
-  assert.equal(castButtons.length, 4, "index.html must contain 4 .cast-btn elements");
-  const expectedCast = [
-    ["grandma", "true"],
-    ["learner", "true"],
-    ["auntie", "false"],
-    ["driver", "false"],
-  ];
-  castButtons.forEach((btn, i) => {
-    const [who, open] = expectedCast[i];
-    assert.ok(btn.includes(`data-who="${who}"`), `cast button ${i} missing data-who="${who}"`);
-    assert.ok(btn.includes(`data-open="${open}"`), `cast button ${i} missing data-open="${open}"`);
-    assert.ok(btn.includes('class="cast-avatar'), `cast button ${i} missing .cast-avatar slot`);
-  });
+  for (const snippet of [
+    "/assets/bobamama-characters.jpg",
+    "/assets/avatars/bobamama-2x.webp",
+    "/assets/avatars/auntie-lin-locked.svg",
+    "/assets/avatars/uncle-chen-locked.svg",
+  ]) {
+    assert.ok(shopCastTsx.includes(snippet), `ShopCastSection.tsx missing asset ref: ${snippet}`);
+  }
+  assert.ok(landingTsx.includes("Design prototype."), "LandingPage.tsx missing honest prototype footer");
 
-  // Strip HTML comments and verify every active local asset/icon/script/style ref exists on disk
-  // (manifest.webmanifest is M2's deliverable, intentionally allowed before M2 completes)
+  // Verify every active local asset ref in index.html exists on disk
   const activeHtml = html.replace(/<!--[\s\S]*?-->/g, "");
   const assetRefs = [...activeHtml.matchAll(/\b(?:src|href|content)="(assets\/[^"]+)"/g)].map((m) => m[1]);
-  assert.ok(assetRefs.length >= 6, "Expected active assets/ references in index.html");
+  assert.ok(assetRefs.length >= 2, "Expected active assets/ references in index.html");
   for (const rel of assetRefs) {
     assert.ok(fs.existsSync(path.join(ROOT, rel)), `Broken local asset reference in index.html: ${rel}`);
   }

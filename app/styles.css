@@ -37,6 +37,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;
+  overflow-x:clip;
   min-height:100vh;
   font-family:var(--body);
   font-size:15.5px;
@@ -184,9 +185,9 @@ button{font:inherit}
 .panel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
 .paper-card{
   background:var(--foam);border:1.5px solid var(--border);border-radius:22px;padding:22px;
-  box-shadow:var(--shadow-md);
+  box-shadow:var(--shadow-md);min-width:0;
 }
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
 .card-head h2{font-size:1.38rem}
 .badge-soft{
   display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;
@@ -215,7 +216,8 @@ button{font:inherit}
   position:relative;flex:0 0 40px;width:40px;height:40px;
   display:inline-flex;align-items:center;justify-content:center;
 }
-.avatar-chip img{position:absolute;inset:0;width:100%;height:100%}
+.avatar-chip > img:not(.avatar-photo){position:absolute;inset:0;width:100%;height:100%}
+.avatar-chip .avatar-photo{position:relative;z-index:1;width:80%;height:80%;border-radius:50%;object-fit:cover}
 .avatar-letter{position:relative;z-index:1;font-family:var(--display);font-weight:500;color:var(--bark-deep)}
 .cast-meta{display:flex;flex-direction:column;min-width:0}
 .cast-name{font-family:var(--body);font-weight:600;font-size:15px;color:var(--ink)}
@@ -268,8 +270,8 @@ button{font:inherit}
   background:var(--foam);border:1.5px solid var(--border);border-radius:16px;padding:20px;
   box-shadow:var(--shadow-sm);
 }
-.speaker-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.speaker-info{display:flex;flex-direction:column;margin-right:auto}
+.speaker-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.speaker-info{display:flex;flex-direction:column;margin-right:auto;min-width:0}
 .speaker-role{font-size:12.5px;font-weight:500;color:var(--muted)}
 .board-sub{font-size:15.5px;color:var(--ink);margin-top:2px}
 .audio-cue-box{
@@ -318,7 +320,8 @@ button{font:inherit}
 }
 .toggle-chip input{accent-color:var(--leaf)}
 .story-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:start}
-.turn-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hub-copy,.story-main,.story-aside,.wood-board,.result-card,.dialogue-card{min-width:0}
+.turn-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .dialogue-card{
   background:var(--foam);border:1.5px solid var(--border);border-radius:20px;padding:22px;
   box-shadow:var(--shadow-md);margin-bottom:18px;
@@ -389,25 +392,27 @@ button{font:inherit}
 
 /* Toast */
 .toast{
-  position:fixed;bottom:22px;right:22px;z-index:95;max-width:340px;
+  position:fixed;bottom:22px;left:16px;right:16px;margin-left:auto;z-index:95;max-width:min(340px,calc(100vw - 32px));
   background:var(--bark-deep);color:#FFFFFF;border:1px solid rgba(255,255,255,.16);
   border-radius:14px;padding:13px 18px;font-weight:500;font-size:14.5px;
   box-shadow:0 12px 28px rgba(18,32,26,.24);
 }
 
 @media (max-width:900px){
-  .hub-hero,.panel-grid,.story-layout{grid-template-columns:1fr}
+  .hub-hero,.panel-grid,.story-layout{grid-template-columns:minmax(0,1fr)}
   .story-aside{order:2}
 }
 @media (max-width:680px){
   .topbar-in{padding:8px 12px;gap:8px}
   .tier-pill{display:none}
-  .nav-tabs{order:3;width:100%;justify-content:flex-start;flex-wrap:nowrap;gap:6px}
+  .nav-tabs{order:3;width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px}
+  .nav-tabs::-webkit-scrollbar{display:none}
   .nav-tab{padding:6px 10px;font-size:13px}
   .shell{padding:18px 14px 48px}
-  .hub-hero,.paper-card,.wood-board,.dialogue-card{padding:16px}
-  .cast-grid{grid-template-columns:1fr}
-  .stats-row{grid-template-columns:1fr}
+  .hub-hero,.paper-card,.wood-board,.dialogue-card,.result-card{padding:16px}
+  .hub-actions .btn,.turn-nav .btn,.result-card .btn{white-space:normal;text-align:center;line-height:1.25;padding:11px 14px}
+  .cast-grid{grid-template-columns:minmax(0,1fr)}
+  .stats-row{grid-template-columns:minmax(0,1fr)}
   .turn-nav .btn{flex:1}
 }
 @media (prefers-reduced-motion:reduce){
