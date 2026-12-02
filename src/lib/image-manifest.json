@@ -3,8 +3,8 @@
     "id": "bobamama-shop-hero",
     "width": 1280,
     "height": 720,
-    "hdWidth": 1672,
-    "hdHeight": 941,
+    "hdWidth": 2560,
+    "hdHeight": 1440,
     "jpg": "/assets/bobamama-shop-hero.jpg",
     "webp": [
       {
@@ -13,7 +13,7 @@
       },
       {
         "src": "/assets/bobamama-shop-hero-hd.webp",
-        "w": 1672
+        "w": 2560
       }
     ],
     "avif": [
@@ -23,7 +23,7 @@
       },
       {
         "src": "/assets/bobamama-shop-hero-hd.avif",
-        "w": 1672
+        "w": 2560
       }
     ]
   },
@@ -31,8 +31,8 @@
     "id": "bobamama-characters",
     "width": 1280,
     "height": 720,
-    "hdWidth": 1672,
-    "hdHeight": 941,
+    "hdWidth": 2560,
+    "hdHeight": 1440,
     "jpg": "/assets/bobamama-characters.jpg",
     "webp": [
       {
@@ -41,7 +41,7 @@
       },
       {
         "src": "/assets/bobamama-characters-hd.webp",
-        "w": 1672
+        "w": 2560
       }
     ],
     "avif": [
@@ -51,7 +51,7 @@
       },
       {
         "src": "/assets/bobamama-characters-hd.avif",
-        "w": 1672
+        "w": 2560
       }
     ]
   },
@@ -59,8 +59,8 @@
     "id": "ch2-snack-lane",
     "width": 1280,
     "height": 720,
-    "hdWidth": 1672,
-    "hdHeight": 941,
+    "hdWidth": 2560,
+    "hdHeight": 1440,
     "jpg": "/assets/ch2-snack-lane.jpg",
     "webp": [
       {
@@ -69,7 +69,7 @@
       },
       {
         "src": "/assets/ch2-snack-lane-hd.webp",
-        "w": 1672
+        "w": 2560
       }
     ],
     "avif": [
@@ -79,7 +79,7 @@
       },
       {
         "src": "/assets/ch2-snack-lane-hd.avif",
-        "w": 1672
+        "w": 2560
       }
     ]
   },
@@ -87,8 +87,8 @@
     "id": "ch3-scooter-run",
     "width": 1280,
     "height": 720,
-    "hdWidth": 1672,
-    "hdHeight": 941,
+    "hdWidth": 2560,
+    "hdHeight": 1440,
     "jpg": "/assets/ch3-scooter-run.jpg",
     "webp": [
       {
@@ -97,7 +97,7 @@
       },
       {
         "src": "/assets/ch3-scooter-run-hd.webp",
-        "w": 1672
+        "w": 2560
       }
     ],
     "avif": [
@@ -107,7 +107,7 @@
       },
       {
         "src": "/assets/ch3-scooter-run-hd.avif",
-        "w": 1672
+        "w": 2560
       }
     ]
   }

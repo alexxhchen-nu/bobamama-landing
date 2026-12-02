@@ -1,6 +1,11 @@
+import { useState } from 'react';
+import { Image } from '@unpic/react';
 import imageManifest from '@/lib/image-manifest.json';
 
 export type SceneAssetId = keyof typeof imageManifest;
+
+const MEDIA_HOST = 'https://bobamama-media.xchen.dev';
+const BREAKPOINTS = [640, 1280, 1920, 2560];
 
 interface ResponsivePictureProps {
   assetId: SceneAssetId;
@@ -9,10 +14,6 @@ interface ResponsivePictureProps {
   priority?: boolean;
   className?: string;
   pictureClassName?: string;
-}
-
-function toSrcSet(variants: Array<{ src: string; w: number }>): string {
-  return variants.map((v) => `${v.src} ${v.w}w`).join(', ');
 }
 
 export function ResponsivePicture({
@@ -24,23 +25,40 @@ export function ResponsivePicture({
   pictureClassName,
 }: ResponsivePictureProps) {
   const entry = imageManifest[assetId];
-  const avifSrcSet = entry.avif.length > 0 ? toSrcSet(entry.avif) : undefined;
-  const webpSrcSet = entry.webp.length > 0 ? toSrcSet(entry.webp) : undefined;
+  const [useLocalFallback, setUseLocalFallback] = useState(false);
+
+  if (useLocalFallback) {
+    return (
+      <picture className={pictureClassName}>
+        <source type="image/avif" srcSet={entry.avif.map((v) => `${v.src} ${v.w}w`).join(', ')} sizes={sizes} />
+        <source type="image/webp" srcSet={entry.webp.map((v) => `${v.src} ${v.w}w`).join(', ')} sizes={sizes} />
+        <img
+          src={entry.jpg}
+          width={entry.hdWidth}
+          height={entry.hdHeight}
+          alt={alt}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding="async"
+          className={className}
+        />
+      </picture>
+    );
+  }
 
   return (
-    <picture className={pictureClassName}>
-      {avifSrcSet && <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />}
-      {webpSrcSet && <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />}
-      <img
-        src={entry.jpg}
-        width={entry.hdWidth}
-        height={entry.hdHeight}
+    <div className={pictureClassName}>
+      <Image
+        src={`${MEDIA_HOST}/cdn-cgi/image/width=2560,format=auto,quality=90/prod/scenes/${assetId}.webp`}
+        cdn="cloudflare"
+        layout="fullWidth"
+        breakpoints={BREAKPOINTS}
+        sizes={sizes}
         alt={alt}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : undefined}
-        decoding="async"
+        priority={priority}
         className={className}
+        onError={() => setUseLocalFallback(true)}
       />
-    </picture>
+    </div>
   );
 }
