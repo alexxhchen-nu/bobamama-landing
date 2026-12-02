@@ -26,11 +26,11 @@ export function FocusedTopBar({
   const clamped = Math.max(0, Math.min(100, Math.round(progress)));
   return (
     <header className="sticky top-0 z-40 bg-[#FCF9F2]/94 backdrop-blur-md border-b border-[#5D3D21]/14">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 h-14 flex items-center gap-3 sm:gap-4 font-sans">
+      <div className="mx-auto max-w-[920px] px-5 sm:px-6 h-14 flex items-center gap-3 sm:gap-4 font-sans">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-[#6E5643] hover:text-[#241912] hover:bg-[#FBF2E3] transition-colors cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 -ml-3 text-sm text-[#6E5643] hover:text-[#241912] hover:bg-[#FBF2E3] transition-colors cursor-pointer shrink-0"
         >
           <ArrowLeft className="size-4" strokeWidth={1.75} />
           <span className="hidden sm:inline">{backLabel}</span>
@@ -45,12 +45,16 @@ export function FocusedTopBar({
             className="h-2 flex-1 rounded-full bg-[#5D3D21]/14 overflow-hidden"
           >
             <div
-              className="h-full rounded-full transition-all duration-300 ease-out"
-              style={{ width: `${clamped}%`, backgroundColor: 'var(--scene-accent, #D99156)' }}
+              className="h-full rounded-full transition-[width] duration-300 ease-out"
+              style={{
+                width: `${clamped}%`,
+                minWidth: clamped > 0 ? '8px' : '0px',
+                backgroundColor: 'var(--scene-accent, #D99156)',
+              }}
             />
           </div>
           {stepText && (
-            <span className="font-mono text-xs text-[#6E5643] shrink-0">{stepText}</span>
+            <span className="font-mono text-xs tabular-nums text-[#6E5643] shrink-0">{stepText}</span>
           )}
         </div>
 
@@ -58,7 +62,7 @@ export function FocusedTopBar({
 
         <div className="flex items-center gap-2 shrink-0">
           <span
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FBF2E3] text-[#241912] border border-[#5D3D21]/25 font-mono text-xs px-2.5 py-1"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#FBF2E3] text-[#241912] border border-[#5D3D21]/25 font-mono text-xs tabular-nums px-2.5 py-1"
             title="Pearls earned"
           >
             <span
@@ -116,7 +120,7 @@ export function FocusedActionFooter({
             : 'bg-[#FCF9F2]/94 border-[#5D3D21]/14'
       )}
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="mx-auto max-w-[920px] px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div
           key={`${tone}-${title || ''}`}
           role="status"
@@ -165,6 +169,74 @@ export function FocusedActionFooter({
         </div>
       </div>
     </div>
+  );
+}
+
+export interface CompanionPostcardProps {
+  character: 'grandma' | 'auntie' | 'driver';
+  statusLabel: string;
+  align?: 'center' | 'start';
+  reactState?: 'idle' | 'ok' | 'warn';
+}
+
+const COMPANION_CARDS = {
+  grandma: {
+    name: 'Bobamama',
+    role: 'Stall Owner',
+    src: '/assets/cards/card_bobamama.webp',
+    alt: 'Grandma Bobamama character postcard',
+  },
+  auntie: {
+    name: 'Auntie Lin',
+    role: 'Snack Lane',
+    src: '/assets/cards/card_auntie.webp',
+    alt: 'Auntie Lin character postcard',
+  },
+  driver: {
+    name: 'Uncle Chen',
+    role: 'Scooter Run',
+    src: '/assets/cards/card_uncle.webp',
+    alt: 'Uncle Chen character postcard',
+  },
+} as const;
+
+export function CompanionPostcard({
+  character,
+  statusLabel,
+  align = 'center',
+  reactState = 'idle',
+}: CompanionPostcardProps) {
+  const info = COMPANION_CARDS[character];
+  return (
+    <aside
+      className={cn(
+        'hidden lg:flex flex-col items-start',
+        align === 'start' ? 'sticky top-24 self-start' : 'self-center'
+      )}
+    >
+      <div
+        className={cn(
+          'paper-frame p-2.5 w-[224px] flex flex-col gap-2.5 transition-[transform,box-shadow] duration-300 ease-out',
+          reactState === 'ok'
+            ? 'rotate-0 -translate-y-1.5'
+            : reactState === 'warn'
+              ? 'rotate-[0.8deg]'
+              : '-rotate-[1.2deg] hover:rotate-0'
+        )}
+      >
+        <div className="relative aspect-[2/3] overflow-hidden bg-[#FBF2E3] outline outline-1 outline-[#241912]/10">
+          <img src={info.src} alt={info.alt} className="w-full h-full object-cover" />
+        </div>
+        <div className="text-center border-t border-dashed border-[#5D3D21]/25 pt-2">
+          <p className="text-xl leading-tight text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>
+            {info.name}
+          </p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E5643] mt-0.5">
+            {info.role} · {statusLabel}
+          </p>
+        </div>
+      </div>
+    </aside>
   );
 }
 

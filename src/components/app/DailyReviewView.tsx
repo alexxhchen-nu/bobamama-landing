@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
+import { CompanionPostcard, FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
 import { buildReviewCards, buildWarmupCards, datasets, getDueReviews, getReviewPrompt } from '@/lib/learning';
 import type { PersistedAppState } from '@/lib/state';
 import type { FlowProgress } from '@/pages/AppShell';
@@ -157,45 +157,54 @@ export function DailyReviewView({
 
   return (
     <div className="flex-1 flex flex-col">
-      <div className="flex-1 mx-auto max-w-2xl w-full px-5 sm:px-6 py-8 sm:py-12 flex flex-col justify-center gap-8">
-        <div className="flex items-start gap-3.5">
-          <Avatar className="size-11 shrink-0 border border-[#241912]/40">
-            <AvatarImage src="/assets/avatars/bobamama-2x.webp" alt="Bobamama" className="object-cover" />
-            <AvatarFallback className="font-serif bg-[#FBF2E3] text-[#CD6227]">B</AvatarFallback>
-          </Avatar>
-          <div className="border-l-2 border-[#CD6227] pl-4 py-0.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#CD6227]">
-              Boba Pot · Box {card.box ?? 1} · Card {idx + 1} of {deck.length}
-            </p>
-            <p className="font-serif italic text-base text-[#6E5643] mt-0.5">
-              &ldquo;Keeping {deck.length} tricky tones warm for today&apos;s counter chat.&rdquo;
-            </p>
-          </div>
-        </div>
+      <div className="flex-1 mx-auto max-w-[920px] w-full px-5 sm:px-6 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-[232px_minmax(0,1fr)] gap-10 lg:gap-12 items-center">
+        <CompanionPostcard
+          character="grandma"
+          statusLabel={picked === null ? 'Boba Pot' : isCorrect ? 'Spot on!' : 'Try again'}
+          align="center"
+          reactState={picked === null ? 'idle' : isCorrect ? 'ok' : 'warn'}
+        />
 
-        <div key={`${idx}-${card.syllable || card.tailo}`} className="animate-paper-settle flex flex-col items-center text-center gap-6">
-          <div className="flex flex-col items-center gap-2">
-            <h1 className="text-5xl sm:text-6xl text-[#241912]">{card.syllable || card.tailo}</h1>
-            <p className="font-serif text-lg text-[#6E5643] max-w-[40ch] leading-relaxed">{promptCopy}</p>
+        <div className="flex flex-col justify-center gap-7 min-w-0">
+          <div className="flex items-start gap-3.5">
+            <Avatar className="size-11 shrink-0 border border-[#241912]/40 lg:hidden">
+              <AvatarImage src="/assets/avatars/bobamama-2x.webp" alt="Bobamama" className="object-cover" />
+              <AvatarFallback className="font-serif bg-[#FBF2E3] text-[#CD6227]">B</AvatarFallback>
+            </Avatar>
+            <div className="border-l-2 border-[#CD6227] pl-4 py-0.5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#CD6227] tabular-nums">
+                Boba Pot · Box {card.box ?? 1} · Card {idx + 1} of {deck.length}
+              </p>
+              <p className="font-serif italic text-base text-[#6E5643] mt-0.5">
+                &ldquo;Keeping {deck.length} tricky tones warm for today&apos;s counter chat.&rdquo;
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2.5 pt-2 font-sans">
-            {TONE_OPTIONS.map((t) => {
-              const selected = picked === t;
-              return (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => handlePick(t)}
-                  className={cn(
-                    'btn-stamp rounded-full px-4 py-2 font-mono text-sm cursor-pointer',
-                    selected && 'bg-[#241912]! text-[#FCF9F2]! border-[#241912]! shadow-[0_2px_0_#CD6227]!'
-                  )}
-                >
-                  Tone {t}
-                </button>
-              );
-            })}
+          <div key={`${idx}-${card.syllable || card.tailo}`} className="animate-paper-settle flex flex-col items-start gap-6">
+            <div className="flex flex-col items-start gap-2">
+              <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#241912]">{card.syllable || card.tailo}</h1>
+              <p className="font-serif text-lg text-[#6E5643] max-w-[44ch] leading-relaxed">{promptCopy}</p>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 pt-1 font-sans">
+              {TONE_OPTIONS.map((t) => {
+                const selected = picked === t;
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => handlePick(t)}
+                    className={cn(
+                      'btn-stamp rounded-full px-4 py-2 font-mono text-sm cursor-pointer',
+                      selected && 'bg-[#241912]! text-[#FCF9F2]! border-[#241912]! shadow-[0_2px_0_#CD6227]!'
+                    )}
+                  >
+                    Tone {t}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

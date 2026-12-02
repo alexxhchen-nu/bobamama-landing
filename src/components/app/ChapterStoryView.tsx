@@ -3,7 +3,7 @@ import { Lock } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
-import { FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
+import { CompanionPostcard, FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
 import {
   CHAPTER_META,
   TONE_PITCH_PATHS,
@@ -222,9 +222,19 @@ export function ChapterStoryView({
     );
   }
 
+  const companionCharacter = chapterId === 'ch2' ? 'auntie' : chapterId === 'ch3' ? 'driver' : 'grandma';
+
   return (
     <div className="flex-1 flex flex-col">
-      <div className="flex-1 mx-auto max-w-3xl w-full px-5 sm:px-6 py-6 sm:py-9 flex flex-col gap-7">
+      <div className="flex-1 mx-auto max-w-[920px] w-full px-5 sm:px-6 py-6 sm:py-9 grid grid-cols-1 lg:grid-cols-[232px_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
+        <CompanionPostcard
+          character={companionCharacter}
+          statusLabel={feedback ? (feedback.ok ? 'Spot on!' : 'Listen again') : `Turn ${turn.turn}/${dialogue.length}`}
+          align="start"
+          reactState={!feedback ? 'idle' : feedback.ok ? 'ok' : 'warn'}
+        />
+
+        <div className="flex flex-col gap-7 min-w-0">
         {/* Quiet chapter & scaffolding bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#5D3D21]/12 font-sans">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -312,7 +322,7 @@ export function ChapterStoryView({
               <p className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">
                 {turn.speakerName} · {roleMap[turn.speaker] || ''}
               </p>
-              <p className="text-3xl sm:text-4xl leading-[1.18] text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>
+              <p className="font-serif text-2xl sm:text-[1.85rem] font-medium leading-[1.28] text-[#241912]">
                 {showTailo ? turn.tailo : 'Listen & focus on pitch shape — toggle Tâi-lô to peek'}
               </p>
               {showHanzi && turn.hanziRef && (
@@ -404,6 +414,7 @@ export function ChapterStoryView({
             </div>
           )}
         </div>
+      </div>
       </div>
 
       <FocusedActionFooter
