@@ -58,6 +58,7 @@ export const CHAPTER_META: Record<
     checklistTitle: string;
     finishLabel: string;
     recapTitle: string;
+    sceneAssetId: 'bobamama-shop-hero' | 'ch2-snack-lane' | 'ch3-scooter-run';
     sceneArt: string;
     sceneAlt: string;
     unlockKey?: 'auntie' | 'driver';
@@ -73,6 +74,7 @@ export const CHAPTER_META: Record<
     checklistTitle: 'Chapter 1 Checklist',
     finishLabel: 'Finish Chapter 1',
     recapTitle: 'First Cup Served!',
+    sceneAssetId: 'bobamama-shop-hero' as const,
     sceneArt: '/assets/bobamama-shop-hero.jpg',
     sceneAlt:
       "First-person view across Grandma Bobamama's Taipei pearl milk tea counter in crisp morning sunlight",
@@ -85,6 +87,7 @@ export const CHAPTER_META: Record<
     checklistTitle: 'Chapter 2 Checklist',
     finishLabel: 'Finish Chapter 2',
     recapTitle: 'Snack Lane Regular!',
+    sceneAssetId: 'ch2-snack-lane' as const,
     sceneArt: '/assets/ch2-snack-lane.jpg',
     sceneAlt:
       "First-person view at Auntie Lin's sunlit Taipei alley douhua stall as she ladles warm tofu pudding with peanuts and pearls",
@@ -101,6 +104,7 @@ export const CHAPTER_META: Record<
     checklistTitle: 'Chapter 3 Checklist',
     finishLabel: 'Finish Chapter 3',
     recapTitle: 'Alley Regular!',
+    sceneAssetId: 'ch3-scooter-run' as const,
     sceneArt: '/assets/ch3-scooter-run.jpg',
     sceneAlt:
       'First-person view in a sunlit Taipei alley as Uncle Chen smiles from his mint-grey scooter handing you two iced pearl milk teas',

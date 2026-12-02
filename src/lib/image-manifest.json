@@ -1,0 +1,114 @@
+{
+  "bobamama-shop-hero": {
+    "id": "bobamama-shop-hero",
+    "width": 1280,
+    "height": 720,
+    "hdWidth": 1672,
+    "hdHeight": 941,
+    "jpg": "/assets/bobamama-shop-hero.jpg",
+    "webp": [
+      {
+        "src": "/assets/bobamama-shop-hero-1x.webp",
+        "w": 1280
+      },
+      {
+        "src": "/assets/bobamama-shop-hero-hd.webp",
+        "w": 1672
+      }
+    ],
+    "avif": [
+      {
+        "src": "/assets/bobamama-shop-hero-1x.avif",
+        "w": 1280
+      },
+      {
+        "src": "/assets/bobamama-shop-hero-hd.avif",
+        "w": 1672
+      }
+    ]
+  },
+  "bobamama-characters": {
+    "id": "bobamama-characters",
+    "width": 1280,
+    "height": 720,
+    "hdWidth": 1672,
+    "hdHeight": 941,
+    "jpg": "/assets/bobamama-characters.jpg",
+    "webp": [
+      {
+        "src": "/assets/bobamama-characters-1x.webp",
+        "w": 1280
+      },
+      {
+        "src": "/assets/bobamama-characters-hd.webp",
+        "w": 1672
+      }
+    ],
+    "avif": [
+      {
+        "src": "/assets/bobamama-characters-1x.avif",
+        "w": 1280
+      },
+      {
+        "src": "/assets/bobamama-characters-hd.avif",
+        "w": 1672
+      }
+    ]
+  },
+  "ch2-snack-lane": {
+    "id": "ch2-snack-lane",
+    "width": 1280,
+    "height": 720,
+    "hdWidth": 1672,
+    "hdHeight": 941,
+    "jpg": "/assets/ch2-snack-lane.jpg",
+    "webp": [
+      {
+        "src": "/assets/ch2-snack-lane-1x.webp",
+        "w": 1280
+      },
+      {
+        "src": "/assets/ch2-snack-lane-hd.webp",
+        "w": 1672
+      }
+    ],
+    "avif": [
+      {
+        "src": "/assets/ch2-snack-lane-1x.avif",
+        "w": 1280
+      },
+      {
+        "src": "/assets/ch2-snack-lane-hd.avif",
+        "w": 1672
+      }
+    ]
+  },
+  "ch3-scooter-run": {
+    "id": "ch3-scooter-run",
+    "width": 1280,
+    "height": 720,
+    "hdWidth": 1672,
+    "hdHeight": 941,
+    "jpg": "/assets/ch3-scooter-run.jpg",
+    "webp": [
+      {
+        "src": "/assets/ch3-scooter-run-1x.webp",
+        "w": 1280
+      },
+      {
+        "src": "/assets/ch3-scooter-run-hd.webp",
+        "w": 1672
+      }
+    ],
+    "avif": [
+      {
+        "src": "/assets/ch3-scooter-run-1x.avif",
+        "w": 1280
+      },
+      {
+        "src": "/assets/ch3-scooter-run-hd.avif",
+        "w": 1672
+      }
+    ]
+  }
+}

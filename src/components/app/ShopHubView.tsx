@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { datasets, getDueReviews } from '@/lib/learning';
 import type { PersistedAppState } from '@/lib/state';
 import { cn } from '@/lib/utils';
@@ -124,11 +125,11 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
           </div>
 
           <div className="overflow-hidden rounded-xl border bg-muted">
-            <img
-              src="/assets/bobamama-characters.jpg"
+            <ResponsivePicture
+              assetId="bobamama-characters"
               alt="First-person view across the sunlit wooden boba counter as Grandma Bobamama hands you a fresh glass of pearl milk tea while the orange tabby cat naps by the window"
-              width={1280}
-              height={720}
+              sizes="(max-width: 1024px) 100vw, 560px"
+              priority
               className="w-full h-auto block"
             />
           </div>

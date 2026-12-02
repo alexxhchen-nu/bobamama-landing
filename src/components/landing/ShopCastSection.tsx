@@ -3,6 +3,7 @@ import { Lock } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { cn } from '@/lib/utils';
 
 interface CastMember {
@@ -134,13 +135,11 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
 
         <div className="flex flex-col gap-5">
           <div className="overflow-hidden rounded-2xl border bg-card shadow-md">
-            <img
-              src="/assets/bobamama-characters.jpg"
+            <ResponsivePicture
+              assetId="bobamama-characters"
               alt="First-person view across the sunlit boba counter as Grandma Bobamama hands you a fresh glass of pearl milk tea while a tabby cat naps beside the window"
-              width={1280}
-              height={720}
-              loading="lazy"
-              className="w-full h-auto block transition-transform duration-500 hover:scale-[1.015]"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="w-full h-auto block"
             />
           </div>
 

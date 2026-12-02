@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 import {
   CHAPTER_META,
   TONE_PITCH_PATHS,
@@ -398,7 +399,12 @@ export function ChapterStoryView({
             <Card className="shadow-sm">
               <CardContent className="pt-5 flex flex-col gap-4">
                 <div className="overflow-hidden rounded-xl border bg-muted">
-                  <img src={meta.sceneArt} alt={meta.sceneAlt} width={1280} height={720} className="w-full h-auto block" />
+                  <ResponsivePicture
+                    assetId={meta.sceneAssetId}
+                    alt={meta.sceneAlt}
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="w-full h-auto block"
+                  />
                 </div>
                 <h3 className="text-lg">{meta.checklistTitle}</h3>
                 <ul className="flex flex-col gap-1.5 list-none p-0 m-0">

@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { ShopCastSection } from '@/components/landing/ShopCastSection';
 import { ToneStallSection } from '@/components/landing/ToneStallSection';
 import { WaitlistSection } from '@/components/landing/WaitlistSection';
@@ -85,12 +86,15 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* Hero — First-person Ghibli Grandma + Porcelain Morning Mist */}
+        {/* Hero — First-person Ghibli Grandma + Porcelain Morning Mist (crisp HiDPI AVIF/WebP <picture>) */}
         <section className="relative min-h-[min(84vh,760px)] grid items-end md:items-center overflow-hidden border-b bg-[#EDF3F0]">
-          <div
-            aria-hidden="true"
-            className="hero-ken absolute inset-0 bg-cover bg-no-repeat bg-[74%_16%] md:bg-[right_center]"
-            style={{ backgroundImage: 'url(/assets/bobamama-shop-hero.jpg)' }}
+          <ResponsivePicture
+            assetId="bobamama-shop-hero"
+            alt="First-person Studio Ghibli morning view across Grandma Bobamama's Taipei pearl milk tea stall"
+            sizes="100vw"
+            priority
+            pictureClassName="absolute inset-0 block w-full h-full pointer-events-none select-none"
+            className="w-full h-full object-cover object-[74%_16%] md:object-right"
           />
           <div
             aria-hidden="true"

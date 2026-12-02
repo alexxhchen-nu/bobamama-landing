@@ -220,7 +220,7 @@ test("A-01..A-04: index.html and React landing components preserve OG/Twitter/ma
   }
 
   for (const snippet of [
-    "/assets/bobamama-characters.jpg",
+    'assetId="bobamama-characters"',
     "/assets/avatars/bobamama-2x.webp",
     "/assets/avatars/auntie-lin-locked.svg",
     "/assets/avatars/uncle-chen-locked.svg",
