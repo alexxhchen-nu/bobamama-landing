@@ -3,11 +3,11 @@ import { ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { ShopCastSection } from '@/components/landing/ShopCastSection';
 import { ToneStallSection } from '@/components/landing/ToneStallSection';
+import { OurStorySection } from '@/components/landing/OurStorySection';
 import { WaitlistSection } from '@/components/landing/WaitlistSection';
 
 interface LandingPageProps {
@@ -149,27 +149,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
         <ToneStallSection onCorrect={() => addPearl('+1 pearl — clean Tone 2!')} />
 
-        {/* Heritage Section */}
-        <section id="heritage" className="py-16 md:py-20 px-4 sm:px-6 border-t">
-          <div className="mx-auto max-w-4xl flex flex-col gap-6">
-            <h2 className="text-3xl sm:text-4xl max-w-xl">
-              Built for people who already hear Taiwanese at home
-            </h2>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl leading-relaxed">
-              Most language apps start from scratch with character flashcards or skip Taiwanese Hokkien altogether. Bobamama starts from what your ear already knows and bridges the gap to confident speaking.
-            </p>
-            <Card className="bg-secondary/60 border-primary/25 shadow-none">
-              <CardContent className="pt-6">
-                <blockquote className="font-serif text-xl sm:text-2xl text-foreground leading-snug">
-                  “I understand almost everything my grandma says — I just freeze the second I try to answer back.”
-                </blockquote>
-                <p className="text-sm text-muted-foreground mt-3">
-                  Every chapter is designed for that exact moment across the counter.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
+        <OurStorySection onOpenApp={() => onNavigate('/app')} />
 
         <WaitlistSection onJoined={() => addPearl('+1 pearl — seat saved!')} />
       </main>
