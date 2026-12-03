@@ -329,6 +329,7 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
             <ChapterStoryView
               chapterId={activeChapter}
               state={state}
+              muted={muted}
               onSelectChapter={(ch) => switchTab('chapters', ch)}
               onRecordTurnAttempt={handleRecordTurnAttempt}
               onCompleteChapter={handleCompleteChapter}

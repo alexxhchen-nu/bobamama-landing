@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Check, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Check, Volume2, X } from 'lucide-react';
+import { createAppSpeechPlayer, type SpeechPlayState } from '@/lib/speech';
 import { cn } from '@/lib/utils';
 
 interface ToneChoice {
@@ -50,6 +51,28 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
   const [picked, setPicked] = useState<string>('');
   const [awarded, setAwarded] = useState(false);
   const [popKey, setPopKey] = useState(0);
+  const [audioState, setAudioState] = useState<SpeechPlayState>('idle');
+
+  const speechPlayer = useMemo(() => createAppSpeechPlayer(false), []);
+  const hasAmaVoice = speechPlayer.hasAudio('aud_ch1_voc_ama');
+
+  useEffect(() => {
+    return () => {
+      speechPlayer.stop();
+    };
+  }, [speechPlayer]);
+
+  async function handlePlayAma() {
+    if (!hasAmaVoice) return;
+    if (audioState === 'playing') {
+      speechPlayer.stop();
+      setAudioState('idle');
+      return;
+    }
+    await speechPlayer.play('aud_ch1_voc_ama', {
+      onStateChange: (next) => setAudioState(next),
+    });
+  }
 
   const active = CHOICES.find((c) => c.id === picked);
 
@@ -78,8 +101,26 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
 
         <div className="bg-[#FFFFFF] rounded-2xl border-[1.5px] border-[#182D24] shadow-[4px_5px_0_rgba(24,45,36,0.1)] p-6 sm:p-8 flex flex-col gap-7">
           <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-6 items-center">
-            <div className="flex flex-col gap-1.5">
-              <h3 className="font-serif text-5xl sm:text-6xl font-medium text-[#182D24]">a-má</h3>
+            <div className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="font-serif text-5xl sm:text-6xl font-medium text-[#182D24]">a-má</h3>
+                {hasAmaVoice && (
+                  <button
+                    type="button"
+                    onClick={handlePlayAma}
+                    aria-pressed={audioState === 'playing'}
+                    className={cn(
+                      'min-h-12 inline-flex items-center gap-2 rounded-full px-4 py-2 font-sans text-sm font-medium cursor-pointer transition-[transform,box-shadow,background-color,color] duration-150',
+                      audioState === 'playing'
+                        ? 'border-[1.5px] border-[#182D24] bg-[#2D7352] text-[#F6F8F7] shadow-[0_2px_0_#182D24]'
+                        : 'btn-stamp'
+                    )}
+                  >
+                    <Volume2 className="size-4 shrink-0" strokeWidth={1.85} />
+                    <span>{audioState === 'playing' ? 'Playing...' : 'Hear a-má'}</span>
+                  </button>
+                )}
+              </div>
               <p className="font-serif text-base text-[#4E665B]">
                 Which pitch contour fits &ldquo;má&rdquo; when calling grandma?
               </p>

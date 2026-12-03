@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { CompanionPostcard, FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
+import { VoicePracticeBar } from '@/components/app/VoicePracticeBar';
 import { resolveCastAvatarSrc, resolveSpeakerAvatarSrc } from '@/lib/cast-avatars.mjs';
 import {
   CHAPTER_META,
@@ -20,6 +21,7 @@ import { cn } from '@/lib/utils';
 interface ChapterStoryViewProps {
   chapterId: ChapterId;
   state: PersistedAppState;
+  muted?: boolean;
   onSelectChapter: (id: ChapterId) => void;
   onRecordTurnAttempt: (chapterId: ChapterId, turnId: string, targetSyl: any, pickedTone: number, isCorrect: boolean) => void;
   onCompleteChapter: (chapterId: ChapterId, accuracy: number) => void;
@@ -48,6 +50,7 @@ function getTargetSyllable(turn: any) {
 export function ChapterStoryView({
   chapterId,
   state,
+  muted = false,
   onSelectChapter,
   onRecordTurnAttempt,
   onCompleteChapter,
@@ -378,6 +381,14 @@ export function ChapterStoryView({
               <p className="font-serif text-base text-[#4E665B]">{turn.englishGloss}</p>
             </div>
           </div>
+
+          <VoicePracticeBar
+            audioId={turn.audioId}
+            speakerLabel={turn.speakerName || 'Ah-ma'}
+            isLearnerTurn={isLearnerTurn}
+            muted={muted}
+            turnKey={turnKey}
+          />
 
           {/* Syllable tiles directly on porcelain ground */}
           <div className="flex flex-wrap gap-2">

@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-03",
+  "note": "Populated by scripts/master-speech-audio.py once real Taiwanese Hokkien human recordings are mastered into assets/audio/speech/.",
+  "available": {}
+}
