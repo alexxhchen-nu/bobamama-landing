@@ -1282,3 +1282,18 @@ Body Pose: Casual slouching waist-up three-quarter posture, flush waist-up botto
 Props & Details: Tucking a scuffed matte-black Taipei half-shell scooter helmet casually under his left arm while his right hand holds the thin classic red-and-white striped Taiwanese plastic bag sling carrying a clear iced amber tea cup with a straw (strictly ZERO text, ZERO logos on cup or bag).
 Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
 ```
+
+### Run `2026-12-03-07..13` (Scene Wave — `indie_manga_komorebi` + Night-Market Chiaroscuro Batch)
+- assetIds:
+  - `scene_vintage_tea_drygoods` -> `assets/scenes/vintage-tea-drygoods-16x9.webp` (`1024x576`)
+  - `scene_ch1_opening_master` -> `assets/scenes/ch1-boba-shop-opening-16x9.webp` (`1024x576`)
+  - `scene_ch2_snack_lane_master` -> `assets/scenes/ch2-snack-lane-16x9.webp` (`1024x578`, redesigned outdoor striped-awning diagonal perspective)
+  - `scene_ch3_scooter_run_master` -> `assets/scenes/ch3-scooter-run-16x9.webp` (`1024x576`)
+  - `scene_night_market_lamb_stall` -> `assets/scenes/night-market-lamb-stall-16x9.webp` (`1024x576`, painterly chiaroscuro study)
+  - `scene_alley_bbq_twilight` -> `assets/scenes/alley-bbq-twilight-16x9.webp` (`1024x576`, Taiwanese twilight sidewalk charcoal BBQ)
+  - `scene_banyan_chess_corner` -> `assets/scenes/banyan-chess-corner-16x9.webp` (`1024x576`, blue-white-red tarp banyan chess table)
+- provider: `User-run external generator (pure-text prompts authored in repo)`
+- referenceImages: `none` (text-only `indie_manga_komorebi` and painterly chiaroscuro prompts; zero cross-image bleed)
+- params: `aspectRatio=16:9, format=webp (quality=92, method=6), native 1k resolution (no fake upscaling)`
+- verdict: `accepted`
+- notes: `All 6 empty background scenes follow anti-slop 1990s Taipei neighborhood realism (zero people, zero readable text/gibberish, distinct spatial layouts per chapter, open center staging for transparent 768x768 character cutouts). Night-market lamb stall saved as atmospheric painterly study.`
