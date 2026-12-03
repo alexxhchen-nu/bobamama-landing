@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-30T04:00:00Z",
+  "generatedAt": "2026-12-02T18:27:00Z",
   "paletteTokens": {
     "milk": "#FFF8F0",
     "foam": "#FFFCF7",
@@ -34,7 +34,12 @@
       "tier": 1,
       "status": "production",
       "category": "spec",
-      "files": [{ "path": "docs/assets/ART-BIBLE.md", "format": "md" }],
+      "files": [
+        {
+          "path": "docs/assets/ART-BIBLE.md",
+          "format": "md"
+        }
+      ],
       "notes": "Authoritative Chinese Art Bible binding DESIGN.md tokens and canonical character sheets."
     },
     {
@@ -44,7 +49,12 @@
       "tier": 1,
       "status": "production",
       "category": "spec",
-      "files": [{ "path": "docs/assets/LANDING-ASSETS-SPEC.md", "format": "md" }],
+      "files": [
+        {
+          "path": "docs/assets/LANDING-ASSETS-SPEC.md",
+          "format": "md"
+        }
+      ],
       "notes": "Chinese landing page 2x Hero, Shop Stage, OG, and Avatar production spec."
     },
     {
@@ -54,7 +64,12 @@
       "tier": 1,
       "status": "production",
       "category": "spec",
-      "files": [{ "path": "docs/assets/HUB-LAYERS-SPEC.md", "format": "md" }],
+      "files": [
+        {
+          "path": "docs/assets/HUB-LAYERS-SPEC.md",
+          "format": "md"
+        }
+      ],
       "notes": "Chinese App Hub 5-layer z-index spec and Chapter 1 opening scene illustration brief (A-06, A-08)."
     },
     {
@@ -64,7 +79,12 @@
       "tier": 1,
       "status": "production",
       "category": "spec",
-      "files": [{ "path": "docs/assets/CHARACTER-SPRITES-SPEC.md", "format": "md" }],
+      "files": [
+        {
+          "path": "docs/assets/CHARACTER-SPRITES-SPEC.md",
+          "format": "md"
+        }
+      ],
       "notes": "Chinese character portrait sprites & emotion-to-pedagogy spec for Bobamama (5), A-Ming (4), and cast lock states (4)."
     },
     {
@@ -74,8 +94,43 @@
       "tier": 1,
       "status": "production",
       "category": "spec",
-      "files": [{ "path": "docs/assets/AUDIO-PRODUCTION-SPEC.md", "format": "md" }],
+      "files": [
+        {
+          "path": "docs/assets/AUDIO-PRODUCTION-SPEC.md",
+          "format": "md"
+        }
+      ],
       "notes": "Chinese Taiwanese Hokkien 48kHz/24-bit/-16 LUFS mastering spec and verbatim recording script for all 33 speech IDs + 6 SFX IDs."
+    },
+    {
+      "id": "doc_asset_roadmap_spec",
+      "featureId": "A-13",
+      "track": "mvp",
+      "tier": 1,
+      "status": "production",
+      "category": "spec",
+      "files": [
+        {
+          "path": "docs/specs/0001-asset-production-roadmap.md",
+          "format": "md"
+        }
+      ],
+      "notes": "Architect build spec defining Wave 1-3 asset production roadmap and deferring legacy 5-layer parallax Hub assets."
+    },
+    {
+      "id": "doc_generation_log",
+      "featureId": "A-13",
+      "track": "mvp",
+      "tier": 1,
+      "status": "production",
+      "category": "spec",
+      "files": [
+        {
+          "path": "docs/assets/GENERATION-LOG.md",
+          "format": "md"
+        }
+      ],
+      "notes": "Reproducible visual asset generation provenance log recording model, resolution, aspect ratio, count, moderation/fallback toggles, reference images, verbatim prompts, and post-processing."
     },
     {
       "id": "schema_asset_manifest",
@@ -84,7 +139,12 @@
       "tier": 1,
       "status": "production",
       "category": "schema",
-      "files": [{ "path": "docs/assets/ASSET-MANIFEST-SCHEMA.json", "format": "json" }],
+      "files": [
+        {
+          "path": "docs/assets/ASSET-MANIFEST-SCHEMA.json",
+          "format": "json"
+        }
+      ],
       "notes": "Draft 2020-12 JSON Schema for assets/asset-manifest.json."
     },
     {
@@ -94,7 +154,12 @@
       "tier": 1,
       "status": "production",
       "category": "script",
-      "files": [{ "path": "scripts/validate-assets.py", "format": "py" }],
+      "files": [
+        {
+          "path": "scripts/validate-assets.py",
+          "format": "py"
+        }
+      ],
       "notes": "Automated Python stdlib + Pillow validator checking schema, disk existence, dimensions, SVG palette, PWA manifest, HTML meta, honesty, and M3 cross-track IDs."
     },
     {
@@ -104,9 +169,21 @@
       "tier": 3,
       "status": "placeholder_1x",
       "category": "hero",
-      "files": [{ "path": "assets/bobamama-shop-hero.jpg", "format": "jpg", "width": 1280, "height": 720 }],
-      "safeZone": { "xMin": 0.34, "xMax": 0.66, "yMin": 0.14, "yMax": 0.52 },
-      "notes": "Existing 1x 1280x720 hero placeholder; honestly tagged placeholder_1x until 2x illustrator art arrives."
+      "files": [
+        {
+          "path": "assets/bobamama-shop-hero.jpg",
+          "format": "jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "safeZone": {
+        "xMin": 0.34,
+        "xMax": 0.66,
+        "yMin": 0.14,
+        "yMax": 0.52
+      },
+      "notes": "[Wave 1 - replaced by 2x] Existing 1x 1280x720 hero placeholder; honestly tagged placeholder_1x until 2x illustrator art arrives."
     },
     {
       "id": "landing_hero_2x_master",
@@ -116,12 +193,30 @@
       "status": "external_required",
       "category": "hero",
       "files": [
-        { "path": "assets/bobamama-shop-hero-2x.webp", "format": "webp", "width": 2560, "height": 1440 },
-        { "path": "assets/bobamama-shop-hero-2x.jpg", "format": "jpg", "width": 2560, "height": 1440 }
+        {
+          "path": "assets/bobamama-shop-hero-2x.webp",
+          "format": "webp",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "path": "assets/bobamama-shop-hero-2x.jpg",
+          "format": "jpg",
+          "width": 2560,
+          "height": 1440
+        }
       ],
-      "safeZone": { "xMin": 0.34, "xMax": 0.66, "yMin": 0.14, "yMax": 0.52 },
-      "dependencies": ["doc_art_bible", "doc_landing_assets_spec"],
-      "notes": "External illustrator deliverable: 2560x1440 hand-drawn hero panorama with clean signage and mobile safe focal zone."
+      "safeZone": {
+        "xMin": 0.34,
+        "xMax": 0.66,
+        "yMin": 0.14,
+        "yMax": 0.52
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_landing_assets_spec"
+      ],
+      "notes": "[Wave 1] External illustrator deliverable: 2560x1440 hand-drawn hero panorama with clean signage and mobile safe focal zone."
     },
     {
       "id": "landing_og_image",
@@ -130,8 +225,15 @@
       "tier": 2,
       "status": "interim_prototype",
       "category": "og",
-      "files": [{ "path": "assets/og-bobamama.jpg", "format": "jpg", "width": 1200, "height": 630 }],
-      "notes": "Tier 2 Pillow-composited 1200x630 OG card wired into index.html; replace after final 2x hero illustration."
+      "files": [
+        {
+          "path": "assets/og-bobamama.jpg",
+          "format": "jpg",
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "notes": "[Wave 1] Tier 2 Pillow-composited 1200x630 OG card wired into index.html; replace after final 2x hero illustration."
     },
     {
       "id": "landing_shop_stage_1x_placeholder",
@@ -140,8 +242,15 @@
       "tier": 3,
       "status": "placeholder_1x",
       "category": "scene",
-      "files": [{ "path": "assets/bobamama-characters.jpg", "format": "jpg", "width": 1280, "height": 720 }],
-      "notes": "Existing 1x 1280x720 shop stage placeholder; honestly tagged placeholder_1x until 2x illustrator art arrives."
+      "files": [
+        {
+          "path": "assets/bobamama-characters.jpg",
+          "format": "jpg",
+          "width": 1280,
+          "height": 720
+        }
+      ],
+      "notes": "[Wave 1 - replaced by 2x] Existing 1x 1280x720 shop stage placeholder; honestly tagged placeholder_1x until 2x illustrator art arrives."
     },
     {
       "id": "landing_shop_stage_2x_master",
@@ -151,11 +260,24 @@
       "status": "external_required",
       "category": "scene",
       "files": [
-        { "path": "assets/bobamama-characters-2x.webp", "format": "webp", "width": 2560, "height": 1440 },
-        { "path": "assets/bobamama-characters-2x.jpg", "format": "jpg", "width": 2560, "height": 1440 }
+        {
+          "path": "assets/bobamama-characters-2x.webp",
+          "format": "webp",
+          "width": 2560,
+          "height": 1440
+        },
+        {
+          "path": "assets/bobamama-characters-2x.jpg",
+          "format": "jpg",
+          "width": 2560,
+          "height": 1440
+        }
       ],
-      "dependencies": ["doc_art_bible", "doc_landing_assets_spec"],
-      "notes": "External illustrator deliverable: 2560x1440 shop stage ensemble (Bobamama, A-Ming, sleeping orange tabby shop cat)."
+      "dependencies": [
+        "doc_art_bible",
+        "doc_landing_assets_spec"
+      ],
+      "notes": "[Wave 1] External illustrator deliverable: 2560x1440 shop stage ensemble (Bobamama, A-Ming, sleeping orange tabby shop cat)."
     },
     {
       "id": "ui_avatar_frame",
@@ -164,7 +286,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "avatar",
-      "files": [{ "path": "assets/avatars/avatar-frame.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/avatars/avatar-frame.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production vector circular avatar frame for unlocked cast slots."
     },
     {
@@ -174,9 +301,19 @@
       "tier": 2,
       "status": "interim_prototype",
       "category": "avatar",
-      "files": [{ "path": "assets/avatars/bobamama-2x.webp", "format": "webp", "width": 512, "height": 512 }],
-      "dependencies": ["doc_art_bible", "ui_avatar_frame"],
-      "notes": "Interim crop of the v0.3 shop-stage art (assets/bobamama-characters.jpg). Replace with a dedicated avatar render."
+      "files": [
+        {
+          "path": "assets/avatars/bobamama-2x.webp",
+          "format": "webp",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "dependencies": [
+        "doc_art_bible",
+        "ui_avatar_frame"
+      ],
+      "notes": "[Wave 1] Interim crop of the v0.3 shop-stage art (assets/bobamama-characters.jpg). Replace with a dedicated avatar render."
     },
     {
       "id": "avatar_aming_2x",
@@ -185,9 +322,19 @@
       "tier": 3,
       "status": "external_required",
       "category": "avatar",
-      "files": [{ "path": "assets/avatars/aming-2x.webp", "format": "webp", "width": 512, "height": 512 }],
-      "dependencies": ["doc_art_bible", "ui_avatar_frame"],
-      "notes": "External illustrator deliverable: full-color A-Ming circular avatar."
+      "files": [
+        {
+          "path": "assets/avatars/aming-2x.webp",
+          "format": "webp",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "dependencies": [
+        "doc_art_bible",
+        "ui_avatar_frame"
+      ],
+      "notes": "[Wave 1] External illustrator deliverable: full-color A-Ming circular avatar."
     },
     {
       "id": "pwa_manifest",
@@ -196,7 +343,12 @@
       "tier": 1,
       "status": "production",
       "category": "pwa",
-      "files": [{ "path": "manifest.webmanifest", "format": "webmanifest" }],
+      "files": [
+        {
+          "path": "manifest.webmanifest",
+          "format": "webmanifest"
+        }
+      ],
       "notes": "PWA web manifest synced with index.html theme-color #7A5649 and DESIGN.md milk #FFF8F0."
     },
     {
@@ -206,7 +358,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "icon",
-      "files": [{ "path": "favicon.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "favicon.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Canonical Bobamama boba-cup vector favicon."
     },
     {
@@ -216,7 +373,14 @@
       "tier": 1,
       "status": "production",
       "category": "icon",
-      "files": [{ "path": "icons/icon-192.png", "format": "png", "width": 192, "height": 192 }],
+      "files": [
+        {
+          "path": "icons/icon-192.png",
+          "format": "png",
+          "width": 192,
+          "height": 192
+        }
+      ],
       "notes": "Standard 192x192 PWA app icon (4x supersampled LANCZOS matching favicon.svg)."
     },
     {
@@ -226,7 +390,14 @@
       "tier": 1,
       "status": "production",
       "category": "icon",
-      "files": [{ "path": "icons/icon-512.png", "format": "png", "width": 512, "height": 512 }],
+      "files": [
+        {
+          "path": "icons/icon-512.png",
+          "format": "png",
+          "width": 512,
+          "height": 512
+        }
+      ],
       "notes": "Standard 512x512 PWA app icon."
     },
     {
@@ -236,8 +407,18 @@
       "tier": 1,
       "status": "production",
       "category": "icon",
-      "files": [{ "path": "icons/icon-maskable-192.png", "format": "png", "width": 192, "height": 192 }],
-      "safeZone": { "circleDiameterRatio": 0.8, "contentScale": 0.7 },
+      "files": [
+        {
+          "path": "icons/icon-maskable-192.png",
+          "format": "png",
+          "width": 192,
+          "height": 192
+        }
+      ],
+      "safeZone": {
+        "circleDiameterRatio": 0.8,
+        "contentScale": 0.7
+      },
       "notes": "Maskable 192x192 PWA app icon with opaque #7A5649 full-bleed background and 70% centered motif."
     },
     {
@@ -247,8 +428,18 @@
       "tier": 1,
       "status": "production",
       "category": "icon",
-      "files": [{ "path": "icons/icon-maskable-512.png", "format": "png", "width": 512, "height": 512 }],
-      "safeZone": { "circleDiameterRatio": 0.8, "contentScale": 0.7 },
+      "files": [
+        {
+          "path": "icons/icon-maskable-512.png",
+          "format": "png",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "safeZone": {
+        "circleDiameterRatio": 0.8,
+        "contentScale": 0.7
+      },
       "notes": "Maskable 512x512 PWA app icon with opaque #7A5649 full-bleed background and 70% centered motif."
     },
     {
@@ -258,7 +449,14 @@
       "tier": 1,
       "status": "production",
       "category": "icon",
-      "files": [{ "path": "icons/apple-touch-icon.png", "format": "png", "width": 180, "height": 180 }],
+      "files": [
+        {
+          "path": "icons/apple-touch-icon.png",
+          "format": "png",
+          "width": 180,
+          "height": 180
+        }
+      ],
       "notes": "iOS 180x180 apple-touch-icon."
     },
     {
@@ -268,7 +466,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-pearl.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-pearl.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG icon for tapioca pearl HUD counter."
     },
     {
@@ -278,7 +481,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-boba-cup.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-boba-cup.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG icon for bubble tea cup prop."
     },
     {
@@ -288,7 +496,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-teacup.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-teacup.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG icon for warm ceramic teacup prop."
     },
     {
@@ -298,7 +511,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-lock.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-lock.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG icon for locked character/chapter badge."
     },
     {
@@ -308,7 +526,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-unlocked.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-unlocked.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG icon for unlocked character/chapter badge."
     },
     {
@@ -318,7 +541,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-audio.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-audio.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG icon for audio playback control."
     },
     {
@@ -328,7 +556,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-mic.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-mic.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG icon for microphone recording control."
     },
     {
@@ -338,7 +571,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-tone-1.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-tone-1.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG tone contour icon: Tone 1 High Level (55)."
     },
     {
@@ -348,7 +586,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-tone-2.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-tone-2.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG tone contour icon: Tone 2 High Falling (53)."
     },
     {
@@ -358,7 +601,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-tone-3.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-tone-3.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG tone contour icon: Tone 3 Low Falling (21)."
     },
     {
@@ -368,7 +616,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-tone-4.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-tone-4.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG tone contour icon: Tone 4 Low Checked (32) with glottal stop marker."
     },
     {
@@ -378,7 +631,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-tone-5.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-tone-5.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG tone contour icon: Tone 5 Rising (24)."
     },
     {
@@ -388,7 +646,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-tone-7.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-tone-7.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG tone contour icon: Tone 7 Mid Level (33)."
     },
     {
@@ -398,7 +661,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "ui_icon",
-      "files": [{ "path": "assets/ui/icon-tone-8.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/ui/icon-tone-8.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production 48x48 SVG tone contour icon: Tone 8 High Checked (54) with glottal stop marker."
     },
     {
@@ -408,7 +676,12 @@
       "tier": 1,
       "status": "production",
       "category": "audio_sfx",
-      "files": [{ "path": "assets/audio/sfx-engine.js", "format": "js" }],
+      "files": [
+        {
+          "path": "assets/audio/sfx-engine.js",
+          "format": "js"
+        }
+      ],
       "notes": "Zero-dependency Web Audio API procedural SFX engine synthesizing all 6 canonical cozy UI SFX."
     },
     {
@@ -419,11 +692,24 @@
       "status": "external_required",
       "category": "scene",
       "files": [
-        { "path": "assets/scenes/ch1-boba-shop-opening.webp", "format": "webp", "width": 1600, "height": 900 },
-        { "path": "assets/scenes/ch1-boba-shop-opening.jpg", "format": "jpg", "width": 1600, "height": 900 }
+        {
+          "path": "assets/scenes/ch1-boba-shop-opening.webp",
+          "format": "webp",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "path": "assets/scenes/ch1-boba-shop-opening.jpg",
+          "format": "jpg",
+          "width": 1600,
+          "height": 900
+        }
       ],
-      "dependencies": ["doc_art_bible", "doc_hub_layers_spec"],
-      "notes": "External illustrator deliverable: 1600x900 Chapter 1 opening illustration synced with chapter1-boba-shop.json."
+      "dependencies": [
+        "doc_art_bible",
+        "doc_hub_layers_spec"
+      ],
+      "notes": "[Wave 2] External illustrator deliverable: 1600x900 Chapter 1 opening illustration synced with chapter1-boba-shop.json."
     },
     {
       "id": "hub_l0_sky_alley",
@@ -433,12 +719,33 @@
       "status": "external_required",
       "category": "hub_layer",
       "files": [
-        { "path": "assets/hub/hub-l0-sky-alley.webp", "format": "webp", "width": 1920, "height": 1080 },
-        { "path": "assets/hub/hub-l0-sky-alley.jpg", "format": "jpg", "width": 1920, "height": 1080 }
+        {
+          "path": "assets/hub/hub-l0-sky-alley.webp",
+          "format": "webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "path": "assets/hub/hub-l0-sky-alley.jpg",
+          "format": "jpg",
+          "width": 1920,
+          "height": 1080
+        }
       ],
-      "safeZone": { "mobileCenterX": [420, 1500], "mobileCenterY": [0, 1080] },
-      "dependencies": ["doc_hub_layers_spec"],
-      "notes": "External illustrator deliverable: Hub L0 afternoon alley backdrop."
+      "safeZone": {
+        "mobileCenterX": [
+          420,
+          1500
+        ],
+        "mobileCenterY": [
+          0,
+          1080
+        ]
+      },
+      "dependencies": [
+        "doc_hub_layers_spec"
+      ],
+      "notes": "[DEFERRED] External illustrator deliverable: Hub L0 afternoon alley backdrop. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView)."
     },
     {
       "id": "hub_l1_shop_wall",
@@ -448,11 +755,23 @@
       "status": "external_required",
       "category": "hub_layer",
       "files": [
-        { "path": "assets/hub/hub-l1-shop-wall.webp", "format": "webp", "width": 1920, "height": 1080 },
-        { "path": "assets/hub/hub-l1-shop-wall.png", "format": "png", "width": 1920, "height": 1080 }
+        {
+          "path": "assets/hub/hub-l1-shop-wall.webp",
+          "format": "webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "path": "assets/hub/hub-l1-shop-wall.png",
+          "format": "png",
+          "width": 1920,
+          "height": 1080
+        }
       ],
-      "dependencies": ["doc_hub_layers_spec"],
-      "notes": "External illustrator deliverable: Hub L1 shop wall and shelves transparent layer."
+      "dependencies": [
+        "doc_hub_layers_spec"
+      ],
+      "notes": "[DEFERRED] External illustrator deliverable: Hub L1 shop wall and shelves transparent layer. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView)."
     },
     {
       "id": "hub_l4_ambient",
@@ -462,11 +781,23 @@
       "status": "external_required",
       "category": "hub_layer",
       "files": [
-        { "path": "assets/hub/hub-l4-ambient.webp", "format": "webp", "width": 1920, "height": 1080 },
-        { "path": "assets/hub/hub-l4-ambient.png", "format": "png", "width": 1920, "height": 1080 }
+        {
+          "path": "assets/hub/hub-l4-ambient.webp",
+          "format": "webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "path": "assets/hub/hub-l4-ambient.png",
+          "format": "png",
+          "width": 1920,
+          "height": 1080
+        }
       ],
-      "dependencies": ["doc_hub_layers_spec"],
-      "notes": "External illustrator deliverable: Hub L4 foreground steam and potted plant leaves."
+      "dependencies": [
+        "doc_hub_layers_spec"
+      ],
+      "notes": "[DEFERRED] External illustrator deliverable: Hub L4 foreground steam and potted plant leaves. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView)."
     },
     {
       "id": "hub_counter",
@@ -476,12 +807,31 @@
       "status": "external_required",
       "category": "hub_layer",
       "files": [
-        { "path": "assets/hub/hub-l2-counter.webp", "format": "webp", "width": 1920, "height": 1080 },
-        { "path": "assets/hub/hub-l2-counter.png", "format": "png", "width": 1920, "height": 1080 }
+        {
+          "path": "assets/hub/hub-l2-counter.webp",
+          "format": "webp",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "path": "assets/hub/hub-l2-counter.png",
+          "format": "png",
+          "width": 1920,
+          "height": 1080
+        }
       ],
-      "safeZone": { "hotspot": [0.38, 0.56, 0.26, 0.24] },
-      "dependencies": ["doc_hub_layers_spec"],
-      "notes": "Canonical Hub clickable hotspot: main wooden counter entering Chapter 1."
+      "safeZone": {
+        "hotspot": [
+          0.38,
+          0.56,
+          0.26,
+          0.24
+        ]
+      },
+      "dependencies": [
+        "doc_hub_layers_spec"
+      ],
+      "notes": "[DEFERRED] Canonical Hub clickable hotspot: main wooden counter entering Chapter 1. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView)."
     },
     {
       "id": "hub_menu_board",
@@ -491,12 +841,31 @@
       "status": "external_required",
       "category": "hub_layer",
       "files": [
-        { "path": "assets/hub/hub-menu-board.webp", "format": "webp", "width": 512, "height": 512 },
-        { "path": "assets/hub/hub-menu-board.png", "format": "png", "width": 512, "height": 512 }
+        {
+          "path": "assets/hub/hub-menu-board.webp",
+          "format": "webp",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "assets/hub/hub-menu-board.png",
+          "format": "png",
+          "width": 512,
+          "height": 512
+        }
       ],
-      "safeZone": { "hotspot": [0.25, 0.17, 0.18, 0.24] },
-      "dependencies": ["doc_hub_layers_spec"],
-      "notes": "Canonical Hub clickable hotspot: hanging wooden menu board opening vocab & tone review."
+      "safeZone": {
+        "hotspot": [
+          0.25,
+          0.17,
+          0.18,
+          0.24
+        ]
+      },
+      "dependencies": [
+        "doc_hub_layers_spec"
+      ],
+      "notes": "[DEFERRED] Canonical Hub clickable hotspot: hanging wooden menu board opening vocab & tone review. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView)."
     },
     {
       "id": "hub_boba_pot",
@@ -506,12 +875,31 @@
       "status": "external_required",
       "category": "hub_layer",
       "files": [
-        { "path": "assets/hub/hub-boba-pot.webp", "format": "webp", "width": 512, "height": 512 },
-        { "path": "assets/hub/hub-boba-pot.png", "format": "png", "width": 512, "height": 512 }
+        {
+          "path": "assets/hub/hub-boba-pot.webp",
+          "format": "webp",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "assets/hub/hub-boba-pot.png",
+          "format": "png",
+          "width": 512,
+          "height": 512
+        }
       ],
-      "safeZone": { "hotspot": [0.26, 0.57, 0.11, 0.16] },
-      "dependencies": ["doc_hub_layers_spec"],
-      "notes": "Canonical Hub clickable hotspot: simmering brown-sugar boba pot launching daily backflow/SRS drill."
+      "safeZone": {
+        "hotspot": [
+          0.26,
+          0.57,
+          0.11,
+          0.16
+        ]
+      },
+      "dependencies": [
+        "doc_hub_layers_spec"
+      ],
+      "notes": "[DEFERRED] Canonical Hub clickable hotspot: simmering brown-sugar boba pot launching daily backflow/SRS drill. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView)."
     },
     {
       "id": "hub_shop_cat",
@@ -521,12 +909,31 @@
       "status": "external_required",
       "category": "hub_layer",
       "files": [
-        { "path": "assets/hub/hub-shop-cat.webp", "format": "webp", "width": 512, "height": 512 },
-        { "path": "assets/hub/hub-shop-cat.png", "format": "png", "width": 512, "height": 512 }
+        {
+          "path": "assets/hub/hub-shop-cat.webp",
+          "format": "webp",
+          "width": 512,
+          "height": 512
+        },
+        {
+          "path": "assets/hub/hub-shop-cat.png",
+          "format": "png",
+          "width": 512,
+          "height": 512
+        }
       ],
-      "safeZone": { "hotspot": [0.65, 0.56, 0.11, 0.15] },
-      "dependencies": ["doc_hub_layers_spec"],
-      "notes": "Canonical Hub clickable hotspot: sleeping orange tabby shop cat ambient delight prop."
+      "safeZone": {
+        "hotspot": [
+          0.65,
+          0.56,
+          0.11,
+          0.15
+        ]
+      },
+      "dependencies": [
+        "doc_hub_layers_spec"
+      ],
+      "notes": "[DEFERRED] Canonical Hub clickable hotspot: sleeping orange tabby shop cat ambient delight prop. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView)."
     },
     {
       "id": "spr_bobamama_warm",
@@ -536,12 +943,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_bobamama_warm.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_bobamama_warm.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_bobamama_warm.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_bobamama_warm.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "Bobamama warm greeting portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Bobamama warm greeting portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_bobamama_listen",
@@ -551,12 +976,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_bobamama_listen.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_bobamama_listen.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_bobamama_listen.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_bobamama_listen.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "Bobamama attentive listening portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Bobamama attentive listening portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_bobamama_encourage",
@@ -566,12 +1009,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_bobamama_encourage.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_bobamama_encourage.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_bobamama_encourage.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_bobamama_encourage.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "Bobamama encouraging retry portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Bobamama encouraging retry portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_bobamama_proud",
@@ -581,12 +1042,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_bobamama_proud.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_bobamama_proud.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_bobamama_proud.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_bobamama_proud.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "Bobamama proud celebration portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Bobamama proud celebration portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_bobamama_tease",
@@ -596,12 +1075,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_bobamama_tease.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_bobamama_tease.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_bobamama_tease.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_bobamama_tease.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "Bobamama playful teasing portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Bobamama playful teasing portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_aming_cheerful",
@@ -611,12 +1108,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_aming_cheerful.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_aming_cheerful.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_aming_cheerful.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_aming_cheerful.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "A-Ming cheerful peer portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] A-Ming cheerful peer portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_aming_shy",
@@ -626,12 +1141,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_aming_shy.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_aming_shy.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_aming_shy.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_aming_shy.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "A-Ming shy heritage-speaker empathy portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] A-Ming shy heritage-speaker empathy portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_aming_curious",
@@ -641,12 +1174,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_aming_curious.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_aming_curious.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_aming_curious.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_aming_curious.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "A-Ming curious discovery portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] A-Ming curious discovery portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_aming_celebrate",
@@ -656,12 +1207,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_aming_celebrate.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_aming_celebrate.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_aming_celebrate.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_aming_celebrate.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "A-Ming celebration portrait sprite (768x768, anchor [0.5, 0.85])."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] A-Ming celebration portrait sprite (768x768, anchor [0.5, 0.85])."
     },
     {
       "id": "spr_auntie_locked",
@@ -670,7 +1239,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "avatar",
-      "files": [{ "path": "assets/avatars/auntie-lin-locked.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/avatars/auntie-lin-locked.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production Tier 1 vector locked silhouette for Auntie Lin (delivered in M1)."
     },
     {
@@ -681,12 +1255,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_auntie_open.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_auntie_open.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_auntie_open.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_auntie_open.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "External illustrator deliverable: Auntie Lin unlocked full-color sprite."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] External illustrator deliverable: Auntie Lin unlocked full-color sprite."
     },
     {
       "id": "spr_uncle_locked",
@@ -695,7 +1287,12 @@
       "tier": 1,
       "status": "vector_ready",
       "category": "avatar",
-      "files": [{ "path": "assets/avatars/uncle-chen-locked.svg", "format": "svg" }],
+      "files": [
+        {
+          "path": "assets/avatars/uncle-chen-locked.svg",
+          "format": "svg"
+        }
+      ],
       "notes": "Production Tier 1 vector locked silhouette for Uncle Chen (delivered in M1)."
     },
     {
@@ -706,12 +1303,30 @@
       "status": "external_required",
       "category": "sprite",
       "files": [
-        { "path": "assets/sprites/spr_uncle_open.webp", "format": "webp", "width": 768, "height": 768 },
-        { "path": "assets/sprites/spr_uncle_open.png", "format": "png", "width": 768, "height": 768 }
+        {
+          "path": "assets/sprites/spr_uncle_open.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_uncle_open.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
       ],
-      "safeZone": { "anchor": [0.5, 0.85] },
-      "dependencies": ["doc_art_bible", "doc_character_sprites_spec"],
-      "notes": "External illustrator deliverable: Uncle Chen unlocked full-color sprite."
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] External illustrator deliverable: Uncle Chen unlocked full-color sprite."
     },
     {
       "id": "aud_tone_1",
@@ -721,11 +1336,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_tone_1.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_tone_1.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_tone_1.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_tone_1.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording: Citation Tone 1 (55, high-flat) — tinn/lim/ping."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 1 (55, high-flat) — tinn/lim/ping."
     },
     {
       "id": "aud_tone_2",
@@ -735,11 +1358,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_tone_2.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_tone_2.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_tone_2.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_tone_2.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording: Citation Tone 2 (53, high-fall) — má/hó/pá."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 2 (53, high-fall) — má/hó/pá."
     },
     {
       "id": "aud_tone_3",
@@ -749,11 +1380,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_tone_3.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_tone_3.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_tone_3.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_tone_3.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording: Citation Tone 3 (21, low-fall) — mài/iàu."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 3 (21, low-fall) — mài/iàu."
     },
     {
       "id": "aud_tone_4",
@@ -763,11 +1402,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_tone_4.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_tone_4.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_tone_4.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_tone_4.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording: Citation Tone 4 (32, low-short checked) — beh/mih."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 4 (32, low-short checked) — beh/mih."
     },
     {
       "id": "aud_tone_5",
@@ -777,11 +1424,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_tone_5.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_tone_5.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_tone_5.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_tone_5.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording: Citation Tone 5 (24, rise) — tê/lâi/înn."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 5 (24, rise) — tê/lâi/înn."
     },
     {
       "id": "aud_tone_7",
@@ -791,11 +1446,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_tone_7.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_tone_7.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_tone_7.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_tone_7.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording: Citation Tone 7 (33, mid-flat) — tsē/siā/bān."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 7 (33, mid-flat) — tsē/siā/bān."
     },
     {
       "id": "aud_tone_8",
@@ -805,11 +1468,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_tone_8.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_tone_8.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_tone_8.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_tone_8.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording: Citation Tone 8 (54, high-short checked) — tsia̍h/tsi̍t/ji̍p."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 8 (54, high-short checked) — tsia̍h/tsi̍t/ji̍p."
     },
     {
       "id": "aud_place_welcome",
@@ -819,11 +1490,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_welcome.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_welcome.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_welcome.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_welcome.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-W1): Tsia̍h-pá--bē?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-W1): Tsia̍h-pá--bē?"
     },
     {
       "id": "aud_place_l1",
@@ -833,11 +1512,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_l1.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_l1.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_l1.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_l1.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-L1): Beh lim siánn?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-L1): Beh lim siánn?"
     },
     {
       "id": "aud_place_l2",
@@ -847,11 +1534,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_l2.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_l2.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_l2.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_l2.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-L2): Mài siunn tinn, mài ping."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-L2): Mài siunn tinn, mài ping."
     },
     {
       "id": "aud_place_l3",
@@ -861,11 +1556,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_l3.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_l3.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_l3.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_l3.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-L3): A-má kā lí kóng, bān-bān-á lim, mài kín."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-L3): A-má kā lí kóng, bān-bān-á lim, mài kín."
     },
     {
       "id": "aud_place_l4",
@@ -875,11 +1578,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_l4.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_l4.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_l4.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_l4.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-L4): Tsit pue gû-ling-tê tsin hó-lim, lí beh koh tsi̍t pue--bô?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-L4): Tsit pue gû-ling-tê tsin hó-lim, lí beh koh tsi̍t pue--bô?"
     },
     {
       "id": "aud_place_t1_a",
@@ -889,11 +1600,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_t1_a.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_t1_a.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_t1_a.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_t1_a.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-T1 pair A): má (Tone 2, 53)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-T1 pair A): má (Tone 2, 53)."
     },
     {
       "id": "aud_place_t1_b",
@@ -903,11 +1622,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_t1_b.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_t1_b.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_t1_b.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_t1_b.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-T1 pair B): mâ (Tone 5, 24)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-T1 pair B): mâ (Tone 5, 24)."
     },
     {
       "id": "aud_place_t2_a",
@@ -917,11 +1644,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_t2_a.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_t2_a.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_t2_a.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_t2_a.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-T2 pair A): hó (Tone 2, 53)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-T2 pair A): hó (Tone 2, 53)."
     },
     {
       "id": "aud_place_t2_b",
@@ -931,11 +1666,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_place_t2_b.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_place_t2_b.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_place_t2_b.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_place_t2_b.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Native Taiwanese Hokkien studio recording (P-T2 pair B): hó-lim (hó 2->1)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Native Taiwanese Hokkien studio recording (P-T2 pair B): hó-lim (hó 2->1)."
     },
     {
       "id": "aud_ch1_dlg_01",
@@ -945,11 +1688,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_01.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_01.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_01.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_01.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 1 (Bobamama): Ji̍p-lâi tsē! Tsia̍h-pá--bē?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 1 (Bobamama): Ji̍p-lâi tsē! Tsia̍h-pá--bē?"
     },
     {
       "id": "aud_ch1_dlg_02",
@@ -959,11 +1710,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_02.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_02.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_02.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_02.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 2 (Learner model): A-má, tsia̍h-pá--ah!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 2 (Learner model): A-má, tsia̍h-pá--ah!"
     },
     {
       "id": "aud_ch1_dlg_03",
@@ -973,11 +1732,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_03.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_03.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_03.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_03.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 3 (Bobamama): Hó! Lí beh lim siánn?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 3 (Bobamama): Hó! Lí beh lim siánn?"
     },
     {
       "id": "aud_ch1_dlg_04",
@@ -987,11 +1754,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_04.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_04.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_04.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_04.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 4 (A-Ming): A-má ê tsin-tsu ling-tê tsin hó-lim--ooh!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 4 (A-Ming): A-má ê tsin-tsu ling-tê tsin hó-lim--ooh!"
     },
     {
       "id": "aud_ch1_dlg_05",
@@ -1001,11 +1776,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_05.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_05.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_05.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_05.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 5 (Learner model): Guá beh tsi̍t pue tsin-tsu ling-tê."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 5 (Learner model): Guá beh tsi̍t pue tsin-tsu ling-tê."
     },
     {
       "id": "aud_ch1_dlg_06",
@@ -1015,11 +1798,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_06.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_06.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_06.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_06.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 6 (Bobamama): Beh sio--ê á-sī líng--ê?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 6 (Bobamama): Beh sio--ê á-sī líng--ê?"
     },
     {
       "id": "aud_ch1_dlg_07",
@@ -1029,11 +1820,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_07.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_07.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_07.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_07.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 7 (Learner model): Líng--ê, mài siunn tinn. To-siā a-má!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 7 (Learner model): Líng--ê, mài siunn tinn. To-siā a-má!"
     },
     {
       "id": "aud_ch1_dlg_08",
@@ -1043,11 +1842,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_08.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_08.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_08.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_08.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 8 (Bobamama): Bān-bān-á lim! Hó-lim--bô?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 8 (Bobamama): Bān-bān-á lim! Hó-lim--bô?"
     },
     {
       "id": "aud_ch1_dlg_09",
@@ -1057,11 +1864,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_dlg_09.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_dlg_09.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_09.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_dlg_09.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Turn 9 (Learner model): Tsin hó-lim!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Turn 9 (Learner model): Tsin hó-lim!"
     },
     {
       "id": "aud_ch1_voc_ama",
@@ -1071,11 +1886,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_voc_ama.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_voc_ama.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_ama.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_ama.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Vocab (also reused by placement P-M1): a-má (阿嬤)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Vocab (also reused by placement P-M1): a-má (阿嬤)."
     },
     {
       "id": "aud_ch1_voc_tsiahpabe",
@@ -1085,11 +1908,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_voc_tsiahpabe.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_voc_tsiahpabe.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_tsiahpabe.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_tsiahpabe.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Vocab: tsia̍h-pá--bē (食飽未)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Vocab: tsia̍h-pá--bē (食飽未)."
     },
     {
       "id": "aud_ch1_voc_behlim",
@@ -1099,11 +1930,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_voc_behlim.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_voc_behlim.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_behlim.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_behlim.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Vocab: beh lim (欲啉)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Vocab: beh lim (欲啉)."
     },
     {
       "id": "aud_ch1_voc_tsitpue",
@@ -1113,11 +1952,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_voc_tsitpue.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_voc_tsitpue.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_tsitpue.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_tsitpue.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Vocab: tsi̍t pue (一杯)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Vocab: tsi̍t pue (一杯)."
     },
     {
       "id": "aud_ch1_voc_lingte",
@@ -1127,11 +1974,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_voc_lingte.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_voc_lingte.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_lingte.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_lingte.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Vocab: tsin-tsu ling-tê (珍珠奶茶; regional variants gû-ling-tê / ni-tê)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Vocab: tsin-tsu ling-tê (珍珠奶茶; regional variants gû-ling-tê / ni-tê)."
     },
     {
       "id": "aud_ch1_voc_maisiunntinn",
@@ -1141,11 +1996,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_voc_maisiunntinn.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_voc_maisiunntinn.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_maisiunntinn.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_maisiunntinn.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Vocab: mài siunn tinn (莫傷甜)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Vocab: mài siunn tinn (莫傷甜)."
     },
     {
       "id": "aud_ch1_voc_tosia",
@@ -1155,11 +2018,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_voc_tosia.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_voc_tosia.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_tosia.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_tosia.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Vocab: to-siā (多謝)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Vocab: to-siā (多謝)."
     },
     {
       "id": "aud_ch1_voc_holim",
@@ -1169,11 +2040,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch1_voc_holim.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch1_voc_holim.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_holim.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch1_voc_holim.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 1 Vocab: hó-lim (好啉)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 1 Vocab: hó-lim (好啉)."
     },
     {
       "id": "sfx_tap_wood",
@@ -1182,7 +2061,12 @@
       "tier": 1,
       "status": "production",
       "category": "audio_sfx",
-      "files": [{ "path": "assets/audio/sfx-engine.js", "format": "js" }],
+      "files": [
+        {
+          "path": "assets/audio/sfx-engine.js",
+          "format": "js"
+        }
+      ],
       "notes": "Procedural Web Audio SFX: soft wooden tap."
     },
     {
@@ -1192,7 +2076,12 @@
       "tier": 1,
       "status": "production",
       "category": "audio_sfx",
-      "files": [{ "path": "assets/audio/sfx-engine.js", "format": "js" }],
+      "files": [
+        {
+          "path": "assets/audio/sfx-engine.js",
+          "format": "js"
+        }
+      ],
       "notes": "Procedural Web Audio SFX: warm tapioca pearl bubble pop."
     },
     {
@@ -1202,7 +2091,12 @@
       "tier": 1,
       "status": "production",
       "category": "audio_sfx",
-      "files": [{ "path": "assets/audio/sfx-engine.js", "format": "js" }],
+      "files": [
+        {
+          "path": "assets/audio/sfx-engine.js",
+          "format": "js"
+        }
+      ],
       "notes": "Procedural Web Audio SFX: gentle ceramic cup clink."
     },
     {
@@ -1212,7 +2106,12 @@
       "tier": 1,
       "status": "production",
       "category": "audio_sfx",
-      "files": [{ "path": "assets/audio/sfx-engine.js", "format": "js" }],
+      "files": [
+        {
+          "path": "assets/audio/sfx-engine.js",
+          "format": "js"
+        }
+      ],
       "notes": "Procedural Web Audio SFX: warm 2-note marimba rising fifth."
     },
     {
@@ -1222,7 +2121,12 @@
       "tier": 1,
       "status": "production",
       "category": "audio_sfx",
-      "files": [{ "path": "assets/audio/sfx-engine.js", "format": "js" }],
+      "files": [
+        {
+          "path": "assets/audio/sfx-engine.js",
+          "format": "js"
+        }
+      ],
       "notes": "Procedural Web Audio SFX: soft muffled low wood double-tap (non-shaming retry nudge)."
     },
     {
@@ -1232,7 +2136,12 @@
       "tier": 1,
       "status": "production",
       "category": "audio_sfx",
-      "files": [{ "path": "assets/audio/sfx-engine.js", "format": "js" }],
+      "files": [
+        {
+          "path": "assets/audio/sfx-engine.js",
+          "format": "js"
+        }
+      ],
       "notes": "Procedural Web Audio SFX: cozy 4-note rising arpeggio unlock chime."
     },
     {
@@ -1243,11 +2152,23 @@
       "status": "external_required",
       "category": "scene",
       "files": [
-        { "path": "assets/scenes/ch2_snack_lane.webp", "format": "webp", "width": 1600, "height": 900 },
-        { "path": "assets/scenes/ch2_snack_lane.jpg", "format": "jpg", "width": 1600, "height": 900 }
+        {
+          "path": "assets/scenes/ch2_snack_lane.webp",
+          "format": "webp",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "path": "assets/scenes/ch2_snack_lane.jpg",
+          "format": "jpg",
+          "width": 1600,
+          "height": 900
+        }
       ],
-      "dependencies": ["doc_art_bible"],
-      "notes": "External illustrator deliverable: Chapter 2 Auntie Lin's Snack Lane scene (1600x900)."
+      "dependencies": [
+        "doc_art_bible"
+      ],
+      "notes": "[Wave 2] External illustrator deliverable: Chapter 2 Auntie Lin's Snack Lane scene (1600x900)."
     },
     {
       "id": "aud_ch2_dlg_01",
@@ -1257,11 +2178,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_01.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_01.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_01.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_01.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 1 (Auntie Lin): Lâi-tsē--lah! Lîm a-î tsia ū sio tāu-hue!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 1 (Auntie Lin): Lâi-tsē--lah! Lîm a-î tsia ū sio tāu-hue!"
     },
     {
       "id": "aud_ch2_dlg_02",
@@ -1271,11 +2200,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_02.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_02.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_02.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_02.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 2 (Learner model): Lîm a-î hó! Guá tú-tsiah lim ling-tê."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 2 (Learner model): Lîm a-î hó! Guá tú-tsiah lim ling-tê."
     },
     {
       "id": "aud_ch2_dlg_03",
@@ -1285,11 +2222,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_03.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_03.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_03.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_03.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 3 (Auntie Lin): Lí beh tsia̍h tāu-hue á-sī ô-á-tsian?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 3 (Auntie Lin): Lí beh tsia̍h tāu-hue á-sī ô-á-tsian?"
     },
     {
       "id": "aud_ch2_dlg_04",
@@ -1299,11 +2244,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_04.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_04.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_04.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_04.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 4 (A-Ming): A-î ê tāu-hue kap tshàu-tāu-hū tsiok hó-tsia̍h--ooh!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 4 (A-Ming): A-î ê tāu-hue kap tshàu-tāu-hū tsiok hó-tsia̍h--ooh!"
     },
     {
       "id": "aud_ch2_dlg_05",
@@ -1313,11 +2266,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_05.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_05.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_05.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_05.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 5 (Learner model): Guá beh tsi̍t uánn tāu-hue, mài siunn tinn."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 5 (Learner model): Guá beh tsi̍t uánn tāu-hue, mài siunn tinn."
     },
     {
       "id": "aud_ch2_dlg_06",
@@ -1327,11 +2288,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_06.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_06.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_06.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_06.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 6 (Auntie Lin): Beh tī tsia tsia̍h, á-sī pau--tńg-khì?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 6 (Auntie Lin): Beh tī tsia tsia̍h, á-sī pau--tńg-khì?"
     },
     {
       "id": "aud_ch2_dlg_07",
@@ -1341,11 +2310,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_07.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_07.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_07.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_07.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 7 (Learner model): Tī tsia tsia̍h! Koh beh tsi̍t puânn tshàu-tāu-hū."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 7 (Learner model): Tī tsia tsia̍h! Koh beh tsi̍t puânn tshàu-tāu-hū."
     },
     {
       "id": "aud_ch2_dlg_08",
@@ -1355,11 +2332,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_08.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_08.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_08.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_08.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 8 (Auntie Lin): Lâi--ah! Tsuân-pōo hó--ah, bān-bān tsia̍h!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 8 (Auntie Lin): Lâi--ah! Tsuân-pōo hó--ah, bān-bān tsia̍h!"
     },
     {
       "id": "aud_ch2_dlg_09",
@@ -1369,11 +2354,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_dlg_09.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_dlg_09.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_09.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_dlg_09.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Turn 9 (Learner model): Tsiok hó-tsia̍h! To-siā Lîm a-î!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Turn 9 (Learner model): Tsiok hó-tsia̍h! To-siā Lîm a-î!"
     },
     {
       "id": "aud_ch2_voc_limai",
@@ -1383,11 +2376,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_voc_limai.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_voc_limai.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_limai.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_limai.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Vocab: Lîm a-î (林阿姨)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Vocab: Lîm a-î (林阿姨)."
     },
     {
       "id": "aud_ch2_voc_tauhue",
@@ -1397,11 +2398,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_voc_tauhue.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_voc_tauhue.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_tauhue.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_tauhue.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Vocab: tāu-hue (豆花)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Vocab: tāu-hue (豆花)."
     },
     {
       "id": "aud_ch2_voc_tshautauhu",
@@ -1411,11 +2420,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_voc_tshautauhu.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_voc_tshautauhu.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_tshautauhu.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_tshautauhu.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Vocab: tshàu-tāu-hū (臭豆腐)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Vocab: tshàu-tāu-hū (臭豆腐)."
     },
     {
       "id": "aud_ch2_voc_oatsian",
@@ -1425,11 +2442,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_voc_oatsian.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_voc_oatsian.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_oatsian.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_oatsian.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Vocab: ô-á-tsian (蚵仔煎)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Vocab: ô-á-tsian (蚵仔煎)."
     },
     {
       "id": "aud_ch2_voc_titsiatsiah",
@@ -1439,11 +2464,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_voc_titsiatsiah.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_voc_titsiatsiah.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_titsiatsiah.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_titsiatsiah.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Vocab: tī tsia tsia̍h (佇遮食)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Vocab: tī tsia tsia̍h (佇遮食)."
     },
     {
       "id": "aud_ch2_voc_pautngkhi",
@@ -1453,11 +2486,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_voc_pautngkhi.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_voc_pautngkhi.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_pautngkhi.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_pautngkhi.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Vocab: pau--tńg-khì (包轉去)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Vocab: pau--tńg-khì (包轉去)."
     },
     {
       "id": "aud_ch2_voc_banbantsiah",
@@ -1467,11 +2508,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_voc_banbantsiah.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_voc_banbantsiah.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_banbantsiah.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_banbantsiah.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Vocab: bān-bān tsia̍h (慢慢食)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Vocab: bān-bān tsia̍h (慢慢食)."
     },
     {
       "id": "aud_ch2_voc_tsiokhotsiah",
@@ -1481,11 +2530,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch2_voc_tsiokhotsiah.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch2_voc_tsiokhotsiah.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_tsiokhotsiah.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch2_voc_tsiokhotsiah.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 2 Vocab: tsiok hó-tsia̍h (足好食)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 2 Vocab: tsiok hó-tsia̍h (足好食)."
     },
     {
       "id": "ch3_scene",
@@ -1495,11 +2552,23 @@
       "status": "external_required",
       "category": "scene",
       "files": [
-        { "path": "assets/scenes/ch3_scooter_run.webp", "format": "webp", "width": 1600, "height": 900 },
-        { "path": "assets/scenes/ch3_scooter_run.jpg", "format": "jpg", "width": 1600, "height": 900 }
+        {
+          "path": "assets/scenes/ch3_scooter_run.webp",
+          "format": "webp",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "path": "assets/scenes/ch3_scooter_run.jpg",
+          "format": "jpg",
+          "width": 1600,
+          "height": 900
+        }
       ],
-      "dependencies": ["doc_art_bible"],
-      "notes": "External illustrator deliverable: Chapter 3 Uncle Chen's Scooter Run scene (1600x900)."
+      "dependencies": [
+        "doc_art_bible"
+      ],
+      "notes": "[Wave 2] External illustrator deliverable: Chapter 3 Uncle Chen's Scooter Run scene (1600x900)."
     },
     {
       "id": "aud_ch3_dlg_01",
@@ -1509,11 +2578,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_01.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_01.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_01.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_01.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 1 (Uncle Chen): A-má, tāu-hue kap ling-tê tsuân-pōo pau hó--ah--bô?"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 1 (Uncle Chen): A-má, tāu-hue kap ling-tê tsuân-pōo pau hó--ah--bô?"
     },
     {
       "id": "aud_ch3_dlg_02",
@@ -1523,11 +2600,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_02.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_02.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_02.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_02.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 2 (Learner model): Tân tsik hó! A-má kóng beh sàng khì hāng-á-kháu."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 2 (Learner model): Tân tsik hó! A-má kóng beh sàng khì hāng-á-kháu."
     },
     {
       "id": "aud_ch3_dlg_03",
@@ -1537,11 +2622,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_03.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_03.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_03.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_03.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 3 (Uncle Chen): Thinn-khì beh lo̍h-hōo--ah, guá kín khiâ oo-tóo-bái khì!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 3 (Uncle Chen): Thinn-khì beh lo̍h-hōo--ah, guá kín khiâ oo-tóo-bái khì!"
     },
     {
       "id": "aud_ch3_dlg_04",
@@ -1551,11 +2644,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_04.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_04.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_04.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_04.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 4 (Bobamama): Tân tsik, lōo-bīn kút, mài khiâ siunn kín--ooh!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 4 (Bobamama): Tân tsik, lōo-bīn kút, mài khiâ siunn kín--ooh!"
     },
     {
       "id": "aud_ch3_dlg_05",
@@ -1565,11 +2666,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_05.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_05.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_05.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_05.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 5 (Learner model): Tuì tò-pîng uan, tsi̍t-ē-á tō kàu--ah!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 5 (Learner model): Tuì tò-pîng uan, tsi̍t-ē-á tō kàu--ah!"
     },
     {
       "id": "aud_ch3_dlg_06",
@@ -1579,11 +2688,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_06.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_06.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_06.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_06.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 6 (Uncle Chen): Bô būn-tê! Guá tsit-má tshut-mn̂g, tsa̍p hun-tsing tō tńg--lâi."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 6 (Uncle Chen): Bô būn-tê! Guá tsit-má tshut-mn̂g, tsa̍p hun-tsing tō tńg--lâi."
     },
     {
       "id": "aud_ch3_dlg_07",
@@ -1593,11 +2710,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_07.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_07.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_07.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_07.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 7 (Learner model): Tńg--lâi tsiah koh lim tsi̍t pue sio tê!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 7 (Learner model): Tńg--lâi tsiah koh lim tsi̍t pue sio tê!"
     },
     {
       "id": "aud_ch3_dlg_08",
@@ -1607,11 +2732,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_08.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_08.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_08.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_08.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 8 (Uncle Chen): Lí ê Tâi-gí tsiok tshing-tshó! Ta̍k-ke lóng thiann ū--ooh!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 8 (Uncle Chen): Lí ê Tâi-gí tsiok tshing-tshó! Ta̍k-ke lóng thiann ū--ooh!"
     },
     {
       "id": "aud_ch3_dlg_09",
@@ -1621,11 +2754,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_dlg_09.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_dlg_09.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_09.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_dlg_09.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Turn 9 (Learner model): Tân tsik sūn-hong! Lán bîn-á-tsài koh lâi khui-káng!"
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Turn 9 (Learner model): Tân tsik sūn-hong! Lán bîn-á-tsài koh lâi khui-káng!"
     },
     {
       "id": "aud_ch3_voc_tantsik",
@@ -1635,11 +2776,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_voc_tantsik.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_voc_tantsik.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_tantsik.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_tantsik.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Vocab: Tân tsik (陳叔)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Vocab: Tân tsik (陳叔)."
     },
     {
       "id": "aud_ch3_voc_hangakhau",
@@ -1649,11 +2798,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_voc_hangakhau.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_voc_hangakhau.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_hangakhau.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_hangakhau.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Vocab: hāng-á-kháu (巷仔口)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Vocab: hāng-á-kháu (巷仔口)."
     },
     {
       "id": "aud_ch3_voc_lohhoo",
@@ -1663,11 +2820,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_voc_lohhoo.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_voc_lohhoo.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_lohhoo.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_lohhoo.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Vocab: lo̍h-hōo--ah (落雨矣)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Vocab: lo̍h-hōo--ah (落雨矣)."
     },
     {
       "id": "aud_ch3_voc_topinguan",
@@ -1677,11 +2842,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_voc_topinguan.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_voc_topinguan.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_topinguan.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_topinguan.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Vocab: tuì tò-pîng uan (對倒爿彎)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Vocab: tuì tò-pîng uan (對倒爿彎)."
     },
     {
       "id": "aud_ch3_voc_tsitma",
@@ -1691,11 +2864,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_voc_tsitma.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_voc_tsitma.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_tsitma.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_tsitma.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Vocab: tsit-má tshut-mn̂g (這馬出門)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Vocab: tsit-má tshut-mn̂g (這馬出門)."
     },
     {
       "id": "aud_ch3_voc_tsaphuntsing",
@@ -1705,11 +2886,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_voc_tsaphuntsing.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_voc_tsaphuntsing.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_tsaphuntsing.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_tsaphuntsing.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Vocab: tsa̍p hun-tsing (十分鐘)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Vocab: tsa̍p hun-tsing (十分鐘)."
     },
     {
       "id": "aud_ch3_voc_taigi",
@@ -1719,11 +2908,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_voc_taigi.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_voc_taigi.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_taigi.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_taigi.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Vocab: Tâi-gí tsiok tshing-tshó (臺語足清楚)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Vocab: Tâi-gí tsiok tshing-tshó (臺語足清楚)."
     },
     {
       "id": "aud_ch3_voc_binatsai",
@@ -1733,11 +2930,19 @@
       "status": "external_required",
       "category": "audio_speech",
       "files": [
-        { "path": "assets/audio/speech/aud_ch3_voc_binatsai.ogg", "format": "ogg" },
-        { "path": "assets/audio/speech/aud_ch3_voc_binatsai.mp3", "format": "mp3" }
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_binatsai.ogg",
+          "format": "ogg"
+        },
+        {
+          "path": "assets/audio/speech/aud_ch3_voc_binatsai.mp3",
+          "format": "mp3"
+        }
       ],
-      "dependencies": ["doc_audio_production_spec"],
-      "notes": "Chapter 3 Vocab: bîn-á-tsài koh lâi (明仔載閣來)."
+      "dependencies": [
+        "doc_audio_production_spec"
+      ],
+      "notes": "[Wave 3] Chapter 3 Vocab: bîn-á-tsài koh lâi (明仔載閣來)."
     },
     {
       "id": "card_bobamama",
@@ -1746,9 +2951,18 @@
       "tier": 2,
       "status": "interim_prototype",
       "category": "scene",
-      "files": [{ "path": "assets/cards/card_bobamama.webp", "format": "webp", "width": 480, "height": 720 }],
-      "dependencies": ["doc_art_bible"],
-      "notes": "Interim 2:3 collector card crop of v0.3 Bobamama art."
+      "files": [
+        {
+          "path": "assets/cards/card_bobamama.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720
+        }
+      ],
+      "dependencies": [
+        "doc_art_bible"
+      ],
+      "notes": "[Wave 1] Interim 2:3 collector card crop of v0.3 Bobamama art."
     },
     {
       "id": "card_auntie",
@@ -1757,9 +2971,18 @@
       "tier": 2,
       "status": "interim_prototype",
       "category": "scene",
-      "files": [{ "path": "assets/cards/card_auntie.webp", "format": "webp", "width": 480, "height": 720 }],
-      "dependencies": ["doc_art_bible"],
-      "notes": "Interim 2:3 collector card crop of v0.3 Chapter 2 art."
+      "files": [
+        {
+          "path": "assets/cards/card_auntie.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720
+        }
+      ],
+      "dependencies": [
+        "doc_art_bible"
+      ],
+      "notes": "[Wave 1] Interim 2:3 collector card crop of v0.3 Chapter 2 art."
     },
     {
       "id": "card_uncle",
@@ -1768,20 +2991,38 @@
       "tier": 2,
       "status": "interim_prototype",
       "category": "scene",
-      "files": [{ "path": "assets/cards/card_uncle.webp", "format": "webp", "width": 480, "height": 720 }],
-      "dependencies": ["doc_art_bible"],
-      "notes": "Interim 2:3 collector card crop of v0.3 Chapter 3 art."
+      "files": [
+        {
+          "path": "assets/cards/card_uncle.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720
+        }
+      ],
+      "dependencies": [
+        "doc_art_bible"
+      ],
+      "notes": "[Wave 1] Interim 2:3 collector card crop of v0.3 Chapter 3 art."
     },
     {
       "id": "card_aming",
       "featureId": "A-04",
       "track": "landing",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "scene",
-      "files": [{ "path": "assets/cards/card_aming.webp", "format": "webp", "width": 480, "height": 720 }],
-      "dependencies": ["doc_art_bible"],
-      "notes": "Missing: A-Ming has no v0.3 art on main. UI shows a placeholder until generated."
+      "files": [
+        {
+          "path": "assets/cards/card_aming.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720
+        }
+      ],
+      "dependencies": [
+        "doc_art_bible"
+      ],
+      "notes": "[Wave 1] Generated via APIMart (GPT Image 2 Ext / gpt-image-2-ext, 1k, auto ratio, runId 2026-12-02-01 in docs/assets/GENERATION-LOG.md) and downscaled to 480x720 WebP."
     }
   ]
 }

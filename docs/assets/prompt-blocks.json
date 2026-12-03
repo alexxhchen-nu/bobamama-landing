@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "defaultProvider": "APIMart",
+  "defaultModel": "gpt-image-2.6-sunburst",
+  "defaultParams": {
+    "resolution": "1k",
+    "outputFormat": "png",
+    "background": "auto",
+    "moderationLevel": "low",
+    "imageCount": 1,
+    "quality": "medium",
+    "planningStrength": "high",
+    "annotationLayer": "none",
+    "contentModeration": false,
+    "officialChannelFallback": false
+  },
+  "styleAnchor": "Classic 1990s-2010s Japanese theatrical hand-drawn animated film still (Studio Ghibli cel-animation aesthetic), organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shaded character layer seamlessly composited over a lush hand-painted Nicker gouache background with visible painterly brushwork, dappled morning leaf shadows, and subtle 35mm theatrical film warmth. Vivid cerulean blue sky (#2E8BC0), billowing porcelain-white cumulus clouds (#F5F8FA), sunlit viridian foliage (#4D9E4A), matte celadon-green tiles, natural linen cream (#F4EFE2), fresh Taipei morning daylight. ZERO yellow sepia tint, ZERO muddy amber glow, ZERO 3D render, strictly ZERO text, ZERO letters, ZERO Chinese characters, ZERO watermarks.",
+  "deltaLockTemplate": "Keep character identity, outfit, line weight, lighting, framing, and background 100% identical to the reference image. Change ONLY the Expression & Pose (and specified prop if changed) below.",
+  "frames": {
+    "card_2x3": {
+      "aspectRatio": "2:3",
+      "description": "2:3 vertical FIRST-PERSON POV medium close-up across a sunlit wooden counter (companion postcard framing)."
+    },
+    "scene_16x9": {
+      "aspectRatio": "16:9",
+      "description": "16:9 widescreen FIRST-PERSON POV cinematic framing (centered balanced composition for interactive learning hub and chapter banner)."
+    },
+    "avatar_1x1": {
+      "aspectRatio": "1:1",
+      "description": "1:1 square centered head-and-shoulders portrait with generous breathing room around the head for circular avatar cropping."
+    }
+  },
+  "characters": {
+    "grandma": {
+      "label": "Grandma Bobamama",
+      "defaultRef": "assets/cards/card_bobamama.webp",
+      "description": "Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse."
+    },
+    "aming": {
+      "label": "A-Ming",
+      "defaultRef": "assets/cards/card_aming.webp",
+      "description": "A-Ming, friendly young Taiwanese-American learner in his early 20s with slightly messy warm-brown short hair, wearing a crisp linen-cream overshirt (#F4EFE2) over a muted sage-green t-shirt, sage-and-cream over-ear headphones resting around his neck, and the strap of a brown canvas crossbody satchel over one shoulder."
+    },
+    "auntie": {
+      "label": "Auntie Lin",
+      "defaultRef": "assets/cards/card_auntie.webp",
+      "description": "Auntie Lin, cheerful friendly middle-aged Taiwanese auntie with neat wavy dark-brown shoulder-length hair pinned slightly back, wearing a soft sage-green linen apron over a crisp cream cotton short-sleeve blouse."
+    },
+    "driver": {
+      "label": "Uncle Chen",
+      "defaultRef": "assets/cards/card_uncle.webp",
+      "description": "Uncle Chen, warm-hearted cheerful Taiwanese uncle in his late 40s wearing a neat open-face cream-and-sage scooter helmet with the clear visor pushed up, dressed in a crisp light olive-sage casual utility jacket over a white cotton tee."
+    },
+    "shop_cat": {
+      "label": "Shop Cat",
+      "defaultRef": "assets/scenes/shop-cat-16x9.webp",
+      "description": "The plump, friendly orange-and-white tabby shop cat with warm ginger-orange tabby stripes on head and back, soft white muzzle, white chest, and white paws."
+    }
+  },
+  "expressions": {
+    "warm": "Warm gentle smile with kind crinkled eyes, looking directly into the camera welcoming the viewer.",
+    "listen": "Leaning slightly closer with attentive warm eyes, head tilted slightly in patient listening, calm reassuring expression.",
+    "encourage": "Gentle reassuring smile with soft eyebrows, lightly gesturing with one hand in warmth as if saying take your time.",
+    "proud": "Beaming joyful smile with crinkled happy eyes, clapping hands softly in proud celebration.",
+    "tease": "Playful amused half-smile, one eyebrow lightly raised, resting chin gently on one hand with warm humor.",
+    "cheerful": "Bright friendly shy-cheerful smile with lively eyes, leaning forward eagerly toward the viewer.",
+    "shy": "Gentle bashful smile with slight warm cheek blush, glancing slightly shyly before meeting the viewer's eyes.",
+    "curious": "Curious engaged expression, head slightly tilted, eyes bright as if discovering a new phrase.",
+    "celebrate": "Big radiant grin, giving an enthusiastic small fist pump in celebration.",
+    "nap": "Curled comfortably with front paws neatly tucked, half-closed content golden-amber eyes looking warmly toward the viewer, tail wrapped softly around its side."
+  },
+  "props": {
+    "boba_glass": "Sliding or holding out a freshly made glass cup of iced pearl milk tea with condensation droplets and dark tapioca pearls toward the viewer.",
+    "boba_ladle": "Gently scooping glossy dark tapioca pearls with a warm wooden pearl ladle into a glass of iced milk tea.",
+    "douhua_bowl": "Ladling silky white tofu pudding (douhua) with peanuts and dark tapioca pearls into a handcrafted ceramic bowl on the wooden counter.",
+    "two_cup_carrier": "Holding out a neat kraft paper two-cup drink carrier with two iced boba milk teas toward the viewer.",
+    "counter_hands": "Hands resting naturally on the sunlit pale wooden counter, an iced glass of pearl milk tea resting neatly beside.",
+    "none": "No foreground prop obscuring the character."
+  },
+  "backgrounds": {
+    "boba_counter": "Grandma Bobamama's Taipei neighborhood pearl milk tea stall: pale sunlit wooden counter, matte celadon-green ceramic wall tiles, wooden shelf with glass jars of dark tapioca pearls and tea leaves, small terracotta teapot, hanging sunlit green ferns casting dappled leaf shadows, open wooden casement window showing Taipei alley rooftops, Taipei 101 in the distance, green hills, and vivid blue sky with billowing cumulus clouds.",
+    "snack_lane": "Sunlit Taipei alley tofu pudding (douhua) stall in crisp morning daylight: tidy celadon-tiled and pale-wood counter, neat glass topping jars, steam wisps, potted green herbs, whitewashed Taipei alley wall with pink bougainvillea and open blue sky with billowing white clouds behind.",
+    "scooter_alley": "Quiet sunlit Taipei neighborhood morning alley beside a clean pastel mint-grey Taiwanese scooter: dappled tree shadows on the pavement, potted ferns, whitewashed plaster walls, celadon-tiled storefront edge, distant Taipei greenery and vivid blue sky with fluffy cumulus clouds.",
+    "avatar_bokeh": "Soft sunlit matte celadon-green bokeh and airy porcelain-white morning light with dappled green leaf highlights, clean unobstructed background."
+  }
+}
