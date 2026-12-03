@@ -90,6 +90,22 @@
       "params": {
         "aspectRatio": "1:1"
       }
+    },
+    "character_cutout": {
+      "description": "1:1 transparent RGBA character cutout sprite (worldview-independent, drop onto any future background)",
+      "slots": {
+        "ref_mode": "character_only",
+        "style": "ghibli_cel_cutout",
+        "layout": "cutout_1x1",
+        "subject": "grandma",
+        "expression": "warm",
+        "constraints": "transparent_cutout"
+      },
+      "params": {
+        "aspectRatio": "1:1",
+        "outputFormat": "png",
+        "background": "transparent"
+      }
     }
   },
   "slots": {
@@ -101,7 +117,8 @@
     },
     "style": {
       "ghibli_nicker_v03": "Classic 1990s-2010s Japanese theatrical hand-drawn animated film still (Studio Ghibli cel-animation aesthetic), organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shaded character layer seamlessly composited over a lush hand-painted Nicker gouache background with visible painterly brushwork, dappled morning leaf shadows, and subtle 35mm theatrical film warmth. Vivid cerulean blue sky (#2E8BC0), billowing porcelain-white cumulus clouds (#F5F8FA), sunlit viridian foliage (#4D9E4A), matte celadon-green tiles, natural linen cream (#F4EFE2), fresh Taipei morning daylight.",
-      "indie_watercolor_summer": "Japanese indie manga and hand-painted watercolor picture-book aesthetic, loose light warm-brown fine pencil/ink outlines with natural hand-drawn breaks, translucent watercolor washes with gentle pigment bleed and soft dry-brush paper grain, generous warm off-white paper whitespace, cute rounded indie-comic character proportions with expressive simple features (NOT glossy moe anime or heavy digital impasto). High-key bright summer overhead sunlight with crisp dappled white light spots, cool blue-gray translucent shadows, warm off-white (#FFFBFB), olive foliage (#7C7F64), pale sky (#BAD4DC), warm tan (#A38F75), and deep charcoal (#54473B) visual anchors."
+      "indie_watercolor_summer": "Japanese indie manga and hand-painted watercolor picture-book aesthetic, loose light warm-brown fine pencil/ink outlines with natural hand-drawn breaks, translucent watercolor washes with gentle pigment bleed and soft dry-brush paper grain, generous warm off-white paper whitespace, cute rounded indie-comic character proportions with expressive simple features (NOT glossy moe anime or heavy digital impasto). High-key bright summer overhead sunlight with crisp dappled white light spots, cool blue-gray translucent shadows, warm off-white (#FFFBFB), olive foliage (#7C7F64), pale sky (#BAD4DC), warm tan (#A38F75), and deep charcoal (#54473B) visual anchors.",
+      "ghibli_cel_cutout": "Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background."
     },
     "layout": {
       "card_2x3": {
@@ -119,6 +136,10 @@
       "strip_4panel_9x16": {
         "aspectRatio": "9:16",
         "text": "9:16 vertical 4-panel narrative comic strip with airy warm paper margins, varied panel rhythms, and a gentle break-out botanical branch connecting panels."
+      },
+      "cutout_1x1": {
+        "aspectRatio": "1:1",
+        "text": "1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow."
       }
     },
     "camera": {
@@ -133,9 +154,9 @@
         "text": "Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse."
       },
       "aming": {
-        "label": "A-Ming",
-        "defaultRef": "assets/cards/card_aming.webp",
-        "text": "A-Ming, friendly young Taiwanese-American learner in his early 20s with slightly messy warm-brown short hair, wearing a crisp linen-cream overshirt (#F4EFE2) over a muted sage-green t-shirt, sage-and-cream over-ear headphones resting around his neck, and the strap of a brown canvas crossbody satchel over one shoulder."
+        "label": "A-Ming (阿明)",
+        "defaultRef": "assets/sprites/spr_aming_cheerful.png",
+        "text": "A-Ming (阿明), an earnest, endearing young Taiwanese-American learner in his early 20s with classic 1990s college-boy charm: neat short jet-black cropped hair with soft natural bangs, thick expressive dark eyebrows, bright focused dark eyes, clean boyish features, and NO glasses. Wearing an oversized relaxed cream-and-olive-brown small gingham-checkered cotton button-up shirt with loose rolled sleeves."
       },
       "auntie": {
         "label": "Auntie Lin",
@@ -151,6 +172,31 @@
         "label": "Shop Cat",
         "defaultRef": "assets/scenes/shop-cat-16x9.webp",
         "text": "The plump, friendly orange-and-white tabby shop cat with warm ginger-orange tabby stripes on head and back, soft white muzzle, white chest, and white paws."
+      },
+      "grandpa_te": {
+        "label": "Grandpa Te (清德阿公)",
+        "defaultRef": "assets/sprites/spr_grandpa_te_warm.png",
+        "text": "Grandpa Te (清德阿公), an authentic, down-to-earth Taiwanese neighborhood grandfather in his mid-70s inspired by old-school Taipei tea-house and mahjong parlor elders: broad warm weathered face, high forehead with thinning neatly combed-back silver-grey hair, thick expressive brows, gentle age lines, and bold dark-rimmed rectangular reading glasses perched slightly down his nose (NOT round wire glasses). Wearing a relaxed dark navy-blue subtle plaid short-sleeve collared button-up shirt with the top collar comfortably open."
+      },
+      "aong": {
+        "label": "Boss A-Ong (阿旺哥)",
+        "defaultRef": "assets/sprites/spr_aong_cheerful.png",
+        "text": "Boss A-Ong (阿旺哥), a charismatic, stoic old-school Taiwanese neighborhood boss in his late 50s with unmistakable veteran cool: thick short salt-and-pepper cropped hair with a low straight hairline, strong weathered angular face, heavy-lidded calm calculating eyes, subtle dry deadpan smirk, and NO glasses. Wearing a retro pale ice-grey and deep cobalt-blue abstract patterned long-sleeve collared shirt with the top button open, and a dark charcoal-black knit sweater loosely draped and tied over his shoulders with effortless swagger."
+      },
+      "ahao": {
+        "label": "Brother A-Hao (阿豪)",
+        "defaultRef": "assets/sprites/spr_ahao_cheerful.png",
+        "text": "Brother A-Hao (阿豪), a charismatic, effortlessly cool 1990s Taiwanese young man in his early 20s inspired by retro 90s Taipei indie-cinema heartthrobs: slender sharp jawline, clean straight nose, calm expressive dark almond eyes, medium-long airy tousled dark-espresso layered hair with soft center-parted curtain bangs brushing past his ears and collar, tiny subtle silver earrings, and NO glasses. Wearing a slightly relaxed dark navy-blue vintage tailored blazer with brass buttons and a small clean geometric crest (no letters), over a crisp white collared shirt with a loosely knotted navy-and-slate diagonal striped necktie."
+      },
+      "yating": {
+        "label": "Ya-Ting (雅婷)",
+        "defaultRef": "assets/sprites/spr_yating_warm.png",
+        "text": "Ya-Ting (Chou Ya-Ting), a poised, cool-composed Taiwanese woman in her late 20s inspired by 2000s Taipei drama older-sister archetypes: slender narrow oval face, clean straight nose, calm refined almond-shaped dark eyes, sleek arched eyebrows (NOT round/chubby cheeks, NO glasses). Wearing a tilted matte dark charcoal-black beret over long, sleek, straight jet-black hair falling cleanly past her shoulders. Dressed in a deep navy sleeveless cotton top layered under a clean minimalist oat-linen florist waist apron with a dark strap."
+      },
+      "fruit_auntie": {
+        "label": "Sister Hsiu-Chin (水果店大姐 · 秀琴姐)",
+        "defaultRef": "assets/sprites/spr_fruit_auntie_warm.png",
+        "text": "Sister Hsiu-Chin (水果店大姐), an authentic, down-to-earth Taiwanese traditional fruit-stall auntie in her late 40s to early 50s: practical short-cropped straight black hair tucked behind her ears with a tiny simple clip on one side, honest expressive everyday Taiwanese face with focused brows and warm no-nonsense market charm (NO glasses). Wearing a bright warm tangerine-orange cotton V-neck t-shirt and iconic long elbow-length cream-cuffed bright coral-red rubber market gloves."
       }
     },
     "expression": {
@@ -175,13 +221,23 @@
       "douhua_bowl": "Ladling silky white tofu pudding (douhua) with peanuts and dark tapioca pearls into a handcrafted ceramic bowl on the wooden counter.",
       "two_cup_carrier": "Holding out a neat kraft paper two-cup drink carrier with two iced boba milk teas toward the viewer.",
       "counter_hands": "Hands resting naturally on the sunlit pale wooden counter, an iced glass of pearl milk tea resting neatly beside.",
-      "boba_on_counter": "A freshly poured glass cup of iced pearl milk tea with condensation droplets and dark tapioca pearls resting neatly on the sunlit pale wooden counter in front of her."
+      "boba_on_counter": "A freshly poured glass cup of iced pearl milk tea with condensation droplets and dark tapioca pearls resting neatly on the sunlit pale wooden counter in front of her.",
+      "oolong_tray": "Pouring steaming golden Taiwanese high-mountain oolong tea from a small clay teapot into a tiny porcelain teacup on a carved wooden tea tray across the table.",
+      "danbing_plate": "Holding out a warm ceramic plate of freshly griddled crispy Taiwanese egg crepe (danbing) cut into neat rolls, holding a small metal griddle spatula in her other hand.",
+      "night_market_tongs": "Tossing freshly crisped golden Taiwanese popcorn chicken with bright green basil leaves in a stainless bowl using metal tongs, offering a warm paper bag toward the viewer.",
+      "fruit_basket": "Holding up a woven red-brown market basket brimming with glossy ruby-pink Taiwanese wax apples (lianwu) and ripe golden mangoes toward the viewer.",
+      "jasmine_bouquet": "Cradling a freshly hand-tied kraft-paper bouquet of fragrant white jasmine blossoms, soft eucalyptus leaves, and warm cream chamomile flowers toward the viewer."
     },
     "background": {
       "boba_counter": "Grandma Bobamama's Taipei neighborhood pearl milk tea stall: pale sunlit wooden counter, matte celadon-green ceramic wall tiles, wooden shelf with glass jars of dark tapioca pearls and tea leaves, small terracotta teapot, hanging sunlit green ferns casting dappled leaf shadows, open wooden casement window showing Taipei alley rooftops, Taipei 101 in the distance, green hills, and vivid blue sky with billowing cumulus clouds.",
       "snack_lane": "Sunlit Taipei alley tofu pudding (douhua) stall in crisp morning daylight: tidy celadon-tiled and pale-wood counter, neat glass topping jars, steam wisps, potted green herbs, whitewashed Taipei alley wall with pink bougainvillea and open blue sky with billowing white clouds behind.",
       "scooter_alley": "Quiet sunlit Taipei neighborhood morning alley beside a clean pastel mint-grey Taiwanese scooter: dappled tree shadows on the pavement, potted ferns, whitewashed plaster walls, celadon-tiled storefront edge, distant Taipei greenery and vivid blue sky with fluffy cumulus clouds.",
-      "avatar_bokeh": "Soft sunlit matte celadon-green bokeh and airy porcelain-white morning light with dappled green leaf highlights, clean unobstructed background."
+      "avatar_bokeh": "Soft sunlit matte celadon-green bokeh and airy porcelain-white morning light with dappled green leaf highlights, clean unobstructed background.",
+      "tea_courtyard": "Shaded Taipei Da'an neighborhood old tea-shop wooden table beneath lush sunlit banyan branches: dappled morning leaf shadows, celadon tea canisters on wooden shelves, vintage wooden window frames, distant Taipei apartment rooftops and vivid blue morning sky with billowing cumulus clouds.",
+      "breakfast_griddle": "Sunlit Taipei corner breakfast shop counter in crisp morning light: clean stainless griddle edge with gentle rising steam, matte celadon wall tiles, neat stacks of porcelain plates, potted green pothos vines by the open storefront, and bright cerulean morning sky outside.",
+      "night_market_stall": "Charming Taipei neighborhood night-market lane at early twilight blue hour: vivid twilight cerulean sky above, warm glowing cream-and-amber paper lanterns overhead, tidy wooden stall counter with fresh green basil bunches and neatly arranged spice jars, lively warm neighborhood atmosphere with zero text or signage.",
+      "fruit_market_lane": "Breezy sunlit Taipei traditional morning market alley: stacked wooden crates of colorful tropical Taiwanese fruits (mangoes, guavas, wax apples, bananas), green awning casting cool clean shade, whitewashed alley walls with potted ferns and bright morning blue sky.",
+      "corner_florist": "Sunlit Taipei Da'an corner flower shop doorway in fresh morning light: pale wooden buckets filled with eucalyptus, jasmine, and wildflowers, vintage glass windowpanes, hanging ferns casting dappled leaf shadows, whitewashed brick wall and bright cerulean morning sky."
     },
     "lighting": {
       "taipei_morning": "Fresh crisp Taipei morning daylight, dappled leaf shadows, clean airy highlights.",

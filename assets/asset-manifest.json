@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-02T19:52:00Z",
+  "generatedAt": "2026-12-02T22:29:00Z",
   "paletteTokens": {
     "milk": "#FFF8F0",
     "foam": "#FFFCF7",
@@ -981,8 +981,8 @@
       "id": "spr_bobamama_warm",
       "featureId": "A-07",
       "track": "mvp",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1008,7 +1008,7 @@
         "doc_art_bible",
         "doc_character_sprites_spec"
       ],
-      "notes": "[Wave 2] Bobamama warm greeting portrait sprite (768x768, anchor [0.5, 0.85])."
+      "notes": "[Wave 2] True RGBA 768x768 transparent character cutout generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8X1MWMHZH1Y0T4MH4AG53M7, runId 2026-12-02-13 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "spr_bobamama_listen",
@@ -1146,8 +1146,8 @@
       "id": "spr_aming_cheerful",
       "featureId": "A-07",
       "track": "mvp",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1173,7 +1173,7 @@
         "doc_art_bible",
         "doc_character_sprites_spec"
       ],
-      "notes": "[Wave 2] A-Ming cheerful peer portrait sprite (768x768, anchor [0.5, 0.85])."
+      "notes": "[Wave 2] True RGBA 768x768 transparent character cutout of A-Ming hugging a tall stack of books generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8X34EK2PJ063AQC5CTDF64D, runId 2026-12-02-24 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "spr_aming_shy",
@@ -3065,6 +3065,171 @@
         "doc_art_bible"
       ],
       "notes": "[Wave 1] Generated via APIMart (GPT Image 2 Ext / gpt-image-2-ext, 1k, auto ratio, runId 2026-12-02-01 in docs/assets/GENERATION-LOG.md) and downscaled to 480x720 WebP."
+    },
+    {
+      "id": "spr_grandpa_te_warm",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_grandpa_te_warm.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_grandpa_te_warm.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] True RGBA 768x768 transparent sprite cutout for Grandpa Te (清德阿公) generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8X1TS2EZKQ5XATEF6E496R1, runId 2026-12-02-14 in docs/assets/GENERATION-LOG.md)."
+    },
+    {
+      "id": "spr_aong_cheerful",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_aong_cheerful.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_aong_cheerful.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] True RGBA 768x768 transparent sprite cutout for Boss A-Ong (阿旺哥) generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8X1TTJRMA4YJ4YQZ2G17NRH, runId 2026-12-02-16 in docs/assets/GENERATION-LOG.md)."
+    },
+    {
+      "id": "spr_ahao_cheerful",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_ahao_cheerful.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_ahao_cheerful.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] True RGBA 768x768 transparent sprite cutout for Brother A-Hao (阿豪) generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8X1TVB30R2QRF6FAJGN4R0B, runId 2026-12-02-17 in docs/assets/GENERATION-LOG.md)."
+    },
+    {
+      "id": "spr_yating_warm",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_yating_warm.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_yating_warm.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] True RGBA 768x768 transparent sprite cutout for Ya-Ting (雅婷) generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8X1TWAGXZPDK8HRP9YG1EBT, runId 2026-12-02-18 in docs/assets/GENERATION-LOG.md)."
+    },
+    {
+      "id": "spr_fruit_auntie_warm",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_fruit_auntie_warm.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_fruit_auntie_warm.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] True RGBA 768x768 transparent sprite cutout for Sister Hsiu-Chin (水果店大姐) generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8X2HYWW43T60SJK8VFKBWPT, runId 2026-12-02-20 in docs/assets/GENERATION-LOG.md)."
     }
   ]
 }

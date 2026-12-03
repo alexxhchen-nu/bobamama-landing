@@ -597,6 +597,292 @@ Copy this block for every new generation run (including rejected takes if they i
   outputFiles:
     - assets/cards/card_bobamama_listen.webp
   notes: Supersedes runId 2026-12-02-09 (hands stayed on cup). Warm softly curled fists near chest, gentle head tilt, hands completely off iced boba glass, background 100% Delta-Locked.
+
+- runId: 2026-12-02-13
+  assetId: spr_bobamama_warm
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8X1MWMHZH1Y0T4MH4AG53M7
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: transparent
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.040362
+    actualTimeSec: 20
+  referenceImages:
+    - assets/cards/card_bobamama.webp
+  prompt: |
+    Preserve the exact character face, hair, and outfit design from the reference image, while freely creating the new pose, framing, and background described below.
+    Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+    Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+    Subject: Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse.
+    Expression & Pose: Warm gentle smile with kind crinkled eyes, looking directly into the camera welcoming the viewer.
+    Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+  postProcessing: Downscaled from 1024x1024 RGBA PNG master (47.9% pure alpha) via Pillow LANCZOS to exact 768x768 RGBA WebP (115.6 KB) & PNG (578.2 KB)
+  outputFiles:
+    - assets/sprites/spr_bobamama_warm.webp
+    - assets/sprites/spr_bobamama_warm.png
+  notes: First true RGBA transparent character cutout test via character_cutout profile. Clean zero-fringe alpha channel, flush bottom edge, worldview-independent, ready to layer over any future background.
+
+- runId: 2026-12-02-14
+  assetId: spr_grandpa_te_warm
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8X1TS2EZKQ5XATEF6E496R1
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: transparent
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.04245
+    actualTimeSec: 23
+  referenceImages:
+    - assets/sprites/spr_bobamama_warm.png
+  prompt: |
+    Borrow ONLY the brushwork, line weight, color harmony, and lighting texture of the reference image. Do NOT copy its characters, props, or layout.
+    Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+    Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+    Subject: Grandpa Te (Hsu Ching-Te), kind wise Taiwanese grandfather in his early 70s with neat silver-white cropped hair, thin round reading glasses perched comfortably on his nose, warm laugh lines, wearing a crisp natural linen-cream short-sleeve Mandarin-collar shirt (#F4EFE2).
+    Expression & Pose: Warm gentle smile with kind crinkled eyes, looking directly into the camera welcoming the viewer.
+    Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+  postProcessing: Downscaled from 1024x1024 RGBA PNG master (50.7% pure alpha) via Pillow LANCZOS to exact 768x768 RGBA WebP (88.0 KB) & PNG (515.9 KB)
+  outputFiles:
+    - assets/sprites/spr_grandpa_te_warm.webp
+    - assets/sprites/spr_grandpa_te_warm.png
+  notes: New Taiwanese-drama cast member Grandpa Te (清德阿公) generated via character_cutout + style_only ref_mode. Worldview-independent clean transparent RGBA sprite.
+
+- runId: 2026-12-02-15
+  assetId: spr_meifeng_cheerful
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8X1TSPZQ74J4A9A6GCQMSGA
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: transparent
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.042478
+    actualTimeSec: 23
+  referenceImages:
+    - assets/sprites/spr_bobamama_warm.png
+  prompt: |
+    Borrow ONLY the brushwork, line weight, color harmony, and lighting texture of the reference image. Do NOT copy its characters, props, or layout.
+    Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+    Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+    Subject: Sister Mei-Feng (Wu Mei-Feng), energetic warm Taiwanese breakfast shop boss lady in her early 50s with neat dark-brown hair tied in a practical high ponytail, a soft light-checked cotton hand towel draped around her neck, wearing a muted indigo-denim apron over a crisp cream short-sleeve cotton shirt.
+    Expression & Pose: Bright friendly shy-cheerful smile with lively eyes, leaning forward eagerly toward the viewer.
+    Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+  postProcessing: Downscaled from 1024x1024 RGBA PNG master (44.7% pure alpha) via Pillow LANCZOS to exact 768x768 RGBA WebP (107.9 KB) & PNG (588.9 KB)
+  outputFiles:
+    - assets/sprites/spr_meifeng_cheerful.webp
+    - assets/sprites/spr_meifeng_cheerful.png
+  notes: New Taiwanese-drama cast member Sister Mei-Feng (美凤姐) generated via character_cutout + style_only ref_mode. Worldview-independent clean transparent RGBA sprite.
+
+- runId: 2026-12-02-16
+  assetId: spr_aong_cheerful
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8X1TTJRMA4YJ4YQZ2G17NRH
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: transparent
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.042438
+    actualTimeSec: 23
+  referenceImages:
+    - assets/sprites/spr_bobamama_warm.png
+  prompt: |
+    Borrow ONLY the brushwork, line weight, color harmony, and lighting texture of the reference image. Do NOT copy its characters, props, or layout.
+    Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+    Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+    Subject: Boss A-Ong (Tsai A-Ong), cheerful big-hearted Taiwanese night market stall chef in his early 40s with short tousled black hair, light friendly stubble, wide hearty grin, wearing a muted deep-teal cotton t-shirt under a sturdy warm-brown canvas work apron.
+    Expression & Pose: Bright friendly shy-cheerful smile with lively eyes, leaning forward eagerly toward the viewer.
+    Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+  postProcessing: Downscaled from 1024x1024 RGBA PNG master (38.7% pure alpha) via Pillow LANCZOS to exact 768x768 RGBA WebP (103.3 KB) & PNG (624.8 KB)
+  outputFiles:
+    - assets/sprites/spr_aong_cheerful.webp
+    - assets/sprites/spr_aong_cheerful.png
+  notes: New Taiwanese-drama cast member Boss A-Ong (阿旺哥) generated via character_cutout + style_only ref_mode. Worldview-independent clean transparent RGBA sprite.
+
+- runId: 2026-12-02-17
+  assetId: spr_ahao_cheerful
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8X1TVB30R2QRF6FAJGN4R0B
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: transparent
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.042438
+    actualTimeSec: 25
+  referenceImages:
+    - assets/sprites/spr_bobamama_warm.png
+  prompt: |
+    Borrow ONLY the brushwork, line weight, color harmony, and lighting texture of the reference image. Do NOT copy its characters, props, or layout.
+    Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+    Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+    Subject: Brother A-Hao (Chang Chia-Hao), friendly tanned Taiwanese neighborhood fruit-stall brother in his early 30s with a bright easygoing smile, wearing a clean sage-and-cream baseball cap, a breathable striped cotton polo shirt, and a neat dark-canvas waist change apron.
+    Expression & Pose: Bright friendly shy-cheerful smile with lively eyes, leaning forward eagerly toward the viewer.
+    Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+  postProcessing: Downscaled from 1024x1024 RGBA PNG master (45.1% pure alpha) via Pillow LANCZOS to exact 768x768 RGBA WebP (107.4 KB) & PNG (600.4 KB)
+  outputFiles:
+    - assets/sprites/spr_ahao_cheerful.webp
+    - assets/sprites/spr_ahao_cheerful.png
+  notes: New Taiwanese-drama cast member Brother A-Hao (阿豪) generated via character_cutout + style_only ref_mode. Worldview-independent clean transparent RGBA sprite.
+
+- runId: 2026-12-02-18
+  assetId: spr_yating_warm
+  status: rejected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8X1TWAGXZPDK8HRP9YG1EBT
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: transparent
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.04245
+    actualTimeSec: 26
+  referenceImages:
+    - assets/sprites/spr_bobamama_warm.png
+  prompt: |
+    Borrow ONLY the brushwork, line weight, color harmony, and lighting texture of the reference image. Do NOT copy its characters, props, or layout.
+    Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+    Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+    Subject: Ya-Ting (Chou Ya-Ting), gentle warm Taiwanese corner florist in her late 20s with soft chestnut-brown wavy hair in a loose low side braid, kind calm smile, wearing an oat-cream linen canvas apron with subtle botanical leaf embroidery over a crisp off-white cotton blouse.
+    Expression & Pose: Warm gentle smile with kind crinkled eyes, looking directly into the camera welcoming the viewer.
+    Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+  postProcessing: Downscaled from 1024x1024 RGBA PNG master (48.4% pure alpha) via Pillow LANCZOS to exact 768x768 RGBA WebP (120.4 KB) & PNG (587.9 KB)
+  outputFiles:
+    - assets/sprites/spr_yating_warm.webp
+    - assets/sprites/spr_yating_warm.png
+  notes: New Taiwanese-drama cast member Ya-Ting (雅婷) generated via character_cutout + style_only ref_mode. Worldview-independent clean transparent RGBA sprite.
+
+- runId: 2026-12-02-19
+  assetId: spr_yating_warm
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8X29N2SX3RVQP5PSCVSVG13
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: transparent
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.0362
+    actualTimeSec: 21
+  referenceImages: []
+  prompt: |
+    Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+    Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+    Subject: Ya-Ting (Chou Ya-Ting), a poised, cool-composed Taiwanese woman in her late 20s inspired by 2000s Taipei drama older-sister archetypes: slender narrow oval face, clean straight nose, calm refined almond-shaped dark eyes, sleek arched eyebrows (NOT round/chubby cheeks, NO glasses). Wearing a tilted matte dark charcoal-black beret over long, sleek, straight jet-black hair falling cleanly past her shoulders. Dressed in a deep navy sleeveless cotton top layered under a clean minimalist oat-linen florist waist apron with a dark strap.
+    Expression & Pose: Relaxed upright three-quarter posture facing slightly toward the viewer, calm composed gaze with a subtle dry-witted cool half-smile (warm beneath a cool exterior), arms relaxed naturally at her sides with one hand lightly resting near her apron pocket (NO leaning forward, NO hands near face or chin).
+    Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero yellow sepia tint, zero 3D render, strictly ZERO text, ZERO subtitles, ZERO letters, ZERO Chinese characters, ZERO watermarks.
+  postProcessing: Downscaled from 1024x1024 RGBA PNG master (62.7% pure alpha) via Pillow LANCZOS to exact 768x768 RGBA WebP (61.4 KB) & PNG (372.6 KB)
+  outputFiles:
+    - assets/sprites/spr_yating_warm.webp
+    - assets/sprites/spr_yating_warm.png
+  notes: Supersedes runId 2026-12-02-18 (too similar to Grandma pose/face). Generated text-only with ZERO cross-character reference; sleek 2000s Taipei drama cool older-sister silhouette (beret, jet-black straight hair, navy top, oat apron, hand in pocket).
+
+- runId: 2026-12-02-20
+  assetId: spr_fruit_auntie_warm
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8X2HYWW43T60SJK8VFKBWPT
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: transparent
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.036268
+    actualTimeSec: 24
+  referenceImages: []
+  prompt: |
+    Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+    Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head, raised hands, and shoulders, isolated solely on a pure transparent background with NO background scenery, NO scale, NO counter, NO menu signs, NO wall, NO floor shadow.
+    Subject: Sister Hsiu-Chin (水果店大姐), an authentic, down-to-earth Taiwanese traditional fruit-stall auntie in her late 40s to early 50s: practical short-cropped straight black hair tucked behind her ears with a tiny simple clip on one side, honest expressive everyday Taiwanese face with focused brows and warm no-nonsense market charm (NO glasses, NOT overly cute or glamorous). Wearing a bright warm tangerine-orange cotton V-neck t-shirt and iconic long elbow-length cream-cuffed bright coral-red rubber market gloves.
+    Expression & Pose: Standing upright in a lively candid working pose, looking down slightly with focused practical concentration as she holds and inspects a ripe green Taiwanese custard apple (sugar apple / shijia) wrapped in white protective foam netting between her red-gloved hands, fingers spread expressively mid-motion as if checking ripeness for a customer (NO hands near face or chin).
+    Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero yellow sepia tint, zero 3D render, strictly ZERO text, ZERO signs, ZERO numbers, ZERO letters, ZERO Chinese characters, ZERO watermarks.
+  postProcessing: Downscaled from 1024x1024 RGBA PNG master (43.3% pure alpha) via Pillow LANCZOS to exact 768x768 RGBA WebP (95.3 KB) & PNG (569.9 KB)
+  outputFiles:
+    - assets/sprites/spr_fruit_auntie_warm.webp
+    - assets/sprites/spr_fruit_auntie_warm.png
+  notes: Iconic Taiwanese fruit-stall auntie (秀琴姐) generated text-only with ZERO cross-character reference. Short black hair with clip, bright tangerine V-neck tee, elbow-length red-and-cream rubber gloves inspecting white foam-netted green sugar apple (释迦).
 ```
 
 ---
@@ -627,4 +913,104 @@ Fill in `runId`, `date`, `status`, and `postProcessing` as soon as you generate 
   outputFiles:
     - assets/avatars/aming-2x.webp
   notes: Wave 1 missing A-Ming circular avatar; uses canonical Section 0 Nicker gouache style anchor + card_aming.webp reference.
+```
+
+### Run `2026-12-02-21`
+- assetId: `spr_grandpa_te_warm`
+- targetPath: `assets/sprites/spr_grandpa_te_warm.webp` (plus lossless `assets/sprites/spr_grandpa_te_warm.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8X2RDHQYK3TN4E8AX9XTEMZ`
+- referenceImages: `none` (text-only zero-bleed redesign from user-supplied Taipei mahjong parlor elder photo)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036376`
+- elapsedSec: `23.7`
+- outputSpec: `768x768 RGBA (pureAlpha=32.3%, webp=95.9KB, png=690.4KB)`
+- verdict: `accepted`
+- notes: `v2 zero-reference-bleed redesign of Grandpa Te (清德阿公): thinning combed-back silver-grey hair, thick rectangular dark glasses perched down nose, dark navy plaid short-sleeve collared shirt, holding ivory-and-green four-bamboo mahjong tile with zero text.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Grandpa Te (清德阿公), an authentic, down-to-earth Taiwanese neighborhood grandfather in his mid-70s inspired by old-school Taipei tea-house and mahjong parlor elders: broad warm weathered face, high forehead with thinning neatly combed-back silver-grey hair, thick expressive brows, gentle age lines, and bold dark-rimmed rectangular reading glasses perched slightly down his nose (NOT round wire glasses). Wearing a relaxed dark navy-blue subtle plaid short-sleeve collared button-up shirt with the top collar comfortably open.
+Expression & Pose: Focused, unhurried, gently wry expression: eyebrows lightly knitted in thoughtful concentration with a faint knowing warmth, peering down slightly through his dark rectangular glasses while deciding his next move.
+Body Pose: Relaxed three-quarter waist-up seated posture with slightly hunched shoulders leaning casually forward, both forearms raised comfortably at chest-to-waist height.
+Props & Details: Holding a single classic ivory-and-emerald-green-backed mahjong tile lightly between the thumb and fingertips of his right hand as if about to play it, with his left hand resting relaxed near his waist (the tile shows only simple clean geometric jade-green bamboo dots, strictly NO Chinese characters or text).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+```
+
+### Run `2026-12-02-22`
+- assetId: `spr_aong_cheerful`
+- targetPath: `assets/sprites/spr_aong_cheerful.webp` (plus lossless `assets/sprites/spr_aong_cheerful.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8X2VJ48R5AVSQ5T5AE9HJ0P`
+- referenceImages: `none` (text-only zero-bleed redesign from user-supplied retro cool veteran boss reference photo)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036368`
+- elapsedSec: `26.1`
+- outputSpec: `768x768 RGBA (pureAlpha=35.8%, webp=102.0KB, png=671.5KB)`
+- verdict: `accepted`
+- notes: `v2 zero-reference-bleed redesign of Boss A-Ong (阿旺哥): thick salt-and-pepper cropped hair, deadpan cool gaze, ice-grey and cobalt-blue patterned open-collar shirt with knotted black knit sweater over shoulders, holding vintage yellow-floral iced tea tumbler.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Boss A-Ong (阿旺哥), a charismatic, stoic old-school Taiwanese neighborhood boss in his late 50s with unmistakable veteran cool: thick short salt-and-pepper cropped hair with a low straight hairline, strong weathered angular face, heavy-lidded calm calculating eyes, subtle dry deadpan smirk, and NO glasses. Wearing a retro pale ice-grey and deep cobalt-blue abstract patterned long-sleeve collared shirt with the top button open, and a dark charcoal-black knit sweater loosely draped and tied over his shoulders with effortless swagger.
+Expression & Pose: Cool, unbothered, deadpan charismatic expression: heavy-lidded half-closed eyes looking slightly sideways with dry understated humor and quiet neighborhood authority, mouth set in a relaxed barely-there smirk.
+Body Pose: Relaxed three-quarter waist-up posture with broad steady shoulders, leaning slightly forward with unhurried poise.
+Props & Details: Casually holding a small vintage clear glass tumbler of amber iced oolong tea with a subtle retro yellow floral print in his right hand at chest height, his left arm resting relaxed at his side (strictly NO mahjong tiles, NO text or letters anywhere).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+```
+
+### Run `2026-12-02-23`
+- assetId: `spr_ahao_cheerful`
+- targetPath: `assets/sprites/spr_ahao_cheerful.webp` (plus lossless `assets/sprites/spr_ahao_cheerful.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8X2ZCES8J7RKRZ6HSWZ8GQH`
+- referenceImages: `none` (text-only zero-bleed redesign from user-supplied 1990s indie-cinema young man reference photo)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036432`
+- elapsedSec: `21.5`
+- outputSpec: `768x768 RGBA (pureAlpha=46.0%, webp=63.2KB, png=477.6KB)`
+- verdict: `accepted`
+- notes: `v2 zero-reference-bleed redesign of Brother A-Hao (阿豪): 90s Taipei indie-cinema heartthrob with tousled dark-espresso curtain-bangs hair, tiny silver earrings, dark navy vintage blazer with brass buttons and clean geometric crest, white shirt and loosened diagonal-striped necktie.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Brother A-Hao (阿豪), a charismatic, effortlessly cool 1990s Taiwanese young man in his early 20s inspired by retro 90s Taipei indie-cinema heartthrobs: slender sharp jawline, clean straight nose, calm expressive dark almond eyes, medium-long airy tousled dark-espresso layered hair with soft center-parted curtain bangs brushing past his ears and collar, tiny subtle silver earrings, and NO glasses. Wearing a slightly relaxed dark navy-blue vintage tailored blazer with brass buttons and a small clean geometric crest (no letters), over a crisp white collared shirt with a loosely knotted navy-and-slate diagonal striped necktie.
+Expression & Pose: Effortlessly cool, slightly enigmatic 1990s indie-drama gaze looking directly into the camera with relaxed calm dark eyes and a faint warm understated closed-mouth half-smile (NOT goofy, NOT exaggerated).
+Body Pose: Relaxed three-quarter waist-up posture leaning slightly forward with casual swagger, right hand tucked loosely into his navy blazer pocket and left shoulder angled slightly back.
+Props & Details: Empty-handed minimalist 90s styling, letting his loosened diagonal-striped necktie, brass blazer buttons, and small silver earrings carry the silhouette (strictly NO props, NO text, NO letters on the blazer crest).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+```
+
+### Run `2026-12-02-24`
+- assetId: `spr_aming_cheerful`
+- targetPath: `assets/sprites/spr_aming_cheerful.webp` (plus lossless `assets/sprites/spr_aming_cheerful.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8X34EK2PJ063AQC5CTDF64D`
+- referenceImages: `none` (text-only zero-bleed redesign from user-supplied boy hugging tall stack of books photo)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036372`
+- elapsedSec: `23.8`
+- outputSpec: `768x768 RGBA (pureAlpha=43.4%, webp=109.8KB, png=695.4KB)`
+- verdict: `accepted`
+- notes: `Zero-reference-bleed transparent cutout of A-Ming (阿明): short jet-black hair, earnest focused brows, oversized cream-and-olive-brown gingham shirt, chin steadying a tall stack of 12 colorful blank-spine books hugged tightly against his chest.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: A-Ming (阿明), an earnest, endearing young Taiwanese-American learner in his early 20s with classic 1990s college-boy charm: neat short jet-black cropped hair with soft natural bangs, thick expressive dark eyebrows, bright focused dark eyes, clean boyish features, and NO glasses. Wearing an oversized relaxed cream-and-olive-brown small gingham-checkered cotton button-up shirt with loose rolled sleeves.
+Expression & Pose: Earnest, slightly flustered, intensely focused yet endearing expression: wide concentrated dark eyes looking slightly downward-forward, thick brows lightly knitted in determined balance as he tries not to drop his tall book stack.
+Body Pose: Waist-up three-quarter posture hunched slightly forward over a tall stack of books, chin resting snugly right on top of the highest book to steady the tower while both arms wrap tightly underneath the bottom of the stack.
+Props & Details: Hugging a precarious tall vertical stack of 10 to 12 assorted paperback and hardcover books in muted vintage colors (cream, warm crimson, mustard yellow, cobalt blue, sage olive, tan) with clean blank spines and paper edges, strictly ZERO text, ZERO letters, and ZERO symbols on any book.
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
 ```

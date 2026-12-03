@@ -1,18 +1,18 @@
 # Bobamama 资产清单与更新进度表
 
-> 由 `assets/asset-manifest.json`（141 项）与 `docs/assets/GENERATION-LOG.md`（18 条溯源记录）自动生成。更新命令：`python scripts/build-asset-library.py`。
+> 由 `assets/asset-manifest.json`（146 项）与 `docs/assets/GENERATION-LOG.md`（26 条溯源记录）自动生成。更新命令：`python scripts/build-asset-library.py`。
 
 ## 总览
 
 | 波次 | 磁盘已有 | 总数 |
 |---|---:|---:|
-| 第一波 · 着陆页与角色卡片 | 17 | 19 |
-| 第二波 · 章节场景与情绪立绘 | 0 | 14 |
+| 第一波 · 着陆页与角色卡片 | 17 | 20 |
+| 第二波 · 章节场景与情绪立绘 | 7 | 19 |
 | 第三波 · 台语真人语音 | 0 | 67 |
 | 已延后 · 旧版五层视差店面 | 0 | 7 |
 | 已完成 · 正式与矢量资产 | 40 | 40 |
 
-## 第一波 · 着陆页与角色卡片（19 项）
+## 第一波 · 着陆页与角色卡片（20 项）
 
 | 完成 | 资产 ID | 状态 | 分类 | 尺寸 | 文件路径 | 溯源记录 / 模型 |
 |---|---|---|---|---|---|---|
@@ -35,18 +35,19 @@
 | [ ] | `card_bobamama_listen` | 过渡原型 | 场景/竖卡 | - | `assets/cards/card_bobamama_listen.webp` | `2026-12-02-12`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
 | [ ] | `card_bobamama_encourage` | 过渡原型 | 场景/竖卡 | - | `assets/cards/card_bobamama_encourage.webp` | `2026-12-02-10`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
 | [ ] | `card_bobamama_tease` | 过渡原型 | 场景/竖卡 | - | `assets/cards/card_bobamama_tease.webp` | `2026-12-02-11`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
+| [ ] | `spr_meifeng_cheerful` | 过渡原型 | 场景/竖卡 | - | `assets/sprites/spr_meifeng_cheerful.webp` | `2026-12-02-15`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
 
-## 第二波 · 章节场景与情绪立绘（14 项）
+## 第二波 · 章节场景与情绪立绘（19 项）
 
 | 完成 | 资产 ID | 状态 | 分类 | 尺寸 | 文件路径 | 溯源记录 / 模型 |
 |---|---|---|---|---|---|---|
 | [ ] | `scene_ch1_opening` | 待制作 | 场景/竖卡 | 1600x900 | `assets/scenes/ch1-boba-shop-opening.webp` | - |
-| [ ] | `spr_bobamama_warm` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_warm.webp` | - |
+| [ ] | `spr_bobamama_warm` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_warm.webp` | `2026-12-02-13`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
 | [ ] | `spr_bobamama_listen` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_listen.webp` | - |
 | [ ] | `spr_bobamama_encourage` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_encourage.webp` | - |
 | [ ] | `spr_bobamama_proud` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_proud.webp` | - |
 | [ ] | `spr_bobamama_tease` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_tease.webp` | - |
-| [ ] | `spr_aming_cheerful` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_cheerful.webp` | - |
+| [ ] | `spr_aming_cheerful` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_cheerful.webp` | - |
 | [ ] | `spr_aming_shy` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_shy.webp` | - |
 | [ ] | `spr_aming_curious` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_curious.webp` | - |
 | [ ] | `spr_aming_celebrate` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_celebrate.webp` | - |
@@ -54,6 +55,11 @@
 | [ ] | `spr_uncle_open` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_uncle_open.webp` | - |
 | [ ] | `ch2_scene` | 待制作 | 场景/竖卡 | 1600x900 | `assets/scenes/ch2_snack_lane.webp` | `2026-12-01-02`（GPT Image 2 Ext (gpt-image-2-ext)） |
 | [ ] | `ch3_scene` | 待制作 | 场景/竖卡 | 1600x900 | `assets/scenes/ch3_scooter_run.webp` | `2026-12-01-03`（GPT Image 2 Ext (gpt-image-2-ext)） |
+| [ ] | `spr_grandpa_te_warm` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_grandpa_te_warm.webp` | `2026-12-02-14`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
+| [ ] | `spr_aong_cheerful` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_aong_cheerful.webp` | `2026-12-02-16`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
+| [ ] | `spr_ahao_cheerful` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_ahao_cheerful.webp` | `2026-12-02-17`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
+| [ ] | `spr_yating_warm` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_yating_warm.webp` | `2026-12-02-19`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
+| [ ] | `spr_fruit_auntie_warm` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_fruit_auntie_warm.webp` | `2026-12-02-20`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
 
 ## 第三波 · 台语真人语音（67 项）
 
