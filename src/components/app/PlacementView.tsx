@@ -67,14 +67,14 @@ export function PlacementView({
     return (
       <div className="flex-1 flex flex-col justify-center px-5 sm:px-6 py-6">
         <SessionCompleteCard
-          eyebrow="Heritage Ear Check Complete"
-          title={`${result.tierId} · ${result.label}`}
+          eyebrow="Heritage ear check complete"
+          title={`${result.tierId}: ${result.label}`}
           subtitle={result.description || 'Your Chapter 1 scaffolding has been gently tuned to what your ear already knows.'}
           leftMetricLabel="Pearls Earned"
           leftMetricValue="+3"
           rightMetricLabel="Ear Score"
           rightMetricValue={`${result.score} / ${result.maxScore}`}
-          extraNote={`Scaffolding set: Tâi-lô ${result.scaffolding?.showTailoByDefault ? 'on' : 'toggleable'} · Sandhi arrows ${result.scaffolding?.showSandhiArrows ? 'on' : 'on demand'} · Hanzi ${result.scaffolding?.showHanziByDefault ? 'on' : 'off'}.`}
+          extraNote={`Scaffolding set: Tâi-lô ${result.scaffolding?.showTailoByDefault ? 'on' : 'toggleable'}, sandhi arrows ${result.scaffolding?.showSandhiArrows ? 'on' : 'on demand'}, Hanzi ${result.scaffolding?.showHanziByDefault ? 'on' : 'off'}.`}
           primaryLabel="Start Chapter 1"
           onPrimary={onStartChapter1}
           secondaryLabel="Retake check"
@@ -110,15 +110,15 @@ export function PlacementView({
         <div className="flex flex-col justify-center gap-7 min-w-0">
           {/* Speaker bubble (compact avatar on mobile, clean quote on desktop) */}
           <div className="flex items-start gap-3.5">
-            <Avatar className="size-11 shrink-0 border border-[#241912]/40 lg:hidden">
+            <Avatar className="size-11 shrink-0 border border-[#182D24]/30 lg:hidden">
               <AvatarImage src="/assets/avatars/bobamama-2x.webp" alt="Bobamama" className="object-cover" />
-              <AvatarFallback className="font-serif bg-[#F9F1DB] text-[#2775B6]">B</AvatarFallback>
+              <AvatarFallback className="font-serif bg-[#EAF2EE] text-[#2D7352]">B</AvatarFallback>
             </Avatar>
-            <div className="border-l-2 border-[#2775B6] pl-4 py-0.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#2775B6] tabular-nums">
-                Bobamama · {remaining === 1 ? 'Last quick check' : `${remaining} quick checks left`}
+            <div className="border-l-2 border-[#2D7352] pl-4 py-0.5">
+              <p className="font-sans text-xs font-semibold text-[#2D7352] tabular-nums">
+                Bobamama, {remaining === 1 ? 'last quick check' : `${remaining} quick checks left`}
               </p>
-              <p className="font-serif italic text-base text-[#6E5643] mt-0.5">
+              <p className="font-serif text-base text-[#4E665B] mt-0.5">
                 &ldquo;No trick questions. Just pick what sounds familiar to your ear.&rdquo;
               </p>
             </div>
@@ -126,10 +126,10 @@ export function PlacementView({
 
           {/* Single focused question */}
           <div key={nextItem.id} className="animate-paper-settle flex flex-col gap-5">
-            <h1 className="text-3xl sm:text-[2.45rem] leading-[1.14] text-[#241912]">{nextItem.promptEn}</h1>
+            <h1 className="text-3xl sm:text-[2.45rem] leading-[1.14] text-[#182D24]">{nextItem.promptEn}</h1>
 
             {(nextItem.spokenTailo || nextItem.tailoPrompt) && (
-              <div className="rounded-xl border border-dashed border-[#2775B6]/45 bg-[#F9F1DB]/85 px-5 py-4 font-serif text-2xl sm:text-[1.75rem] tracking-[-0.01em] text-[#241912]">
+              <div className="tile-stage rounded-xl border border-dashed border-[#2D7352]/40 px-5 py-4 font-serif text-2xl sm:text-[1.75rem] tracking-[-0.01em] text-[#182D24]">
                 {nextItem.spokenTailo || nextItem.tailoPrompt}
               </div>
             )}
@@ -139,9 +139,9 @@ export function PlacementView({
                 {nextItem.spokenPair.map((phrase: string, idx: number) => (
                   <div
                     key={phrase}
-                    className="rounded-xl border border-dashed border-[#2775B6]/45 bg-[#F9F1DB]/85 px-4 py-3 font-serif text-xl sm:text-2xl text-[#241912]"
+                    className="tile-stage rounded-xl border border-dashed border-[#2D7352]/40 px-4 py-3 font-serif text-xl sm:text-2xl text-[#182D24]"
                   >
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#2775B6] mr-2">
+                    <span className="font-mono text-xs font-semibold text-[#2D7352] mr-2">
                       {idx === 0 ? 'A' : 'B'}
                     </span>
                     {phrase}
@@ -167,7 +167,7 @@ export function PlacementView({
                     <span
                       className={cn(
                         'font-mono text-xs tabular-nums size-6 rounded-full inline-flex items-center justify-center shrink-0 border',
-                        active ? 'border-[#FCF9F2]/40 text-[#FCF9F2]' : 'border-[#5D3D21]/25 text-[#6E5643]'
+                        active ? 'border-[#F6F8F7]/40 text-[#F6F8F7]' : 'border-[#182D24]/25 text-[#4E665B]'
                       )}
                     >
                       {i + 1}

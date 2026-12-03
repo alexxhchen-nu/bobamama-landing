@@ -187,18 +187,18 @@ export function ChapterStoryView({
             src={lockedAvatarSrc}
             alt={
               meta.unlockKey === 'auntie'
-                ? 'Auntie Lin — locked character silhouette'
-                : 'Uncle Chen — locked character silhouette'
+                ? 'Auntie Lin locked character silhouette'
+                : 'Uncle Chen locked character silhouette'
             }
             className="size-24 object-contain select-none"
           />
         )}
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5D3D21]/25 bg-[#FBF2E3] px-3 py-1 font-mono text-xs text-[#5D3D21]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#182D24]/20 bg-[#EAF2EE] px-3 py-1 font-sans text-xs font-medium text-[#182D24]">
           <Lock className="size-3.5" strokeWidth={1.75} />
-          Chapter Locked
+          Chapter locked
         </span>
-        <h1 className="text-4xl text-[#241912]">{meta.lockedTitle}</h1>
-        <p className="font-serif text-lg text-[#6E5643] leading-relaxed">{meta.lockedCopy}</p>
+        <h1 className="text-4xl text-[#182D24]">{meta.lockedTitle}</h1>
+        <p className="font-serif text-lg text-[#4E665B] leading-relaxed">{meta.lockedCopy}</p>
         <div className="flex flex-wrap justify-center gap-3 pt-2 font-sans">
           <button
             type="button"
@@ -273,7 +273,7 @@ export function ChapterStoryView({
 
         <div className="flex flex-col gap-7 min-w-0">
         {/* Quiet chapter & scaffolding bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#5D3D21]/12 font-sans">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#182D24]/12 font-sans">
           <div className="flex flex-wrap items-center gap-1.5">
             {(['ch1', 'ch2', 'ch3'] as ChapterId[]).map((id) => {
               const m = CHAPTER_META[id];
@@ -285,10 +285,10 @@ export function ChapterStoryView({
                   type="button"
                   onClick={() => switchChapter(id)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all cursor-pointer border',
+                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-[background-color,border-color,color] cursor-pointer border',
                     active
-                      ? 'bg-[#241912] text-[#FCF9F2] border-[#241912]'
-                      : 'bg-white/80 text-[#6E5643] border-[#5D3D21]/20 hover:bg-[#FBF2E3] hover:text-[#241912]'
+                      ? 'bg-[#182D24] text-[#F6F8F7] border-[#182D24]'
+                      : 'bg-[#FFFFFF] text-[#4E665B] border-[#182D24]/20 hover:bg-[#EAF2EE] hover:text-[#182D24]'
                   )}
                 >
                   {locked && <Lock className="size-3" strokeWidth={1.75} />}
@@ -312,13 +312,13 @@ export function ChapterStoryView({
             }}
             className="flex flex-wrap gap-1.5"
           >
-            <ToggleGroupItem value="tailo" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-white/85 border-[#5D3D21]/25 data-[state=on]:bg-[#FBF2E3] data-[state=on]:border-[#241912]">
+            <ToggleGroupItem value="tailo" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-[#FFFFFF] border-[#182D24]/20 text-[#182D24] data-[state=on]:bg-[#EAF2EE] data-[state=on]:border-[#2D7352] data-[state=on]:text-[#182D24]">
               Tâi-lô
             </ToggleGroupItem>
-            <ToggleGroupItem value="sandhi" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-white/85 border-[#5D3D21]/25 data-[state=on]:bg-[#FBF2E3] data-[state=on]:border-[#241912]">
+            <ToggleGroupItem value="sandhi" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-[#FFFFFF] border-[#182D24]/20 text-[#182D24] data-[state=on]:bg-[#EAF2EE] data-[state=on]:border-[#2D7352] data-[state=on]:text-[#182D24]">
               Sandhi
             </ToggleGroupItem>
-            <ToggleGroupItem value="hanzi" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-white/85 border-[#5D3D21]/25 data-[state=on]:bg-[#FBF2E3] data-[state=on]:border-[#241912]">
+            <ToggleGroupItem value="hanzi" variant="outline" className="rounded-full text-xs px-2.5 h-7 bg-[#FFFFFF] border-[#182D24]/20 text-[#182D24] data-[state=on]:bg-[#EAF2EE] data-[state=on]:border-[#2D7352] data-[state=on]:text-[#182D24]">
               Hanzi
             </ToggleGroupItem>
           </ToggleGroup>
@@ -327,7 +327,7 @@ export function ChapterStoryView({
         {/* Compact framed scene banner + living progress whisper */}
         <div className="grid grid-cols-1 sm:grid-cols-[168px_minmax(0,1fr)] gap-5 items-center">
           <div className="paper-frame p-1.5 sm:-rotate-[1deg] hover:rotate-0 max-w-[200px]">
-            <div className="aspect-[16/10] overflow-hidden bg-[#FBF2E3]">
+            <div className="aspect-[16/10] overflow-hidden bg-[#EAF2EE]">
               <ResponsivePicture
                 assetId={meta.sceneAssetId}
                 alt={meta.sceneAlt}
@@ -337,10 +337,10 @@ export function ChapterStoryView({
             </div>
           </div>
           <div className="flex flex-col gap-1">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: 'var(--scene-accent, #986524)' }}>
-              {chData.titleEn} · Turn {turn.turn} of {dialogue.length}
+            <p className="font-sans text-xs font-semibold tabular-nums" style={{ color: 'var(--scene-text-accent, #2D7352)' }}>
+              {chData.titleEn}, turn {turn.turn} of {dialogue.length}
             </p>
-            <p className="font-serif italic text-base text-[#6E5643]">{lifeHint}</p>
+            <p className="font-serif text-base text-[#4E665B]">{lifeHint}</p>
           </div>
         </div>
 
@@ -349,7 +349,7 @@ export function ChapterStoryView({
           <div className="flex items-start gap-3.5">
             <Avatar
               className={cn(
-                'size-11 shrink-0 border border-[#241912]/40',
+                'size-11 shrink-0 border border-[#182D24]/30',
                 isSpeakerLockedSvg && 'overflow-visible rounded-none border-0'
               )}
             >
@@ -360,25 +360,26 @@ export function ChapterStoryView({
                   className="object-cover"
                 />
               )}
-              <AvatarFallback className="font-serif bg-[#FBF2E3] text-[#5D3D21]">
+              <AvatarFallback className="font-serif bg-[#EAF2EE] text-[#2D7352]">
                 {letterMap[turn.speaker] || 'B'}
               </AvatarFallback>
             </Avatar>
-            <div className="flex flex-col gap-1.5 min-w-0 flex-1 border-l-2 pl-4 py-0.5" style={{ borderColor: 'var(--scene-accent, #D99156)' }}>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">
-                {turn.speakerName} · {roleMap[turn.speaker] || ''}
+            <div className="flex flex-col gap-1.5 min-w-0 flex-1 border-l-2 pl-4 py-0.5" style={{ borderColor: 'var(--scene-accent, #2D7352)' }}>
+              <p className="font-sans text-xs flex flex-wrap items-center gap-x-2">
+                <span className="font-semibold text-[#182D24]">{turn.speakerName}</span>
+                {roleMap[turn.speaker] && <span className="text-[#4E665B]">{roleMap[turn.speaker]}</span>}
               </p>
-              <p className="font-serif text-2xl sm:text-[1.85rem] font-medium leading-[1.28] text-[#241912]">
+              <p className="font-serif text-2xl sm:text-[1.85rem] font-medium leading-[1.28] text-[#182D24]">
                 {showTailo ? turn.tailo : 'Listen & focus on pitch shape — toggle Tâi-lô to peek'}
               </p>
               {showHanzi && turn.hanziRef && (
-                <p className="font-serif text-lg text-[#5D3D21]" lang="zh-Hant">{turn.hanziRef}</p>
+                <p className="font-serif text-lg text-[#2D7352]" lang="zh-Hant">{turn.hanziRef}</p>
               )}
-              <p className="font-serif text-base text-[#6E5643]">{turn.englishGloss}</p>
+              <p className="font-serif text-base text-[#4E665B]">{turn.englishGloss}</p>
             </div>
           </div>
 
-          {/* Syllable tiles directly on paper */}
+          {/* Syllable tiles directly on porcelain ground */}
           <div className="flex flex-wrap gap-2">
             {(turn.syllables || []).map((syl: any, i: number) => {
               const isTarget = isLearnerTurn && targetSyl && syl === targetSyl;
@@ -390,14 +391,14 @@ export function ChapterStoryView({
                   className={cn(
                     'inline-flex flex-col items-center rounded-xl border px-3.5 py-2 min-w-[60px] transition-colors',
                     isTarget
-                      ? 'bg-[#FBF2E3] border-[#241912] shadow-[0_2px_0_#241912]'
+                      ? 'bg-[#EAF2EE] border-[#182D24] shadow-[0_2px_0_#2D7352]'
                       : shifted
-                        ? 'bg-white/90 border-[#5D3D21]/35'
-                        : 'bg-white/65 border-[#5D3D21]/18'
+                        ? 'bg-[#FFFFFF] border-[#2D7352]/40'
+                        : 'bg-[#FFFFFF]/80 border-[#182D24]/16'
                   )}
                 >
-                  <span className="font-serif text-base font-medium text-[#241912]">{syl.text}</span>
-                  <span className="font-mono text-[11px]" style={{ color: isTarget ? 'var(--scene-accent-deep, #5D3D21)' : '#6E5643' }}>
+                  <span className="font-serif text-base font-medium text-[#182D24]">{syl.text}</span>
+                  <span className="font-mono text-[11px] tabular-nums" style={{ color: isTarget ? 'var(--scene-text-accent, #2D7352)' : '#4E665B' }}>
                     {hideSpoiler
                       ? `T${syl.citationTone}→?`
                       : syl.sandhiRule === 'neutral'
@@ -413,28 +414,31 @@ export function ChapterStoryView({
 
           {/* Learner tone selection (zero nested cards) */}
           {isLearnerTurn && targetSyl && (
-            <div className="pt-4 border-t border-dashed border-[#5D3D21]/20 flex flex-col items-center text-center gap-5">
+            <div className="pt-4 border-t border-dashed border-[#182D24]/20 flex flex-col items-center text-center gap-5">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: 'var(--scene-accent, #986524)' }}>
-                  Your Turn · Pick the Surface Tone for &ldquo;{targetSyl.text}&rdquo;
+                <p className="font-sans text-xs font-semibold" style={{ color: 'var(--scene-text-accent, #2D7352)' }}>
+                  Your turn, pick the surface tone for &ldquo;{targetSyl.text}&rdquo;
                 </p>
-                <p className="font-serif text-base text-[#6E5643] mt-1">
+                <p className="font-serif text-base text-[#4E665B] mt-1">
                   Citation Tone {targetSyl.citationTone} — what tone does it land on inside this phrase?
                 </p>
               </div>
 
-              <div className="w-full max-w-sm">
+              <div className="w-full max-w-sm tile-stage rounded-xl border border-[#182D24]/15 px-4 py-3">
                 <svg viewBox="0 0 240 96" className="w-full h-auto" role="img" aria-label="Tone pitch contour">
-                  <line x1="20" y1="22" x2="220" y2="22" stroke="rgba(93,61,33,0.16)" strokeDasharray="3 5" />
-                  <line x1="20" y1="48" x2="220" y2="48" stroke="rgba(93,61,33,0.16)" strokeDasharray="3 5" />
-                  <line x1="20" y1="74" x2="220" y2="74" stroke="rgba(93,61,33,0.16)" strokeDasharray="3 5" />
+                  <line x1="24" y1="22" x2="220" y2="22" stroke="rgba(24,45,36,0.16)" strokeDasharray="3 5" />
+                  <line x1="24" y1="48" x2="220" y2="48" stroke="rgba(24,45,36,0.16)" strokeDasharray="3 5" />
+                  <line x1="24" y1="74" x2="220" y2="74" stroke="rgba(24,45,36,0.16)" strokeDasharray="3 5" />
+                  <text x="4" y="25" fontSize="9" fill="#4E665B" fontFamily="monospace">Hi</text>
+                  <text x="4" y="51" fontSize="9" fill="#4E665B" fontFamily="monospace">Mid</text>
+                  <text x="4" y="77" fontSize="9" fill="#4E665B" fontFamily="monospace">Lo</text>
                   <path
-                    d={pitchInfo ? pitchInfo.d : 'M 24 48 L 216 48'}
+                    d={pitchInfo ? pitchInfo.d : 'M 28 48 L 216 48'}
                     fill="none"
-                    stroke={feedback ? (feedback.ok ? '#5D3D21' : '#8E443D') : 'var(--scene-accent, #D99156)'}
+                    stroke={feedback ? (feedback.ok ? '#2D7352' : '#A63D33') : 'var(--scene-accent, #C87228)'}
                     strokeWidth="4.5"
                     strokeLinecap="round"
-                    className="transition-all duration-300"
+                    className="transition-[stroke] duration-200 ease-out"
                   />
                 </svg>
               </div>
@@ -448,8 +452,8 @@ export function ChapterStoryView({
                       type="button"
                       onClick={() => handlePickTone(t)}
                       className={cn(
-                        'btn-stamp rounded-full px-4 py-1.5 font-mono text-sm cursor-pointer',
-                        selected && 'bg-[#241912]! text-[#FCF9F2]! border-[#241912]!'
+                        'btn-stamp rounded-full px-4 py-1.5 font-mono text-sm tabular-nums cursor-pointer',
+                        selected && 'bg-[#182D24]! text-[#F6F8F7]! border-[#182D24]! shadow-[0_2px_0_#2D7352]!'
                       )}
                     >
                       Tone {t}

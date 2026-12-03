@@ -66,14 +66,28 @@ export function DailyReviewView({
   const card = deck && deck[idx] ? deck[idx] : null;
   const promptObj = card ? getReviewPrompt(card) : null;
   const promptCopy = typeof promptObj === 'string' ? promptObj : promptObj?.prompt || '';
+  const targetSyl = card?.targetSyllable ?? null;
+  const surfaceTone = targetSyl?.surfaceTone ?? card?.surfaceTone;
+  const targetText = targetSyl?.text || card?.syllable || card?.tailo || '';
+  const phraseTailo = card?.tailo || card?.phraseTailo || '';
 
   function handlePick(tone: number) {
     if (!card) return;
     const firstTry = picked === null;
     setPicked(tone);
-    const ok = tone === card.surfaceTone;
+    const ok = tone === surfaceTone;
     if (firstTry && ok) setHits((h) => h + 1);
-    onRecordReview(card, tone, ok);
+    onRecordReview(
+      {
+        ...card,
+        surfaceTone,
+        syllable: targetText,
+        phraseTailo,
+        sandhiRule: card.sandhiRule ?? card.targetKey ?? targetSyl?.sandhiRule,
+      },
+      tone,
+      ok
+    );
   }
 
   function handleNext() {
@@ -94,7 +108,7 @@ export function DailyReviewView({
     return (
       <div className="flex-1 flex flex-col justify-center px-5 sm:px-6 py-6">
         <SessionCompleteCard
-          eyebrow="Dihua Boba Pot · Simmered"
+          eyebrow="Dihua Boba Pot, simmered"
           title="Daily review complete"
           subtitle="Every clean tone moved up a review box so it stays natural when you speak aloud."
           leftMetricLabel="Pearls Earned"
@@ -118,13 +132,13 @@ export function DailyReviewView({
   if (!deck) {
     return (
       <div className="flex-1 mx-auto max-w-xl w-full px-5 sm:px-6 py-10 sm:py-16 flex flex-col justify-center gap-7 text-center items-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#CD6227]">
-          Boba Pot Daily Review · {sessionsDone} sessions done
+        <p className="font-sans text-xs font-semibold text-[#2D7352] tabular-nums">
+          Boba Pot daily review ({sessionsDone} sessions done)
         </p>
-        <h1 className="text-4xl sm:text-5xl text-[#241912]">
+        <h1 className="text-4xl sm:text-5xl text-[#182D24]">
           {dueQueue.length > 0 ? `${dueQueue.length} tones ready to simmer` : 'Your Boba Pot is all caught up'}
         </h1>
-        <p className="font-serif text-lg text-[#6E5643] leading-relaxed max-w-[42ch]">
+        <p className="font-serif text-lg text-[#4E665B] leading-relaxed max-w-[42ch]">
           {dueQueue.length > 0
             ? 'Run a quiet 2-minute tone check to keep your sandhi shifts fresh. Everything works visually with sound muted.'
             : 'No tones are overdue right now. Run a quick 4-card warm-up on the shifts you are still practicing.'}
@@ -153,7 +167,7 @@ export function DailyReviewView({
 
   if (!card) return null;
 
-  const isCorrect = picked !== null && picked === card.surfaceTone;
+  const isCorrect = picked !== null && picked === surfaceTone;
 
   return (
     <div className="flex-1 flex flex-col">
@@ -168,24 +182,33 @@ export function DailyReviewView({
 
         <div className="flex flex-col justify-center gap-7 min-w-0">
           <div className="flex items-start gap-3.5">
-            <Avatar className="size-11 shrink-0 border border-[#241912]/40 lg:hidden">
+            <Avatar className="size-11 shrink-0 border border-[#182D24]/30 lg:hidden">
               <AvatarImage src="/assets/avatars/bobamama-2x.webp" alt="Bobamama" className="object-cover" />
-              <AvatarFallback className="font-serif bg-[#FBF2E3] text-[#CD6227]">B</AvatarFallback>
+              <AvatarFallback className="font-serif bg-[#EAF2EE] text-[#2D7352]">B</AvatarFallback>
             </Avatar>
-            <div className="border-l-2 border-[#CD6227] pl-4 py-0.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#CD6227] tabular-nums">
-                Boba Pot · Box {card.box ?? 1} · Card {idx + 1} of {deck.length}
+            <div className="border-l-2 border-[#C87228] pl-4 py-0.5">
+              <p className="font-sans text-xs font-semibold text-[#2D7352] tabular-nums">
+                Boba Pot, Box {card.box ?? 1}, card {idx + 1} of {deck.length}
               </p>
-              <p className="font-serif italic text-base text-[#6E5643] mt-0.5">
+              <p className="font-serif text-base text-[#4E665B] mt-0.5">
                 &ldquo;Keeping {deck.length} tricky tones warm for today&apos;s counter chat.&rdquo;
               </p>
             </div>
           </div>
 
-          <div key={`${idx}-${card.syllable || card.tailo}`} className="animate-paper-settle flex flex-col items-start gap-6">
-            <div className="flex flex-col items-start gap-2">
-              <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#241912]">{card.syllable || card.tailo}</h1>
-              <p className="font-serif text-lg text-[#6E5643] max-w-[44ch] leading-relaxed">{promptCopy}</p>
+          <div key={`${idx}-${targetText}-${phraseTailo}`} className="animate-paper-settle flex flex-col items-start gap-6">
+            <div className="tile-stage rounded-xl border border-[#182D24]/18 px-5 py-4 w-full flex flex-col items-start gap-2">
+              {((phraseTailo && phraseTailo !== targetText) || card.englishGloss) && (
+                <p className="font-serif text-sm text-[#4E665B]">
+                  {phraseTailo && phraseTailo !== targetText
+                    ? card.englishGloss
+                      ? `${phraseTailo} (${card.englishGloss})`
+                      : phraseTailo
+                    : card.englishGloss}
+                </p>
+              )}
+              <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-[#182D24]">{targetText}</h1>
+              <p className="font-serif text-lg text-[#4E665B] max-w-[44ch] leading-relaxed">{promptCopy}</p>
             </div>
 
             <div className="flex flex-wrap gap-2.5 pt-1 font-sans">
@@ -197,8 +220,8 @@ export function DailyReviewView({
                     type="button"
                     onClick={() => handlePick(t)}
                     className={cn(
-                      'btn-stamp rounded-full px-4 py-2 font-mono text-sm cursor-pointer',
-                      selected && 'bg-[#241912]! text-[#FCF9F2]! border-[#241912]! shadow-[0_2px_0_#CD6227]!'
+                      'btn-stamp rounded-full px-4 py-2 font-mono text-sm tabular-nums cursor-pointer',
+                      selected && 'bg-[#182D24]! text-[#F6F8F7]! border-[#182D24]! shadow-[0_2px_0_#C87228]!'
                     )}
                   >
                     Tone {t}
@@ -216,15 +239,15 @@ export function DailyReviewView({
           picked === null
             ? undefined
             : isCorrect
-              ? `Spot on. Tone ${card.surfaceTone}.`
-              : `Close. Target is Tone ${card.surfaceTone}.`
+              ? `Spot on. Tone ${surfaceTone}.`
+              : `Close. Target is Tone ${surfaceTone}.`
         }
         body={
           picked === null
             ? undefined
-            : card.phraseTailo
-              ? `In "${card.phraseTailo}", this syllable surfaces as Tone ${card.surfaceTone}.`
-              : `Expected surface Tone ${card.surfaceTone}.`
+            : phraseTailo
+              ? `In "${phraseTailo}", "${targetText}" surfaces as Tone ${surfaceTone}.`
+              : `Expected surface Tone ${surfaceTone}.`
         }
         primaryLabel={idx === deck.length - 1 ? 'Finish session' : 'Next card'}
         primaryDisabled={picked === null}

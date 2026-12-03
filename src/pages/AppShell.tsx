@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
-import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FocusedTopBar } from '@/components/app/FocusedFlowChrome';
@@ -80,9 +79,17 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
       setTab(nextTab);
       setFlowProgress({ percent: 0 });
     };
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => void };
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished?: Promise<unknown>; ready?: Promise<unknown> } | void;
+    };
     if (typeof doc.startViewTransition === 'function') {
-      doc.startViewTransition(commit);
+      try {
+        const vt = doc.startViewTransition(commit);
+        vt?.finished?.catch(() => {});
+        vt?.ready?.catch(() => {});
+      } catch {
+        commit();
+      }
     } else {
       commit();
     }
@@ -110,7 +117,6 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
       placementResult: result,
       profile: { ...prev.profile, placement: result },
     }));
-    toast.success(`Ear check complete — ${result.tierId} (${result.label})!`);
   }
 
   function handleRecordTurnAttempt(
@@ -122,7 +128,7 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
   ) {
     const nowIso = new Date().toISOString();
     setState((prev) => {
-      const nextProfile = recordAttempt(
+      const { profile: nextProfile } = recordAttempt(
         prev.profile,
         {
           itemId: `${chapterId}:${turnId}`,
@@ -149,7 +155,7 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
   function handleCompleteChapter(chapterId: ChapterId, accuracy: number) {
     const nowIso = new Date().toISOString();
     setState((prev) => {
-      const nextProfile: any = recordAttempt(
+      const { profile: nextProfile } = recordAttempt(
         prev.profile,
         {
           chapterId,
@@ -158,54 +164,71 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
         },
         nowIso
       );
-      const { unlocks } = evaluateUnlocks(nextProfile);
+      const { unlocks } = evaluateUnlocks(nextProfile, nowIso) as {
+        unlocks: Record<string, { unlocked: boolean; reason: string; unlockedAt: string | null }>;
+      };
+      const finalUnlocks =
+        chapterId === 'ch1' && accuracy >= 0.7 && !unlocks.auntie?.unlocked
+          ? {
+              ...unlocks,
+              auntie: { unlocked: true, reason: 'ch1_completed', unlockedAt: nowIso },
+            }
+          : unlocks;
       return {
         ...prev,
         pearls: prev.pearls + 5,
-        profile: { ...nextProfile, unlocks },
+        profile: { ...nextProfile, unlocks: finalUnlocks },
       };
     });
-    toast.success(`Chapter complete! +5 pearls`);
   }
 
   function handleRecordReview(card: any, _pickedTone: number, isCorrect: boolean) {
     const nowIso = new Date().toISOString();
-    setState((prev) => ({
-      ...prev,
-      pearls: prev.pearls + (isCorrect ? 1 : 0),
-      profile: recordAttempt(
+    const targetSyl = card.targetSyllable ?? card;
+    const targetSurfaceTone = targetSyl?.surfaceTone ?? card.surfaceTone;
+    const targetSandhiRule = targetSyl?.sandhiRule ?? card.sandhiRule;
+    const targetText = targetSyl?.text ?? card.syllable ?? card.tailo;
+    setState((prev) => {
+      const { profile: nextProfile } = recordAttempt(
         prev.profile,
         {
-          itemId: card.itemId || `rev:${card.syllable}`,
-          targetKey: card.sandhiRule || `T${card.surfaceTone}`,
+          itemId: card.itemId || `rev:${targetText}`,
+          targetKey:
+            card.targetKey ||
+            (targetSandhiRule && targetSandhiRule !== 'final' ? targetSandhiRule : `T${targetSurfaceTone}`),
           isCorrect,
         },
         nowIso
-      ),
-    }));
+      );
+      return {
+        ...prev,
+        pearls: prev.pearls + (isCorrect ? 1 : 0),
+        profile: nextProfile,
+      };
+    });
   }
 
   function handleFinishReviewSession() {
     const nowIso = new Date().toISOString();
     setState((prev) => {
-      const updated: any = recordAttempt(prev.profile, { reviewSessionCompleted: true }, nowIso);
-      const { unlocks } = evaluateUnlocks(updated);
-      return { ...prev, pearls: prev.pearls + 3, profile: { ...updated, unlocks } };
+      const { profile: nextProfile } = recordAttempt(prev.profile, { reviewSessionCompleted: true }, nowIso);
+      const { unlocks } = evaluateUnlocks(nextProfile, nowIso) as {
+        unlocks: Record<string, { unlocked: boolean; reason: string; unlockedAt: string | null }>;
+      };
+      return { ...prev, pearls: prev.pearls + 3, profile: { ...nextProfile, unlocks } };
     });
-    toast.success('Daily review complete! +3 pearls');
   }
 
   function handleReset() {
     const fresh = createInitialState();
     setState(fresh);
-    toast('Progress reset to a fresh counter seat.');
   }
 
   const isFocusedFlow = tab === 'placement' || tab === 'chapters' || tab === 'review';
   const sceneThemeClass = resolveSceneTheme(tab, activeChapter);
 
   return (
-    <div className={cn('min-h-screen flex flex-col text-[#241912]', sceneThemeClass)}>
+    <div className={cn('min-h-screen flex flex-col text-[#182D24]', sceneThemeClass)}>
       {isFocusedFlow ? (
         <FocusedTopBar
           backLabel="Counter"
@@ -217,7 +240,7 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
           onToggleMute={toggleMute}
         />
       ) : (
-        <header className="sticky top-0 z-40 bg-[#FCF9F2]/94 backdrop-blur-md text-[#241912] border-b border-[#5D3D21]/14">
+        <header className="sticky top-0 z-40 bg-[#F6F8F7]/92 backdrop-blur-md text-[#182D24] border-b border-[#182D24]/10">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-3">
             <a
               href="/"
@@ -225,10 +248,10 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="flex items-center gap-2 text-2xl text-[#241912] shrink-0"
+              className="flex items-center gap-2 text-2xl text-[#182D24] shrink-0"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              <span className="inline-flex items-center justify-center size-8 rounded-full border border-[#241912]/80 bg-[#FBF2E3] shadow-[0_1.5px_0_#241912] transition-transform duration-200 hover:-rotate-6">
+              <span className="inline-flex items-center justify-center size-8 rounded-full border border-[#182D24] bg-[#EAF2EE] shadow-[0_1.5px_0_#182D24] transition-transform duration-200 hover:-rotate-6">
                 <img src="/favicon.svg" alt="" width={18} height={18} className="size-4.5" />
               </span>
               <span>Bobamama</span>
@@ -237,42 +260,42 @@ export function AppShell({ onNavigate }: { onNavigate: (path: string) => void })
             <Tabs
               value={tab}
               onValueChange={(v) => switchTab(v as AppTab)}
-              className="order-3 md:order-2 w-full md:w-auto overflow-x-auto md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden font-sans"
+              className="order-3 md:order-2 w-full md:w-auto overflow-visible font-sans"
             >
-              <TabsList className="bg-transparent p-0 gap-1.5 h-auto">
-                <TabsTrigger value="hub" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
+              <TabsList className="bg-transparent p-0 gap-1.5 h-auto! group-data-[orientation=horizontal]/tabs:h-auto flex-wrap justify-start w-full md:w-auto md:flex-nowrap">
+                <TabsTrigger value="hub" className="nav-pill-3d flex-none rounded-full px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-sm font-medium data-[state=active]:bg-[#182D24] data-[state=active]:text-[#F6F8F7]! data-[state=active]:border-[#182D24] data-[state=active]:shadow-[0_2.5px_0_#2D7352]">
                   Shop Hub
                 </TabsTrigger>
-                <TabsTrigger value="placement" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
+                <TabsTrigger value="placement" className="nav-pill-3d flex-none rounded-full px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-sm font-medium data-[state=active]:bg-[#182D24] data-[state=active]:text-[#F6F8F7]! data-[state=active]:border-[#182D24] data-[state=active]:shadow-[0_2.5px_0_#2D7352]">
                   Placement
                 </TabsTrigger>
-                <TabsTrigger value="chapters" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
+                <TabsTrigger value="chapters" className="nav-pill-3d flex-none rounded-full px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-sm font-medium data-[state=active]:bg-[#182D24] data-[state=active]:text-[#F6F8F7]! data-[state=active]:border-[#182D24] data-[state=active]:shadow-[0_2.5px_0_#2D7352]">
                   Chapters
                 </TabsTrigger>
-                <TabsTrigger value="review" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
+                <TabsTrigger value="review" className="nav-pill-3d flex-none rounded-full px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-sm font-medium data-[state=active]:bg-[#182D24] data-[state=active]:text-[#F6F8F7]! data-[state=active]:border-[#182D24] data-[state=active]:shadow-[0_2.5px_0_#2D7352]">
                   Review
                 </TabsTrigger>
-                <TabsTrigger value="lab" className="nav-pill-3d rounded-full px-3.5 py-1.5 text-sm font-medium data-[state=active]:bg-[#241912] data-[state=active]:text-[#FCF9F2] data-[state=active]:border-[#241912] data-[state=active]:shadow-[0_2.5px_0_#986524]">
+                <TabsTrigger value="lab" className="nav-pill-3d flex-none rounded-full px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-sm font-medium data-[state=active]:bg-[#182D24] data-[state=active]:text-[#F6F8F7]! data-[state=active]:border-[#182D24] data-[state=active]:shadow-[0_2.5px_0_#2D7352]">
                   Sandhi Lab
                 </TabsTrigger>
               </TabsList>
             </Tabs>
 
             <div className="ml-auto order-2 md:order-3 flex items-center gap-2">
-              <Badge className="hidden lg:inline-flex rounded-full bg-[#FBF2E3] text-[#5C3719] border-[#5D3D21]/25 font-medium">
-                {state.placementResult ? `${state.placementResult.tierId} · ${state.placementResult.label}` : 'New Regular'}
+              <Badge className="hidden lg:inline-flex rounded-full bg-[#EAF2EE] text-[#2D7352] border border-[#2D7352]/25 font-sans text-xs font-medium">
+                {state.placementResult ? `${state.placementResult.tierId} (${state.placementResult.label})` : 'New regular'}
               </Badge>
-              <Badge variant="secondary" className="rounded-full bg-[#FBF2E3] text-[#241912] border border-[#5D3D21]/25 font-mono px-3 py-1 gap-1.5">
+              <Badge variant="secondary" className="rounded-full bg-[#EAF2EE] text-[#182D24] border border-[#182D24]/20 font-mono tabular-nums px-3 py-1 gap-1.5">
                 <span
                   aria-hidden="true"
                   className="size-2.5 rounded-full inline-block"
-                  style={{ background: 'radial-gradient(circle at 32% 30%, #D99156 0 24%, #3B2616 32%)' }}
+                  style={{ background: 'radial-gradient(circle at 32% 30%, #C87228 0 24%, #182D24 32%)' }}
                 />
                 {state.pearls}
               </Badge>
               <button
                 type="button"
-                className="btn-stamp inline-flex items-center justify-center rounded-full size-8 cursor-pointer"
+                className="btn-stamp inline-flex items-center justify-center rounded-full size-8 text-[#182D24] cursor-pointer"
                 aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
                 onClick={toggleMute}
               >

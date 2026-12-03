@@ -56,10 +56,10 @@ export function App() {
         offset={72}
         toastOptions={{
           style: {
-            background: '#FBF2E3',
-            color: '#241912',
-            border: '1.5px solid #241912',
-            boxShadow: '0 3px 0 #986524',
+            background: '#FFFFFF',
+            color: '#182D24',
+            border: '1.5px solid #182D24',
+            boxShadow: '0 3px 0 #2D7352',
             borderRadius: '999px',
             padding: '10px 18px',
             fontFamily: 'var(--font-sans)',

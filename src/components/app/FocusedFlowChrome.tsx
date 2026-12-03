@@ -26,7 +26,7 @@ export function FocusedTopBar({
 }: FocusedTopBarProps) {
   const clamped = Math.max(0, Math.min(100, Math.round(progress)));
   return (
-    <header className="sticky top-0 z-40 bg-[#FCF9F2]/94 backdrop-blur-md border-b border-[#5D3D21]/14">
+    <header className="sticky top-0 z-40 bg-[#F6F8F7]/94 backdrop-blur-md border-b border-[#182D24]/10">
       <div className="mx-auto max-w-[920px] px-5 sm:px-6 h-14 flex items-center gap-3 sm:gap-4 font-sans">
         <button
           type="button"
@@ -43,19 +43,19 @@ export function FocusedTopBar({
             aria-valuenow={clamped}
             aria-valuemin={0}
             aria-valuemax={100}
-            className="h-2 flex-1 rounded-full bg-[#5D3D21]/14 overflow-hidden"
+            className="h-2 flex-1 rounded-full bg-[#182D24]/12 overflow-hidden"
           >
             <div
               className="h-full rounded-full transition-[width] duration-300 ease-out"
               style={{
                 width: `${clamped}%`,
                 minWidth: clamped > 0 ? '8px' : '0px',
-                backgroundColor: 'var(--scene-accent, #D99156)',
+                backgroundColor: 'var(--scene-accent, #2D7352)',
               }}
             />
           </div>
           {stepText && (
-            <span className="font-mono text-xs tabular-nums text-[#6E5643] shrink-0">{stepText}</span>
+            <span className="font-mono text-xs tabular-nums text-[#4E665B] shrink-0">{stepText}</span>
           )}
         </div>
 
@@ -63,19 +63,19 @@ export function FocusedTopBar({
 
         <div className="flex items-center gap-2 shrink-0">
           <span
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#FBF2E3] text-[#241912] border border-[#5D3D21]/25 font-mono text-xs tabular-nums px-2.5 py-1"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF2EE] text-[#182D24] border border-[#182D24]/20 font-mono text-xs tabular-nums px-2.5 py-1"
             title="Pearls earned"
           >
             <span
               aria-hidden="true"
               className="size-2 rounded-full inline-block"
-              style={{ background: 'radial-gradient(circle at 32% 30%, #D99156 0 24%, #3B2616 32%)' }}
+              style={{ background: 'radial-gradient(circle at 32% 30%, #C87228 0 24%, #182D24 32%)' }}
             />
             {pearls}
           </span>
           <button
             type="button"
-            className="btn-stamp inline-flex items-center justify-center rounded-full size-8 cursor-pointer"
+            className="btn-stamp inline-flex items-center justify-center rounded-full size-8 text-[#182D24] cursor-pointer"
             aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
             onClick={onToggleMute}
           >
@@ -115,10 +115,10 @@ export function FocusedActionFooter({
       className={cn(
         'sticky bottom-0 z-30 border-t transition-colors duration-200 backdrop-blur-md',
         tone === 'ok'
-          ? 'bg-[#FBF2E3]/96 border-[#986524]/35'
+          ? 'bg-[#EAF2EE]/96 border-[#2D7352]/35'
           : tone === 'warn'
-            ? 'bg-[#FAF0EE]/96 border-[#8E443D]/35'
-            : 'bg-[#FCF9F2]/94 border-[#5D3D21]/14'
+            ? 'bg-[#F6F8F7]/96 border-[#A63D33]/40'
+            : 'bg-[#F6F8F7]/94 border-[#182D24]/12'
       )}
     >
       <div className="mx-auto max-w-[920px] px-5 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -133,15 +133,15 @@ export function FocusedActionFooter({
               <p
                 className={cn(
                   'font-serif text-base font-medium leading-snug',
-                  tone === 'warn' ? 'text-[#8E443D]' : 'text-[#241912]'
+                  tone === 'warn' ? 'text-[#6B211A]' : 'text-[#182D24]'
                 )}
               >
                 {title}
               </p>
-              {body && <p className="font-serif text-sm text-[#6E5643] leading-snug mt-0.5">{body}</p>}
+              {body && <p className="font-serif text-sm text-[#4E665B] leading-snug mt-0.5">{body}</p>}
             </>
           ) : (
-            <p className="font-serif italic text-sm text-[#6E5643]">
+            <p className="font-serif text-sm text-[#4E665B]">
               Take your time. Grandma hears what you mean.
             </p>
           )}
@@ -229,15 +229,26 @@ export function CompanionPostcard({
               : '-rotate-[1.2deg] hover:rotate-0'
         )}
       >
-        <div className="relative aspect-[2/3] overflow-hidden bg-[#FBF2E3] outline outline-1 outline-[#241912]/10">
-          <img src={cardSrc} alt={info.alt} className="w-full h-full object-contain object-bottom px-2 pt-4" />
+        <div className="tile-stage relative aspect-[2/3] overflow-hidden outline outline-1 outline-[#182D24]/12 flex flex-col justify-end">
+          <img
+            src={cardSrc}
+            alt={info.alt}
+            className="min-h-0 flex-1 w-full object-contain object-bottom px-2 pt-3 select-none"
+          />
+          <div
+            className="h-2.5 w-full bg-[#C87228]/25 border-t border-[#182D24]/20 shrink-0"
+            aria-hidden="true"
+          />
         </div>
-        <div className="text-center border-t border-dashed border-[#5D3D21]/25 pt-2">
-          <p className="text-xl leading-tight text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>
+        <div className="text-center border-t border-[#182D24]/12 pt-2 flex flex-col items-center gap-0.5">
+          <p className="text-xl leading-tight text-[#182D24]" style={{ fontFamily: 'var(--font-display)' }}>
             {info.name}
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6E5643] mt-0.5">
-            {info.role} · {statusLabel}
+          <p className="font-sans text-xs text-[#4E665B]">
+            {info.role}
+          </p>
+          <p className="font-sans text-xs font-medium text-[#2D7352]">
+            {statusLabel}
           </p>
         </div>
       </div>
@@ -278,32 +289,32 @@ export function SessionCompleteCard({
     <div className="animate-paper-settle mx-auto max-w-xl py-8 sm:py-12 flex flex-col items-center text-center gap-7">
       <div className="flex flex-col items-center gap-2.5">
         <p
-          className="font-mono text-[11px] uppercase tracking-[0.2em]"
-          style={{ color: 'var(--scene-accent, #986524)' }}
+          className="font-sans text-xs font-semibold"
+          style={{ color: 'var(--scene-text-accent, #2D7352)' }}
         >
           {eyebrow}
         </p>
-        <h1 className="text-4xl sm:text-5xl text-[#241912]">{title}</h1>
-        <p className="font-serif text-lg text-[#6E5643] leading-relaxed max-w-[40ch]">{subtitle}</p>
+        <h1 className="text-4xl sm:text-5xl text-[#182D24]">{title}</h1>
+        <p className="font-serif text-lg text-[#4E665B] leading-relaxed max-w-[40ch]">{subtitle}</p>
       </div>
 
-      {/* Duolingo-inspired dual metric stamp cards */}
+      {/* Dual metric stamp cards */}
       <div className="grid grid-cols-2 gap-4 w-full max-w-md">
         <div className="paper-frame p-5 flex flex-col items-center gap-1 -rotate-[0.8deg]">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6E5643]">
+          <span className="font-sans text-xs font-medium text-[#4E665B]">
             {leftMetricLabel}
           </span>
-          <span className="text-4xl text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>
+          <span className="text-4xl text-[#182D24] tabular-nums" style={{ fontFamily: 'var(--font-display)' }}>
             {leftMetricValue}
           </span>
         </div>
         <div className="paper-frame p-5 flex flex-col items-center gap-1 rotate-[0.8deg]">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6E5643]">
+          <span className="font-sans text-xs font-medium text-[#4E665B]">
             {rightMetricLabel}
           </span>
           <span
-            className="text-4xl"
-            style={{ fontFamily: 'var(--font-display)', color: 'var(--scene-accent-deep, #5D3D21)' }}
+            className="text-4xl tabular-nums"
+            style={{ fontFamily: 'var(--font-display)', color: 'var(--scene-accent-deep, #182D24)' }}
           >
             {rightMetricValue}
           </span>
@@ -311,7 +322,7 @@ export function SessionCompleteCard({
       </div>
 
       {extraNote && (
-        <p className="font-serif italic text-sm text-[#6E5643] max-w-[42ch]">{extraNote}</p>
+        <p className="font-sans text-sm text-[#4E665B] max-w-[42ch]">{extraNote}</p>
       )}
 
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2 font-sans">

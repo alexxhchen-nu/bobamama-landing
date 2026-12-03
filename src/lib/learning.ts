@@ -68,7 +68,7 @@ export const CHAPTER_META: Record<
 > = {
   ch1: {
     id: 'ch1',
-    shortLabel: 'Ch 1 · Bobamama',
+    shortLabel: 'Ch 1: Bobamama',
     subtitle:
       'Sit at the counter, tap any syllable to see how its tone shifts in real speech, and answer grandma on your turn.',
     checklistTitle: 'Chapter 1 Checklist',
@@ -81,7 +81,7 @@ export const CHAPTER_META: Record<
   },
   ch2: {
     id: 'ch2',
-    shortLabel: 'Ch 2 · Auntie Lin',
+    shortLabel: 'Ch 2: Auntie Lin',
     subtitle:
       "Pull up a stool at Auntie Lin's snack lane, listen for 7→3, 5→7, and crisp checked-tone shifts, and order like a local.",
     checklistTitle: 'Chapter 2 Checklist',
@@ -98,7 +98,7 @@ export const CHAPTER_META: Record<
   },
   ch3: {
     id: 'ch3',
-    shortLabel: 'Ch 3 · Uncle Chen',
+    shortLabel: 'Ch 3: Uncle Chen',
     subtitle:
       "Ride along with Uncle Chen's morning scooter run — combine all 7 tones, checked-tone sandhi, and neutral-tone endings in natural alley banter.",
     checklistTitle: 'Chapter 3 Checklist',
@@ -116,13 +116,13 @@ export const CHAPTER_META: Record<
 };
 
 export const TONE_PITCH_PATHS: Record<number, { d: string; label: string; desc: string }> = {
-  1: { d: 'M 24 22 L 216 22', label: 'Tone 1 · High level (55)', desc: 'High & steady — like a calm hum' },
-  2: { d: 'M 24 20 Q 120 34 216 74', label: 'Tone 2 · High falling (51)', desc: 'Starts high, drops decisively' },
-  3: { d: 'M 24 68 L 216 76', label: 'Tone 3 · Low falling (21)', desc: 'Low & relaxed, settles down' },
-  4: { d: 'M 24 54 L 144 54', label: 'Tone 4 · Mid checked (32)', desc: 'Short, crisp mid stop (-p/-t/-k/-h)' },
-  5: { d: 'M 24 66 Q 120 56 216 20', label: 'Tone 5 · Rising (24)', desc: 'Rises warmly like a question' },
-  7: { d: 'M 24 46 L 216 46', label: 'Tone 7 · Mid level (33)', desc: 'Comfortable middle level' },
-  8: { d: 'M 24 26 L 144 26', label: 'Tone 8 · High checked (54)', desc: 'Short, crisp high stop (-p/-t/-k/-h)' },
+  1: { d: 'M 24 22 L 216 22', label: 'Tone 1: High level (55)', desc: 'High & steady — like a calm hum' },
+  2: { d: 'M 24 20 Q 120 34 216 74', label: 'Tone 2: High falling (51)', desc: 'Starts high, drops decisively' },
+  3: { d: 'M 24 68 L 216 76', label: 'Tone 3: Low falling (21)', desc: 'Low & relaxed, settles down' },
+  4: { d: 'M 24 54 L 144 54', label: 'Tone 4: Mid checked (32)', desc: 'Short, crisp mid stop (-p/-t/-k/-h)' },
+  5: { d: 'M 24 66 Q 120 56 216 20', label: 'Tone 5: Rising (24)', desc: 'Rises warmly like a question' },
+  7: { d: 'M 24 46 L 216 46', label: 'Tone 7: Mid level (33)', desc: 'Comfortable middle level' },
+  8: { d: 'M 24 26 L 144 26', label: 'Tone 8: High checked (54)', desc: 'Short, crisp high stop (-p/-t/-k/-h)' },
 };
 
 export function getChapterDataset(id: ChapterId) {
