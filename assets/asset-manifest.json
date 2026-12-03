@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-02T19:46:00Z",
+  "generatedAt": "2026-12-02T19:52:00Z",
   "paletteTokens": {
     "milk": "#FFF8F0",
     "foam": "#FFFCF7",
@@ -313,7 +313,7 @@
         "doc_art_bible",
         "ui_avatar_frame"
       ],
-      "notes": "[Wave 1] Interim crop of the v0.3 shop-stage art (assets/bobamama-characters.jpg). Replace with a dedicated avatar render."
+      "notes": "[Wave 1] Dedicated 512x512 portrait generated via APIMart (gpt-image-2.6-sunburst, 1k, 1:1, task_01M8WSHWVGYK6GMTNGZBY81EDC, runId 2026-12-02-05 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "avatar_aming_2x",
@@ -335,6 +335,48 @@
         "ui_avatar_frame"
       ],
       "notes": "[Wave 1] Generated via APIMart (gpt-image-2.6-sunburst, 1k, 1:1, task_01M8WS7GHMQTZ7BXCH15P47868, runId 2026-12-02-04 in docs/assets/GENERATION-LOG.md) and downscaled to 512x512 WebP."
+    },
+    {
+      "id": "avatar_auntie_2x",
+      "featureId": "A-04",
+      "track": "landing",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "avatar",
+      "files": [
+        {
+          "path": "assets/avatars/auntie-lin-2x.webp",
+          "format": "webp",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "dependencies": [
+        "doc_art_bible",
+        "ui_avatar_frame"
+      ],
+      "notes": "[Wave 1] Dedicated 512x512 unlocked Auntie Lin avatar generated via APIMart (gpt-image-2.6-sunburst, 1k, 1:1, task_01M8WSHXT10RVB9RJT644M5Z3T, runId 2026-12-02-06 in docs/assets/GENERATION-LOG.md)."
+    },
+    {
+      "id": "avatar_uncle_2x",
+      "featureId": "A-04",
+      "track": "landing",
+      "tier": 2,
+      "status": "interim_prototype",
+      "category": "avatar",
+      "files": [
+        {
+          "path": "assets/avatars/uncle-chen-2x.webp",
+          "format": "webp",
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "dependencies": [
+        "doc_art_bible",
+        "ui_avatar_frame"
+      ],
+      "notes": "[Wave 1] Dedicated 512x512 unlocked Uncle Chen avatar generated via APIMart (gpt-image-2.6-sunburst, 1k, 1:1, task_01M8WSHYVP0X1SAAJ58P7V0F7K, runId 2026-12-02-07 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "pwa_manifest",

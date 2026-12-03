@@ -1,18 +1,18 @@
 # Bobamama 资产清单与更新进度表
 
-> 由 `assets/asset-manifest.json`（139 项）与 `docs/assets/GENERATION-LOG.md`（10 条溯源记录）自动生成。更新命令：`python scripts/build-asset-library.py`。
+> 由 `assets/asset-manifest.json`（141 项）与 `docs/assets/GENERATION-LOG.md`（13 条溯源记录）自动生成。更新命令：`python scripts/build-asset-library.py`。
 
 ## 总览
 
 | 波次 | 磁盘已有 | 总数 |
 |---|---:|---:|
-| 第一波 · 着陆页与角色卡片 | 11 | 13 |
+| 第一波 · 着陆页与角色卡片 | 13 | 15 |
 | 第二波 · 章节场景与情绪立绘 | 0 | 14 |
 | 第三波 · 台语真人语音 | 0 | 67 |
 | 已延后 · 旧版五层视差店面 | 0 | 7 |
 | 已完成 · 正式与矢量资产 | 40 | 40 |
 
-## 第一波 · 着陆页与角色卡片（13 项）
+## 第一波 · 着陆页与角色卡片（15 项）
 
 | 完成 | 资产 ID | 状态 | 分类 | 尺寸 | 文件路径 | 溯源记录 / 模型 |
 |---|---|---|---|---|---|---|
@@ -21,8 +21,10 @@
 | [ ] | `landing_og_image` | 过渡原型 | 分享图 OG | 1200x630 | `assets/og-bobamama.jpg` | - |
 | [ ] | `landing_shop_stage_1x_placeholder` | 1x 占位 | 场景/竖卡 | 1280x720 | `assets/bobamama-characters.jpg` | `2026-12-01-01`（GPT Image 2 Ext (gpt-image-2-ext)） |
 | [ ] | `landing_shop_stage_2x_master` | 待制作 | 场景/竖卡 | 2560x1440 | `assets/bobamama-characters-2x.webp` | - |
-| [ ] | `avatar_bobamama_2x` | 过渡原型 | 头像 | 512x512 | `assets/avatars/bobamama-2x.webp` | - |
+| [ ] | `avatar_bobamama_2x` | 过渡原型 | 头像 | 512x512 | `assets/avatars/bobamama-2x.webp` | `2026-12-02-05`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
 | [ ] | `avatar_aming_2x` | 过渡原型 | 头像 | 512x512 | `assets/avatars/aming-2x.webp` | `2026-12-02-04`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
+| [ ] | `avatar_auntie_2x` | 过渡原型 | 头像 | 512x512 | `assets/avatars/auntie-lin-2x.webp` | `2026-12-02-06`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
+| [ ] | `avatar_uncle_2x` | 过渡原型 | 头像 | 512x512 | `assets/avatars/uncle-chen-2x.webp` | `2026-12-02-07`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
 | [ ] | `card_bobamama` | 过渡原型 | 场景/竖卡 | 480x720 | `assets/cards/card_bobamama.webp` | `2026-12-01-04`（GPT Image 2 Ext (gpt-image-2-ext)） |
 | [ ] | `card_auntie` | 过渡原型 | 场景/竖卡 | 480x720 | `assets/cards/card_auntie.webp` | `2026-12-01-05`（GPT Image 2 Ext (gpt-image-2-ext)） |
 | [ ] | `card_uncle` | 过渡原型 | 场景/竖卡 | 480x720 | `assets/cards/card_uncle.webp` | `2026-12-01-06`（GPT Image 2 Ext (gpt-image-2-ext)） |

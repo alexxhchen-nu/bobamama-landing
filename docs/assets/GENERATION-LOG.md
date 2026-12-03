@@ -304,6 +304,114 @@ Copy this block for every new generation run (including rejected takes if they i
   outputFiles:
     - assets/avatars/aming-2x.webp
   notes: Generated directly via APIMart API using compose-prompt.py v2 (bobamama_avatar profile, character_only ref_mode). 100% consistent with card_aming.webp face, hair, headphones, cream overshirt, sage tee, and satchel strap; clean circular-safe framing.
+
+- runId: 2026-12-02-05
+  assetId: avatar_bobamama_2x
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8WSHWVGYK6GMTNGZBY81EDC
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: auto
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.04075
+    actualTimeSec: 28
+  referenceImages:
+    - assets/cards/card_bobamama.webp
+  prompt: |
+    Preserve the exact character face, hair, and outfit design from the reference image, while freely creating the new pose, framing, and background described below.
+    Classic 1990s-2010s Japanese theatrical hand-drawn animated film still (Studio Ghibli cel-animation aesthetic), organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shaded character layer seamlessly composited over a lush hand-painted Nicker gouache background with visible painterly brushwork, dappled morning leaf shadows, and subtle 35mm theatrical film warmth. Vivid cerulean blue sky (#2E8BC0), billowing porcelain-white cumulus clouds (#F5F8FA), sunlit viridian foliage (#4D9E4A), matte celadon-green tiles, natural linen cream (#F4EFE2), fresh Taipei morning daylight.
+    Format & Layout: 1:1 square centered head-and-shoulders portrait with generous breathing room around the head for circular avatar cropping.
+    Subject: Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse.
+    Expression & Pose: Warm gentle smile with kind crinkled eyes, looking directly into the camera welcoming the viewer.
+    Background & World: Soft sunlit matte celadon-green bokeh and airy porcelain-white morning light with dappled green leaf highlights, clean unobstructed background.
+    Constraints: ZERO yellow sepia tint, ZERO muddy amber glow, ZERO 3D render, strictly ZERO text, ZERO letters, ZERO Chinese characters, ZERO watermarks.
+  postProcessing: Downscaled from 1024x1024 PNG master via Pillow LANCZOS to exact 512x512 WebP (quality=90, method=6, 64.9 KB)
+  outputFiles:
+    - assets/avatars/bobamama-2x.webp
+  notes: Dedicated 1:1 Grandma Bobamama avatar generated via APIMart API using compose-prompt.py v2 (bobamama_avatar profile, character_only ref_mode). Unified sunlit celadon bokeh + cerulean sky matching aming-2x.webp.
+
+- runId: 2026-12-02-06
+  assetId: avatar_auntie_2x
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8WSHXT10RVB9RJT644M5Z3T
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: auto
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.040714
+    actualTimeSec: 29
+  referenceImages:
+    - assets/cards/card_auntie.webp
+  prompt: |
+    Preserve the exact character face, hair, and outfit design from the reference image, while freely creating the new pose, framing, and background described below.
+    Classic 1990s-2010s Japanese theatrical hand-drawn animated film still (Studio Ghibli cel-animation aesthetic), organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shaded character layer seamlessly composited over a lush hand-painted Nicker gouache background with visible painterly brushwork, dappled morning leaf shadows, and subtle 35mm theatrical film warmth. Vivid cerulean blue sky (#2E8BC0), billowing porcelain-white cumulus clouds (#F5F8FA), sunlit viridian foliage (#4D9E4A), matte celadon-green tiles, natural linen cream (#F4EFE2), fresh Taipei morning daylight.
+    Format & Layout: 1:1 square centered head-and-shoulders portrait with generous breathing room around the head for circular avatar cropping.
+    Subject: Auntie Lin, cheerful friendly middle-aged Taiwanese auntie with neat wavy dark-brown shoulder-length hair pinned slightly back, wearing a soft sage-green linen apron over a crisp cream cotton short-sleeve blouse.
+    Expression & Pose: Warm gentle smile with kind crinkled eyes, looking directly into the camera welcoming the viewer.
+    Background & World: Soft sunlit matte celadon-green bokeh and airy porcelain-white morning light with dappled green leaf highlights, clean unobstructed background.
+    Constraints: ZERO yellow sepia tint, ZERO muddy amber glow, ZERO 3D render, strictly ZERO text, ZERO letters, ZERO Chinese characters, ZERO watermarks.
+  postProcessing: Downscaled from 1024x1024 PNG master via Pillow LANCZOS to exact 512x512 WebP (quality=90, method=6, 59.9 KB)
+  outputFiles:
+    - assets/avatars/auntie-lin-2x.webp
+  notes: Dedicated 1:1 Auntie Lin avatar generated via APIMart API using compose-prompt.py v2 (bobamama_avatar profile, character_only ref_mode). Unified sunlit celadon bokeh + cerulean sky matching aming-2x.webp.
+
+- runId: 2026-12-02-07
+  assetId: avatar_uncle_2x
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8WSHYVP0X1SAAJ58P7V0F7K
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: auto
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.040734
+    actualTimeSec: 27
+  referenceImages:
+    - assets/cards/card_uncle.webp
+  prompt: |
+    Preserve the exact character face, hair, and outfit design from the reference image, while freely creating the new pose, framing, and background described below.
+    Classic 1990s-2010s Japanese theatrical hand-drawn animated film still (Studio Ghibli cel-animation aesthetic), organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shaded character layer seamlessly composited over a lush hand-painted Nicker gouache background with visible painterly brushwork, dappled morning leaf shadows, and subtle 35mm theatrical film warmth. Vivid cerulean blue sky (#2E8BC0), billowing porcelain-white cumulus clouds (#F5F8FA), sunlit viridian foliage (#4D9E4A), matte celadon-green tiles, natural linen cream (#F4EFE2), fresh Taipei morning daylight.
+    Format & Layout: 1:1 square centered head-and-shoulders portrait with generous breathing room around the head for circular avatar cropping.
+    Subject: Uncle Chen, warm-hearted cheerful Taiwanese uncle in his late 40s wearing a neat open-face cream-and-sage scooter helmet with the clear visor pushed up, dressed in a crisp light olive-sage casual utility jacket over a white cotton tee.
+    Expression & Pose: Bright friendly shy-cheerful smile with lively eyes, leaning forward eagerly toward the viewer.
+    Background & World: Soft sunlit matte celadon-green bokeh and airy porcelain-white morning light with dappled green leaf highlights, clean unobstructed background.
+    Constraints: ZERO yellow sepia tint, ZERO muddy amber glow, ZERO 3D render, strictly ZERO text, ZERO letters, ZERO Chinese characters, ZERO watermarks.
+  postProcessing: Downscaled from 1024x1024 PNG master via Pillow LANCZOS to exact 512x512 WebP (quality=90, method=6, 63.0 KB)
+  outputFiles:
+    - assets/avatars/uncle-chen-2x.webp
+  notes: Dedicated 1:1 Uncle Chen avatar generated via APIMart API using compose-prompt.py v2 (bobamama_avatar profile, character_only ref_mode). Unified sunlit celadon bokeh + cerulean sky matching aming-2x.webp.
 ```
 
 ---
