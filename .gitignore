@@ -27,3 +27,6 @@ tmp/
 /screenshot*.png
 /Screenshot*.png
 .ipynb_checkpoints/
+
+# Private local inspiration and backup notes (never commit or publish)
+docs/private/
