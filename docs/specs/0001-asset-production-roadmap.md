@@ -129,10 +129,21 @@ Not rendered by the current React `ShopHubView.tsx`. IDs remain in `assets/asset
 ### Visual production SOP (5-step workflow with Fast Path)
 
 1. **Optional reverse prompting (`nuyoah-image-reverse-prompt`) — SKIP when style is already locked**: Only run reverse prompting when introducing a brand-new visual style, unknown reference image, or uncalibrated scene. When using the already-locked Section 0 Nicker gouache style anchor and existing characters (`grandma`, `aming`, `auntie`, `driver`, `shop_cat`), skip Step 1 directly and start at Step 2.
-2. **Modular 6-slot prompt assembly**: Run `python scripts/compose-prompt.py` backed by `docs/assets/prompt-blocks.json` to keep style, frame, and character identity locked while swapping only one variable slot (expression, prop, or background) at a time.
-3. **Generate on APIMart**: Default to `gpt-image-2.6-sunburst` (or `gpt-image-2-ext`), `1k`, `quality=medium`, `planningStrength=high`, `moderationLevel=low`, `outputFormat=png`, `background=auto` (or `transparent` for cutouts), attaching the character's canonical card as reference image.
-4. **Upscale and export**: For 16:9 widescreen banners, upscale 1k masters to `2880x1620` via Real-ESRGAN and run `scripts/build-responsive-images.py` to emit responsive WebP/AVIF/JPG + `src/lib/image-manifest.json`; for 2:3 cards (`480x720`) and 1:1 avatars (`512x512`), downscale via Pillow LANCZOS to WebP.
-5. **Log provenance and verify CI**: Record exact parameters and verbatim prompt in `docs/assets/GENERATION-LOG.md`, update status in `assets/asset-manifest.json`, and verify `python scripts/validate-assets.py` and `node --test tests/unit` pass.
+2. **Modular 12-slot prompt assembly**: Run `python scripts/compose-prompt.py` backed by `docs/assets/prompt-blocks.json` to keep style, frame, and character identity locked while swapping only one variable slot (expression, prop, or background) at a time.
+3. **Generate on APIMart**: Default to `gpt-image-2.6-sunburst` (or `gpt-image-2-ext`), `1k`, `quality=medium`, `planningStrength=high`, `moderationLevel=low`, `outputFormat=png`, `background=auto` (or `transparent` for native RGBA cutouts). For same-character variations, attach the character's canonical card as reference image; for brand-new characters, generate text-only (`ref_mode=none`, zero reference image) to prevent pose/face/glasses bleed.
+4. **Local background removal (`rembg` + `birefnet-general`) & export**: To convert existing opaque cards or scenes into clean transparent RGBA cutouts at $0 cost, run `python scripts/remove-bg.py <input> --out-dir <dir>` (uses local MIT-licensed `birefnet-general` ONNX model; do NOT use `isnet-anime` on painted gouache backgrounds because it drops foreground props or leaves background slivers). For 16:9 widescreen banners, upscale 1k masters to `2880x1620` via Real-ESRGAN and run `scripts/build-responsive-images.py` to emit responsive WebP/AVIF/JPG + `src/lib/image-manifest.json`; for 2:3 cards (`480x720`), 1:1 avatars (`512x512`), and 1:1 sprites (`768x768`), downscale via Pillow LANCZOS to WebP + PNG.
+5. **Log provenance, refresh checklists, and verify CI**: Record exact parameters, cost, task ID, and verbatim prompt (or local tool settings) in `docs/assets/GENERATION-LOG.md`, update `assets/asset-manifest.json`, refresh `docs/assets/ASSET-CHECKLIST.md` & `docs/assets/asset-checklist.csv` via `python scripts/build-asset-library.py`, and verify `python scripts/validate-assets.py` and `node --test tests/unit` pass.
+
+### Visual Asset Toolchain Reference (Always Check & Reuse)
+
+| Tool / Script | Purpose | Provider / License | Typical Command |
+|---|---|---|---|
+| `scripts/compose-prompt.py` + `docs/assets/prompt-blocks.json` | 12-slot modular prompt composer (cards, scenes, avatars, transparent cutouts) | Local repo (MIT) | `python scripts/compose-prompt.py --profile character_cutout --slot subject=grandpa_te` |
+| APIMart Image API (`gpt-image-2.6-sunburst`) | Primary 1k image generation & native RGBA transparent cutouts (~$0.036/img) | APIMart API (`APIMART_API_KEY`) | `POST https://api.apimart.ai/v1/images/generations` (`background="transparent"` for cutouts) |
+| `scripts/remove-bg.py` (`rembg` + `birefnet-general`) | Local $0 SOTA background removal for 2D/anime illustrations & legacy cards | Local ONNX / MIT License | `python scripts/remove-bg.py assets/cards --out-dir assets/cards/cutouts` |
+| `scripts/build-responsive-images.py` | Generate responsive WebP/AVIF/JPG sets & `src/lib/image-manifest.json` | Local repo (Pillow) | `python scripts/build-responsive-images.py` |
+| `scripts/build-asset-library.py` | Sync `docs/assets/ASSET-CHECKLIST.md` & `asset-checklist.csv` with manifest + provenance log | Local repo | `python scripts/build-asset-library.py` |
+| `scripts/validate-assets.py` | CI gate: JSON Schema, 3-Tier honesty, dimensions, SVGs, cross-track learning IDs | Local repo (Pillow) | `python scripts/validate-assets.py` |
 
 ### Critical test scenarios
 

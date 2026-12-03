@@ -9,7 +9,7 @@ Bobamama: a static landing page plus a small learning app for Taiwanese Hokkien 
 - `app/`: learning app (`app/learning/data/*.json` curriculum, `app/learning/engine/*.mjs` pure ESM engines)
 - `assets/`: images, UI icons, avatars, SFX engine, `asset-manifest.json`
 - `docs/`: design, asset and learning specs (`docs/assets`, `docs/learning`, `docs/prd`)
-- `scripts/`: `validate-assets.py`, `run-e2e.mjs`
+- `scripts/`: `validate-assets.py`, `run-e2e.mjs`, `compose-prompt.py` (12-slot prompt composer), `remove-bg.py` (local $0 BiRefNet background removal via `rembg`), `build-asset-library.py` (syncs `ASSET-CHECKLIST.md`/`.csv`), `build-responsive-images.py`
 - `tests/unit`, `tests/e2e`: tests
 - `openspec/`: change specs. `PROJECT.md`: project history and interface contracts
 
@@ -18,6 +18,10 @@ Bobamama: a static landing page plus a small learning app for Taiwanese Hokkien 
 - Waitlist export: `npx wrangler kv key list --namespace-id <NAMESPACE_ID> --prefix "email:"`. Delete one: `npx wrangler kv key delete --namespace-id <NAMESPACE_ID> "email:<address>"`
 - Unit tests: `node --test tests/unit`
 - Asset check: `python scripts/validate-assets.py` (needs `pip install Pillow`)
+- Visual asset toolchain (see `docs/specs/0001-asset-production-roadmap.md` for full table):
+  - Prompt assembly: `python scripts/compose-prompt.py --profile character_cutout --slot subject=<id>`
+  - Local free SOTA background removal (BiRefNet, MIT): `python scripts/remove-bg.py <input_file_or_dir> --out-dir <out_dir>` (needs `pip install rembg onnxruntime Pillow`)
+  - Refresh asset checklists: `python scripts/build-asset-library.py`
 
 ## CI
 `.github/workflows/ci.yml` runs on pushes to `main` and on every PR: `node --test tests/unit` and `python scripts/validate-assets.py`. Both must pass. E2E tests are not in CI. E2E tests mock `/api/waitlist`; they never touch real KV.

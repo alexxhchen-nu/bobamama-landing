@@ -1014,3 +1014,21 @@ Body Pose: Waist-up three-quarter posture hunched slightly forward over a tall s
 Props & Details: Hugging a precarious tall vertical stack of 10 to 12 assorted paperback and hardcover books in muted vintage colors (cream, warm crimson, mustard yellow, cobalt blue, sage olive, tan) with clean blank spines and paper edges, strictly ZERO text, ZERO letters, and ZERO symbols on any book.
 Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
 ```
+
+### Run `2026-12-02-25`
+- assetId: `card_cutouts_batch` (`card_aming`, `card_auntie`, `card_bobamama`, `card_bobamama_encourage`, `card_bobamama_listen`, `card_bobamama_proud`, `card_bobamama_tease`, `card_uncle`)
+- targetPath: `assets/cards/cutouts/*_cutout.webp` (plus lossless `assets/cards/cutouts/*_cutout.png`, 8 pairs / 16 files total)
+- provider: `local-rembg` (`scripts/remove-bg.py`)
+- model: `birefnet-general` (BiRefNet-general-epoch_244.onnx, MIT License, free commercial use)
+- taskId: `local-batch-2026-12-02-25`
+- referenceImages: `assets/cards/*.webp` (all 8 existing 480x720 companion cards, untouched)
+- params: `model=birefnet-general, post_process_mask=True, webp_quality=90, output_format=png+webp`
+- costUsd: `0.0`
+- elapsedSec: `298.1` (includes one-time 106.1s download of 973MB ONNX model; ~20-34s per card locally thereafter)
+- outputSpec: `8x 480x720 RGBA cutouts (alpha 24.4%-54.7%, webp 42.7-63.4KB, png 277.4-461.9KB)`
+- verdict: `accepted`
+- notes: `Replaces earlier local isnet-anime trial (which dropped the boba cup in card_bobamama_proud and left background wall/counter slivers in encourage/listen/tease/aming). BiRefNet (birefnet-general) cleanly separated all 8 painted gouache cards with 0 background residue and 100% preserved foreground props (boba cups, douhua bowl, two-cup carrier). Added reusable CLI wrapper at scripts/remove-bg.py and registered in AGENTS.md and docs/specs/0001-asset-production-roadmap.md.`
+- prompt:
+```text
+python scripts/remove-bg.py assets/cards --out-dir assets/cards/cutouts --model birefnet-general
+```
