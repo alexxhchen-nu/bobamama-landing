@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Lock, MessageCircle } from 'lucide-react';
-import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { resolveCastAvatarSrc } from '@/lib/cast-avatars.mjs';
 import { cn } from '@/lib/utils';
 
@@ -232,37 +231,22 @@ export function ShopCastSection({ onPearl }: { onPearl?: () => void }) {
   }
 
   return (
-    <section id="shop" className="py-18 sm:py-24 px-5 sm:px-6 bg-[#F6F8F7] border-t border-[#182D24]/10">
-      <div className="mx-auto max-w-6xl flex flex-col gap-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 lg:gap-10 items-end">
-          <div className="max-w-[520px] flex flex-col gap-3">
-            <h2 className="text-4xl sm:text-5xl text-[#182D24] leading-[1.08]">
-              Meet the regulars on grandma&apos;s corner
-            </h2>
-            <p className="font-serif text-lg text-[#4E665B] leading-relaxed">
-              Pick anyone along the lane to bring them up to the counter. Tap Bobamama again to see her react as you practice.
-            </p>
-          </div>
-
-          <figure className="w-full">
-            <div className="paper-frame p-1.5 rounded-xl">
-              <div className="aspect-[16/9] overflow-hidden rounded-lg bg-[#EAF2EE]">
-                <ResponsivePicture
-                  assetId="bobamama-characters"
-                  alt="First-person view across the sunlit boba counter as Grandma Bobamama hands you a fresh glass of pearl milk tea while a tabby cat naps beside the window"
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </figure>
+    <section id="shop" className="pt-12 pb-16 sm:pt-14 sm:pb-20 px-5 sm:px-6 bg-[#F6F8F7] border-t border-[#182D24]/10">
+      <div className="mx-auto max-w-6xl flex flex-col gap-8 sm:gap-10">
+        <div className="mx-auto max-w-[580px] text-center flex flex-col items-center gap-3">
+          <h2 className="text-4xl sm:text-5xl text-[#182D24] leading-[1.06]">
+            Meet the regulars on grandma&apos;s corner
+          </h2>
+          <p className="font-serif text-lg text-[#4E665B] leading-relaxed">
+            Pick anyone along the lane to bring them up to the counter. Tap Bobamama again to see her react as you practice.
+          </p>
         </div>
 
         {/* Signature Move: Taipei Celadon-Tile Counter Stage */}
         <div className="tile-stage rounded-2xl border-[1.5px] border-[#182D24] shadow-[5px_6px_0_rgba(24,45,36,0.12)] overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] gap-6 md:gap-10 items-end px-6 sm:px-10 pt-8 sm:pt-10 pb-0">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)] gap-6 md:gap-10 items-stretch px-6 sm:px-10">
             {/* Active character standing directly on the counter ledge */}
-            <div className="relative flex items-end justify-center h-[280px] sm:h-[330px]">
+            <div className="relative flex items-end justify-center pt-6 sm:pt-8 h-[280px] sm:h-[324px]">
               {activeCardSrc && (
                 <img
                   key={activeCardSrc}
@@ -284,13 +268,13 @@ export function ShopCastSection({ onPearl }: { onPearl?: () => void }) {
               )}
             </div>
 
-            {/* Clean porcelain conversation card */}
-            <div className="pb-8 sm:pb-10 self-center">
+            {/* Clean porcelain conversation card, vertically centered inside the tile stage */}
+            <div className="flex items-center py-6 sm:py-8">
               <div
                 key={`${active.id}-${currentLine}`}
-                className="animate-paper-settle bg-[#FFFFFF] rounded-xl border-[1.5px] border-[#182D24] p-6 sm:p-7 shadow-[3px_4px_0_rgba(45,115,82,0.22)] flex flex-col gap-4"
+                className="w-full animate-paper-settle bg-[#FFFFFF] rounded-xl border-[1.5px] border-[#182D24] p-6 sm:p-7 shadow-[3px_4px_0_rgba(45,115,82,0.2)] flex flex-col gap-4"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div className="flex items-baseline gap-2.5">
                     <h3 className="text-3xl text-[#182D24] leading-none">{active.name}</h3>
                     <span className="font-sans text-sm text-[#4E665B]">{active.role}</span>

@@ -220,13 +220,14 @@ test("A-01..A-04: index.html and React landing components preserve OG/Twitter/ma
   }
 
   for (const snippet of [
-    'assetId="bobamama-characters"',
     "/assets/avatars/bobamama-2x.webp",
     "/assets/avatars/auntie-lin-locked.svg",
     "/assets/avatars/uncle-chen-locked.svg",
   ]) {
     assert.ok(shopCastTsx.includes(snippet), `ShopCastSection.tsx missing asset ref: ${snippet}`);
   }
+  const ourStoryTsx = readText("src/components/landing/OurStorySection.tsx");
+  assert.ok(ourStoryTsx.includes("'bobamama-characters'"), "OurStorySection.tsx missing bobamama-characters postcard");
   assert.ok(landingTsx.includes("Design prototype."), "LandingPage.tsx missing honest prototype footer");
 
   // Verify every active local asset ref in index.html exists on disk

@@ -92,14 +92,14 @@
       }
     },
     "character_cutout": {
-      "description": "1:1 transparent RGBA character cutout sprite (worldview-independent, drop onto any future background)",
+      "description": "1:1 transparent RGBA character cutout sprite (worldview-independent, unslop candid default)",
       "slots": {
-        "ref_mode": "character_only",
+        "ref_mode": "none",
         "style": "ghibli_cel_cutout",
         "layout": "cutout_1x1",
         "subject": "grandma",
-        "expression": "warm",
-        "constraints": "transparent_cutout"
+        "expression": "candid_work",
+        "constraints": "unslop_candid"
       },
       "params": {
         "aspectRatio": "1:1",
@@ -159,14 +159,14 @@
         "text": "A-Ming (阿明), an earnest, endearing young Taiwanese-American learner in his early 20s with classic 1990s college-boy charm: neat short jet-black cropped hair with soft natural bangs, thick expressive dark eyebrows, bright focused dark eyes, clean boyish features, and NO glasses. Wearing an oversized relaxed cream-and-olive-brown small gingham-checkered cotton button-up shirt with loose rolled sleeves."
       },
       "auntie": {
-        "label": "Auntie Lin",
-        "defaultRef": "assets/cards/card_auntie.webp",
-        "text": "Auntie Lin, cheerful friendly middle-aged Taiwanese auntie with neat wavy dark-brown shoulder-length hair pinned slightly back, wearing a soft sage-green linen apron over a crisp cream cotton short-sleeve blouse."
+        "label": "Auntie Lin (林阿姨)",
+        "defaultRef": "assets/sprites/spr_auntie_open.png",
+        "text": "Auntie Lin (林阿姨), an authentic, down-to-earth Taiwanese traditional douhua stall auntie in her early 50s from a 1990s Taipei neighborhood film: slightly wavy dark-brown hair tied loosely back with a simple dark clip and natural stray wisps by her ears, warm weathered everyday Taiwanese face, NO glasses. Wearing a faded indigo-blue small-checked cotton work apron over a comfortable washed cream-white short-sleeve cotton t-shirt (strictly NO sage green)."
       },
       "driver": {
-        "label": "Uncle Chen",
-        "defaultRef": "assets/cards/card_uncle.webp",
-        "text": "Uncle Chen, warm-hearted cheerful Taiwanese uncle in his late 40s wearing a neat open-face cream-and-sage scooter helmet with the clear visor pushed up, dressed in a crisp light olive-sage casual utility jacket over a white cotton tee."
+        "label": "Uncle Chen (陳叔)",
+        "defaultRef": "assets/sprites/spr_uncle_open.png",
+        "text": "Uncle Chen (陳叔), a seasoned, wry-humored Taiwanese neighborhood scooter-delivery uncle in his late 40s from a 1990s Taipei street film: sun-tanned weathered face with light friendly stubble and character lines, short salt-and-pepper hair peeking beneath a slightly scuffed matte-white and faded-terracotta vintage open-face Taipei scooter helmet with the clear visor flipped up, NO glasses. Wearing a faded slate-blue cotton polo shirt under a worn washed denim utility vest (strictly NO sage green)."
       },
       "shop_cat": {
         "label": "Shop Cat",
@@ -186,12 +186,12 @@
       "ahao": {
         "label": "Brother A-Hao (阿豪)",
         "defaultRef": "assets/sprites/spr_ahao_cheerful.png",
-        "text": "Brother A-Hao (阿豪), a charismatic, effortlessly cool 1990s Taiwanese young man in his early 20s inspired by retro 90s Taipei indie-cinema heartthrobs: slender sharp jawline, clean straight nose, calm expressive dark almond eyes, medium-long airy tousled dark-espresso layered hair with soft center-parted curtain bangs brushing past his ears and collar, tiny subtle silver earrings, and NO glasses. Wearing a slightly relaxed dark navy-blue vintage tailored blazer with brass buttons and a small clean geometric crest (no letters), over a crisp white collared shirt with a loosely knotted navy-and-slate diagonal striped necktie."
+        "text": "Brother A-Hao (阿豪), an authentic laid-back 1990s Taiwanese university student in his early 20s from a nostalgic Taipei street film: slightly tousled medium-short dark-brown hair with natural airy bangs, honest boyish everyday features (NOT overly glossy anime idol), NO glasses. Wearing a washed faded-burgundy cotton crewneck t-shirt under an unbuttoned worn stone-grey chambray overshirt, with the wide strap of a faded olive canvas messenger bag slung across his chest."
       },
       "yating": {
         "label": "Ya-Ting (雅婷)",
         "defaultRef": "assets/sprites/spr_yating_warm.png",
-        "text": "Ya-Ting (Chou Ya-Ting), a poised, cool-composed Taiwanese woman in her late 20s inspired by 2000s Taipei drama older-sister archetypes: slender narrow oval face, clean straight nose, calm refined almond-shaped dark eyes, sleek arched eyebrows (NOT round/chubby cheeks, NO glasses). Wearing a tilted matte dark charcoal-black beret over long, sleek, straight jet-black hair falling cleanly past her shoulders. Dressed in a deep navy sleeveless cotton top layered under a clean minimalist oat-linen florist waist apron with a dark strap."
+        "text": "Ya-Ting (雅婷), a poised, cool-composed Taiwanese woman in her late 20s inspired by 1990s Taipei indie cinema: slender oval face, natural clean features, sleek straight jet-black hair tucked behind one ear under a tilted matte charcoal-black beret, NO glasses. Wearing a deep navy-blue sleeveless cotton top paired with a worn heavy natural-canvas florist tool waist-apron tied at the hip."
       },
       "fruit_auntie": {
         "label": "Sister Hsiu-Chin (水果店大姐 · 秀琴姐)",
@@ -209,7 +209,8 @@
       "shy": "Gentle bashful smile with slight warm cheek blush, glancing slightly shyly before meeting the viewer's eyes.",
       "curious": "Curious engaged expression, head slightly tilted, eyes bright as if discovering a new phrase.",
       "celebrate": "Big radiant grin, giving an enthusiastic small fist pump in celebration.",
-      "nap": "Curled comfortably with front paws neatly tucked, half-closed content golden-amber eyes looking warmly toward the viewer, tail wrapped softly around its side."
+      "nap": "Curled comfortably with front paws neatly tucked, half-closed content golden-amber eyes looking warmly toward the viewer, tail wrapped softly around its side.",
+      "candid_work": "Candid off-camera or downward-at-work gaze absorbed in an everyday neighborhood task, relaxed natural closed-mouth half-smile or quiet focus (strictly NO customer-service grin staring into the camera)."
     },
     "pose": {
       "leaning_counter": "Leaning slightly forward over the sunlit wooden counter toward the viewer.",
@@ -249,7 +250,8 @@
     },
     "constraints": {
       "zero_text_clean": "ZERO yellow sepia tint, ZERO muddy amber glow, ZERO 3D render, strictly ZERO text, ZERO letters, ZERO Chinese characters, ZERO watermarks.",
-      "transparent_cutout": "Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks."
+      "transparent_cutout": "Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.",
+      "unslop_candid": "Candid 1990s Taipei film-still energy: strictly NO customer-service open-mouth grin staring at the camera, NO stiff visual-novel portrait stare, NO franchise-uniform sage-green outfit clones. Require natural off-camera or downward-at-work gaze, tactile everyday Taiwanese props, clean isolated cutout on pure transparent background, zero text, zero watermarks."
     }
   }
 }

@@ -67,7 +67,7 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
   return (
     <section id="tones" className="py-18 sm:py-24 px-5 sm:px-6 bg-[#EAF2EE]/70 border-t border-[#182D24]/10">
       <div className="mx-auto max-w-4xl flex flex-col gap-10">
-        <div className="max-w-[560px] flex flex-col gap-3">
+        <div className="mx-auto max-w-[560px] text-center flex flex-col items-center gap-3">
           <h2 className="text-4xl sm:text-5xl text-[#182D24] leading-[1.08]">
             Tones people actually understand
           </h2>

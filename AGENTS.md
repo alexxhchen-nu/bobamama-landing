@@ -27,7 +27,10 @@ Bobamama: a static landing page plus a small learning app for Taiwanese Hokkien 
 `.github/workflows/ci.yml` runs on pushes to `main` and on every PR: `node --test tests/unit` and `python scripts/validate-assets.py`. Both must pass. E2E tests are not in CI. E2E tests mock `/api/waitlist`; they never touch real KV.
 
 ## Rules
-- Visual design system, warm paper palette, typography, and component rules live in `DESIGN.md` (single source of truth).
+- Visual design system, Taipei Morning Porcelain & Tea-Tile palette (`#F6F8F7` / `#EAF2EE` / `#182D24` / `#2D7352` / `#C87228`), typography, and component rules live in `DESIGN.md` and `docs/specs/0001-asset-production-roadmap.md`.
+- Unslop & polish workflow (mandatory for both art and UI):
+  - **Visual unslop**: generate brand-new characters text-only (`ref_mode=none`, `constraints=unslop_candid`) with candid off-camera mid-action gazes, distinct neighborhood wardrobes, and real Taiwanese props; reject AI customer-service grins, stiff visual-novel stares, and uniform outfit clones. Reserve Delta Lock (`identity_lock`) strictly for same-character emotion sheets.
+  - **UI & copy unslop**: run `frontend-design-deslop`, `ui-polish-pass`, and `unslop` before shipping. Never use default cream/terracotta AI templates, ALL-CAPS eyebrows, single-word italic headlines, middle-dot meta strings, spammy click toasts, or `transition-all`.
 - Taiwanese Hokkien content (Tai-lo spelling, tone sandhi, dialogue, vocab) must be reviewed by a native speaker before it is treated as final.
 - Never fake native audio or upscale 1x placeholders as production. Keep `status` in `assets/asset-manifest.json` honest.
 - Copy is English-first, no pricing, no dictionary/MOE as headline claims (see `PRODUCT.md`).
