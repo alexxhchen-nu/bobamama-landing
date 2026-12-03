@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Lock } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Lock, MessageCircle } from 'lucide-react';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { resolveCastAvatarSrc } from '@/lib/cast-avatars.mjs';
 import { cn } from '@/lib/utils';
@@ -19,15 +18,12 @@ interface CastMember {
   name: string;
   role: string;
   open: boolean;
-  monogram: string;
   avatarSrc?: string;
-  pillAvatarSrc?: string;
+  stripSpriteSrc?: string;
   lockedAvatarSrc?: string;
   cardSrc?: string;
   cardVariants?: string[];
-  isCutout?: boolean;
-  cardNo: string;
-  signature: string;
+  phrase: string;
   focus: string;
   statusText: string;
   lines: string[];
@@ -37,11 +33,10 @@ const CAST: CastMember[] = [
   {
     id: 'grandma',
     name: 'Bobamama',
-    role: 'Stall Owner',
+    role: 'Stall owner',
     open: true,
-    monogram: 'B',
     avatarSrc: '/assets/avatars/bobamama-2x.webp',
-    pillAvatarSrc: '/assets/sprites/spr_bobamama_warm.webp',
+    stripSpriteSrc: '/assets/sprites/spr_bobamama_warm.webp',
     cardSrc: '/assets/sprites/spr_bobamama_warm.webp',
     cardVariants: [
       '/assets/sprites/spr_bobamama_warm.webp',
@@ -50,184 +45,168 @@ const CAST: CastMember[] = [
       '/assets/sprites/spr_bobamama_proud.webp',
       '/assets/sprites/spr_bobamama_tease.webp',
     ],
-    isCutout: true,
-    cardNo: 'NO. 01',
-    signature: '阿嬤 (a-má) · Tone 2',
-    focus: 'Falling pitch & warm stall greetings',
-    statusText: 'Open · Chapter 1',
+    phrase: '阿嬤 a-má (Tone 2)',
+    focus: 'Falling pitch and warm stall greetings in Chapter 1.',
+    statusText: 'Open in Chapter 1',
     lines: [
       "Come sit. Order a drink. We'll fix your tones between customers.",
-      'Go ahead, try saying tsin-tsu ling-tê — grandma is listening closely.',
-      "Take your time. Don't worry about getting it perfect on the first sip.",
-      'Hó! Clean tone glide — you sounded just like a Taipei regular!',
-      'Ai-io, trying to sneak past Tone 3? Grandma caught that one.',
+      'Go ahead, try saying tsin-tsu ling-tê. Grandma is listening closely.',
+      "Take your time. Nobody nails the glide on the first sip.",
+      'Clean tone drop! You sounded just like a Taipei regular.',
+      'Trying to sneak past Tone 3? Grandma caught that one.',
     ],
   },
   {
     id: 'learner',
     name: 'A-Ming',
-    role: 'Fellow Regular',
+    role: 'Fellow regular',
     open: true,
-    monogram: 'A',
     avatarSrc: '/assets/sprites/spr_aming_cheerful.webp',
+    stripSpriteSrc: '/assets/sprites/spr_aming_cheerful.webp',
     cardSrc: '/assets/sprites/spr_aming_cheerful.webp',
-    isCutout: true,
-    cardNo: 'NO. 02',
-    signature: '真好啉 (tsin hó-lim) · Sandhi',
-    focus: 'Heritage ear-to-voice warm-ups',
-    statusText: 'Open · Chapter 1',
+    phrase: '真好啉 tsin hó-lim',
+    focus: 'Heritage ear-to-voice warm-ups and sandhi shifts.',
+    statusText: 'Open in Chapter 1',
     lines: [
-      'I grew up understanding my grandparents, too. Ordering out loud is where everything clicks.',
-      'Once you see the sandhi circle once, half the mystery disappears.',
+      'I grew up understanding my grandparents too. Ordering out loud is where it clicks.',
+      'Once you hear the sandhi circle once, half the mystery disappears.',
     ],
   },
   {
     id: 'auntie',
     name: 'Auntie Lin',
-    role: 'Snack Lane Neighbor',
-    open: false,
-    monogram: 'L',
+    role: 'Douhua cart',
+    open: true,
     avatarSrc: '/assets/avatars/auntie-lin-2x.webp',
+    stripSpriteSrc: '/assets/sprites/spr_auntie_open.webp',
     lockedAvatarSrc: '/assets/avatars/auntie-lin-locked.svg',
-    cardSrc: '/assets/cards/cutouts/card_auntie_cutout.webp',
-    isCutout: true,
-    cardNo: 'NO. 03',
-    signature: '豆花 (tāu-hue) · Tone 7 → 3',
-    focus: 'Mid-to-low shifts & topping orders',
-    statusText: 'Locked · Finish Chapter 1',
+    cardSrc: '/assets/sprites/spr_auntie_open.webp',
+    phrase: '豆花 tāu-hue (Tone 7 to 3)',
+    focus: 'Mid-to-low shifts and snack lane topping orders.',
+    statusText: 'Unlocks in Chapter 2',
     lines: [
-      'Finish Chapter 1 at Bobamama’s stall and pull up a stool at my douhua cart next door!',
+      "Finish Chapter 1 at Bobamama's stall and pull up a stool at my douhua cart next door.",
+      'Tāu-hue shifts cleanly from Tone 7 to Tone 3 before the next syllable.',
     ],
   },
   {
     id: 'driver',
     name: 'Uncle Chen',
-    role: 'Scooter Delivery',
-    open: false,
-    monogram: 'C',
+    role: 'Scooter delivery',
+    open: true,
     avatarSrc: '/assets/avatars/uncle-chen-2x.webp',
+    stripSpriteSrc: '/assets/sprites/spr_uncle_open.webp',
     lockedAvatarSrc: '/assets/avatars/uncle-chen-locked.svg',
-    cardSrc: '/assets/cards/cutouts/card_uncle_cutout.webp',
-    isCutout: true,
-    cardNo: 'NO. 04',
-    signature: '多謝 (to-siā) · All 7 Tones',
-    focus: 'Fast alley banter & checked stops',
-    statusText: 'Locked · Finish Chapter 2',
+    cardSrc: '/assets/sprites/spr_uncle_open.webp',
+    phrase: '多謝 to-siā',
+    focus: 'Fast alley banter and checked-tone stops.',
+    statusText: 'Unlocks in Chapter 3',
     lines: [
-      'Clear Auntie Lin’s snack lane (or 3 daily reviews) and hop on my morning scooter run!',
+      "Clear Auntie Lin's snack lane and hop on my morning scooter run.",
+      'Two iced milk teas to go, and every checked tone crisp and short.',
     ],
   },
   {
     id: 'yating',
     name: 'Ya-Ting',
-    role: 'Corner Florist',
+    role: 'Corner florist',
     open: true,
-    monogram: 'Y',
     avatarSrc: '/assets/sprites/spr_yating_warm.webp',
+    stripSpriteSrc: '/assets/sprites/spr_yating_warm.webp',
     cardSrc: '/assets/sprites/spr_yating_warm.webp',
-    isCutout: true,
-    cardNo: 'NO. 05',
-    signature: '水喔 (suí--ooh) · Everyday Compliments',
-    focus: 'Calm Taipei phrasing & polite requests',
-    statusText: 'Neighborhood Cast · Preview',
+    phrase: '水喔 suí--ooh',
+    focus: 'Unhurried Taipei phrasing and polite everyday requests.',
+    statusText: 'Upcoming neighbor',
     lines: [
       'Half-sugar, less ice, and a quick chat before the flower shop opens.',
-      'Keep your tones unhurried — clear rhythm always beats rushing.',
+      'Keep your tones unhurried. Clear rhythm beats rushing.',
     ],
   },
   {
     id: 'fruit_auntie',
-    name: 'Sister Hsiu-Chin',
-    role: 'Fruit Stall Auntie',
+    name: 'Hsiu-Chin',
+    role: 'Fruit stall',
     open: true,
-    monogram: 'S',
     avatarSrc: '/assets/sprites/spr_fruit_auntie_warm.webp',
+    stripSpriteSrc: '/assets/sprites/spr_fruit_auntie_warm.webp',
     cardSrc: '/assets/sprites/spr_fruit_auntie_warm.webp',
-    isCutout: true,
-    cardNo: 'NO. 06',
-    signature: '釋迦 (sik-khia) · Market Bargaining',
-    focus: 'Lively market numbers & fruit names',
-    statusText: 'Neighborhood Cast · Preview',
+    phrase: '釋迦 sik-khia',
+    focus: 'Morning market numbers, weights, and fruit names.',
+    statusText: 'Upcoming neighbor',
     lines: [
-      'Touch this sugar apple — sweet as honey! Practice your numbers and I will throw in an extra.',
-      'Morning market Taiwanese is loud, warm, and fast. Jump right in!',
+      'Touch this sugar apple, sweet as honey. Practice your numbers and I will throw in an extra.',
+      'Morning market Taiwanese is loud, warm, and fast. Jump right in.',
     ],
   },
   {
     id: 'grandpa_te',
     name: 'Grandpa Te',
-    role: 'Tea & Mahjong Elder',
+    role: 'Tea and mahjong',
     open: true,
-    monogram: 'T',
     avatarSrc: '/assets/sprites/spr_grandpa_te_warm.webp',
+    stripSpriteSrc: '/assets/sprites/spr_grandpa_te_warm.webp',
     cardSrc: '/assets/sprites/spr_grandpa_te_warm.webp',
-    isCutout: true,
-    cardNo: 'NO. 07',
-    signature: '食飽未 (tsia̍h-pá--bē) · Classic Idioms',
-    focus: 'Elder cadence & checked-tone endings',
-    statusText: 'Neighborhood Cast · Preview',
+    phrase: '食飽未 tsia̍h-pá--bē',
+    focus: 'Elder cadence, classic greetings, and checked endings.',
+    statusText: 'Upcoming neighbor',
     lines: [
-      'Good Taiwanese is like a good tile — wait for the right beat, then lay it down clean.',
+      'Good Taiwanese is like a good tile. Wait for the right beat, then lay it down clean.',
       'Sit and pour a cup. Every grandparent loves hearing you try.',
     ],
   },
   {
     id: 'aong',
     name: 'Boss A-Ong',
-    role: 'Lane Veteran',
+    role: 'Lane veteran',
     open: true,
-    monogram: 'O',
     avatarSrc: '/assets/sprites/spr_aong_cheerful.webp',
+    stripSpriteSrc: '/assets/sprites/spr_aong_cheerful.webp',
     cardSrc: '/assets/sprites/spr_aong_cheerful.webp',
-    isCutout: true,
-    cardNo: 'NO. 08',
-    signature: '免客氣 (bián kheh-khì) · Street Slang',
-    focus: 'Dry humor & relaxed neighborhood banter',
-    statusText: 'Neighborhood Cast · Preview',
+    phrase: '免客氣 bián kheh-khì',
+    focus: 'Dry humor and relaxed corner-table banter.',
+    statusText: 'Upcoming neighbor',
     lines: [
       'No need to sound like a textbook. Speak like you belong on this corner.',
-      'One cold tea, two phrases a day — you will hold your own at any table.',
+      'One cold tea, two phrases a day. You will hold your own at any table.',
     ],
   },
   {
     id: 'ahao',
-    name: 'Brother A-Hao',
-    role: 'Regular Student',
+    name: 'A-Hao',
+    role: 'After-class regular',
     open: true,
-    monogram: 'H',
     avatarSrc: '/assets/sprites/spr_ahao_cheerful.webp',
+    stripSpriteSrc: '/assets/sprites/spr_ahao_cheerful.webp',
     cardSrc: '/assets/sprites/spr_ahao_cheerful.webp',
-    isCutout: true,
-    cardNo: 'NO. 09',
-    signature: '歹勢 (pháinn-sè) · Casual Replies',
-    focus: 'Natural youth phrasing & quick comebacks',
-    statusText: 'Neighborhood Cast · Preview',
+    phrase: '歹勢 pháinn-sè',
+    focus: 'Casual youth phrasing and quick everyday replies.',
+    statusText: 'Upcoming neighbor',
     lines: [
-      'I stop by grandma’s stall after class — half for the pearls, half to keep my Taigi sharp.',
-      'Say it out loud once and it sticks way faster than staring at flashcards.',
+      "I stop by grandma's stall after class, half for the pearls and half to keep my Taigi sharp.",
+      'Say it out loud once and it sticks faster than staring at flashcards.',
     ],
   },
 ];
 
 const LOOP_STEPS = [
   {
-    num: '01',
+    num: '1',
     title: 'Step into a chapter',
-    body: 'Each chapter is a short neighborhood scene: grandma’s counter, the douhua stall, and the morning scooter run.',
+    body: "Start at grandma's counter, then walk down the alley to the douhua cart and the morning scooter run.",
   },
   {
-    num: '02',
-    title: 'Pick the tone you hear',
-    body: 'Bobamama shows which tone slipped and how sandhi shifts it when syllables connect in a phrase.',
+    num: '2',
+    title: 'Hear where tones shift',
+    body: 'Bobamama shows which tone slipped and how sandhi changes it when syllables connect.',
   },
   {
-    num: '03',
+    num: '3',
     title: 'Unlock the next neighbor',
     body: 'Finish a chapter to meet Auntie Lin and Uncle Chen, and use the Boba Pot for two-minute reviews.',
   },
 ];
 
-export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
+export function ShopCastSection({ onPearl }: { onPearl?: () => void }) {
   const [selectedId, setSelectedId] = useState<CastMember['id']>('grandma');
   const [lineIdx, setLineIdx] = useState<Record<string, number>>({});
 
@@ -239,183 +218,191 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
     : active.cardSrc;
 
   function handleSelect(member: CastMember) {
-    setSelectedId(member.id);
-    if (member.open) {
+    if (member.id === selectedId && member.open) {
       setLineIdx((prev) => ({ ...prev, [member.id]: ((prev[member.id] ?? 0) + 1) % member.lines.length }));
-      onPearl();
+      return;
     }
+    setSelectedId(member.id);
+    void onPearl;
+  }
+
+  function handleNextLine() {
+    if (!active.open) return;
+    setLineIdx((prev) => ({ ...prev, [active.id]: ((prev[active.id] ?? 0) + 1) % active.lines.length }));
   }
 
   return (
-    <section id="shop" className="py-20 sm:py-28 px-5 sm:px-6 bg-[#FCF9F2]">
-      <div className="mx-auto max-w-4xl flex flex-col gap-12">
-        <div className="mx-auto max-w-[540px] flex flex-col gap-3 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#986524]">
-            The Neighborhood
-          </p>
-          <h2 className="text-4xl sm:text-5xl text-[#241912]">
-            The shop is your <em className="italic text-[#5D3D21]">home screen</em>
-          </h2>
-          <p className="font-serif text-lg text-[#6E5643] leading-relaxed">
-            Walk into the pearl milk tea stall, meet the neighbors, and practice Taiwanese through everyday counter scenes.
-          </p>
-        </div>
-
-        <figure className="mx-auto max-w-3xl w-full group">
-          <div className="paper-frame p-2 md:rotate-[0.4deg] group-hover:rotate-0">
-            <div className="aspect-[16/9] overflow-hidden bg-[#FBF2E3]">
-              <ResponsivePicture
-                assetId="bobamama-characters"
-                alt="First-person view across the sunlit boba counter as Grandma Bobamama hands you a fresh glass of pearl milk tea while a tabby cat naps beside the window"
-                sizes="(max-width: 1024px) 100vw, 768px"
-                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-              />
-            </div>
+    <section id="shop" className="py-18 sm:py-24 px-5 sm:px-6 bg-[#F6F8F7] border-t border-[#182D24]/10">
+      <div className="mx-auto max-w-6xl flex flex-col gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-6 lg:gap-10 items-end">
+          <div className="max-w-[520px] flex flex-col gap-3">
+            <h2 className="text-4xl sm:text-5xl text-[#182D24] leading-[1.08]">
+              Meet the regulars on grandma&apos;s corner
+            </h2>
+            <p className="font-serif text-lg text-[#4E665B] leading-relaxed">
+              Pick anyone along the lane to bring them up to the counter. Tap Bobamama again to see her react as you practice.
+            </p>
           </div>
-        </figure>
 
-        {/* Minimal bookmark-style character selector */}
-        <div
-          role="group"
-          aria-label="People you can meet in the shop"
-          className="flex flex-wrap justify-center gap-2.5 font-sans"
-        >
-          {CAST.map((member) => {
-            const isSelected = member.id === active.id;
-            const resolvedAvatarSrc =
-              member.open && member.avatarSrc
-                ? (member.pillAvatarSrc ?? resolveCastAvatarSrc(member.id, true) ?? member.avatarSrc)
-                : !member.open && member.lockedAvatarSrc
-                  ? (resolveCastAvatarSrc(member.id, false) ?? member.lockedAvatarSrc)
-                  : null;
-            const isLockedAvatar = Boolean(!member.open && member.lockedAvatarSrc);
-            return (
-              <button
-                key={member.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => handleSelect(member)}
-                className={cn(
-                  'inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-sm transition-all duration-200 cursor-pointer',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#986524] focus-visible:ring-offset-2',
-                  isSelected
-                    ? 'bg-[#241912] text-[#FCF9F2] border-[#241912] shadow-[0_2px_0_#986524] -translate-y-0.5'
-                    : member.open
-                      ? 'bg-[#FCF9F2] text-[#241912] border-[#5D3D21]/30 hover:bg-[#FBF2E3] hover:-translate-y-0.5'
-                      : 'bg-[#F5ECE0]/70 text-[#6E5643] border-[#5D3D21]/18 hover:bg-[#F5ECE0]'
-                )}
-              >
-                <Avatar
-                  className={cn(
-                    'size-6 shrink-0 border border-[#5D3D21]/25',
-                    isLockedAvatar && 'overflow-visible rounded-none border-0'
-                  )}
-                >
-                  {resolvedAvatarSrc && (
-                    <AvatarImage
-                      src={resolvedAvatarSrc}
-                      alt={member.open ? member.name : ''}
-                      className={cn(
-                        'object-cover',
-                        member.open && 'object-top bg-[#FBF2E3]'
-                      )}
-                    />
-                  )}
-                  <AvatarFallback className="font-serif text-xs bg-[#FBF2E3] text-[#5C3719]">
-                    {member.monogram}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="font-medium">{member.name}</span>
-                {!member.open && <Lock className="size-3 opacity-65" />}
-              </button>
-            );
-          })}
+          <figure className="w-full">
+            <div className="paper-frame p-1.5 rounded-xl">
+              <div className="aspect-[16/9] overflow-hidden rounded-lg bg-[#EAF2EE]">
+                <ResponsivePicture
+                  assetId="bobamama-characters"
+                  alt="First-person view across the sunlit boba counter as Grandma Bobamama hands you a fresh glass of pearl milk tea while a tabby cat naps beside the window"
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </figure>
         </div>
 
-        {/* Clean 2-column storybook portrait + direct-on-paper notes (zero nested boxes) */}
-        <div className="mx-auto max-w-3xl w-full grid grid-cols-1 md:grid-cols-[230px_minmax(0,1fr)] gap-8 md:gap-12 items-center">
-          <div className="paper-frame p-2.5 flex flex-col gap-2.5 max-w-[248px] mx-auto md:mx-0 w-full md:-rotate-[1.2deg] hover:rotate-0">
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#FBF2E3]">
-              <span className="absolute top-2 left-2 z-10 rounded-full bg-[#241912] text-[#FCF9F2] font-mono text-[10px] px-2 py-0.5 tracking-wider">
-                {active.cardNo}
-              </span>
-              {activeCardSrc ? (
+        {/* Signature Move: Taipei Celadon-Tile Counter Stage */}
+        <div className="tile-stage rounded-2xl border-[1.5px] border-[#182D24] shadow-[5px_6px_0_rgba(24,45,36,0.12)] overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] gap-6 md:gap-10 items-end px-6 sm:px-10 pt-8 sm:pt-10 pb-0">
+            {/* Active character standing directly on the counter ledge */}
+            <div className="relative flex items-end justify-center h-[280px] sm:h-[330px]">
+              {activeCardSrc && (
                 <img
+                  key={activeCardSrc}
                   src={activeCardSrc}
-                  alt={`${active.name} character card`}
+                  alt={`${active.name} at the counter`}
                   className={cn(
-                    'w-full h-full transition-all duration-300',
-                    active.isCutout
-                      ? activeCardSrc.includes('/sprites/')
-                        ? 'object-contain object-bottom px-0.5 pt-3'
-                        : 'object-contain object-bottom px-3 pt-5'
-                      : 'object-cover',
-                    !active.open && 'grayscale brightness-80 blur-[2px]'
+                    'h-full max-w-full object-contain object-bottom select-none transition-[transform,opacity] duration-200',
+                    !active.open && 'grayscale brightness-80 blur-[2px] opacity-85'
                   )}
                 />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-[#FBF2E3]">
-                  <span className="text-2xl text-[#5C3719]" style={{ fontFamily: 'var(--font-display)' }}>
-                    {active.name}
-                  </span>
-                  <span className="font-sans text-xs text-[#6E5643] mt-1">Portrait card simmering</span>
-                </div>
               )}
               {!active.open && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="size-20 rounded-full bg-[#241912]/90 text-[#FCF9F2] border-2 border-dashed border-[#D99156]/80 flex flex-col items-center justify-center -rotate-12 font-mono text-[11px] tracking-widest">
-                    <Lock className="size-4 mb-0.5" />
-                    SEALED
-                  </div>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#182D24] text-[#F6F8F7] px-4 py-2 font-sans text-xs font-medium shadow-[0_3px_0_#2D7352]">
+                    <Lock className="size-3.5" />
+                    {active.statusText}
+                  </span>
                 </div>
               )}
             </div>
-            <div className="text-center border-t border-dashed border-[#5D3D21]/25 pt-2">
-              <p className="text-xl leading-tight text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>
-                {active.name}
-              </p>
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#6E5643] mt-0.5">
-                {active.role}
-              </p>
+
+            {/* Clean porcelain conversation card */}
+            <div className="pb-8 sm:pb-10 self-center">
+              <div
+                key={`${active.id}-${currentLine}`}
+                className="animate-paper-settle bg-[#FFFFFF] rounded-xl border-[1.5px] border-[#182D24] p-6 sm:p-7 shadow-[3px_4px_0_rgba(45,115,82,0.22)] flex flex-col gap-4"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-2.5">
+                    <h3 className="text-3xl text-[#182D24] leading-none">{active.name}</h3>
+                    <span className="font-sans text-sm text-[#4E665B]">{active.role}</span>
+                  </div>
+                  <span
+                    lang="zh-Hant"
+                    className="inline-flex items-center rounded-md bg-[#EAF2EE] border border-[#2D7352]/25 px-2.5 py-1 font-serif text-sm text-[#182D24]"
+                  >
+                    {active.phrase}
+                  </span>
+                </div>
+
+                <p className="font-serif text-xl sm:text-[1.4rem] text-[#182D24] leading-[1.5]" role="status" aria-live="polite">
+                  &ldquo;{currentLine}&rdquo;
+                </p>
+
+                <p className="font-sans text-sm text-[#4E665B] leading-relaxed">
+                  {active.focus}
+                </p>
+
+                {active.open && active.lines.length > 1 && (
+                  <div className="pt-1 flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={handleNextLine}
+                      className="btn-stamp inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-sans text-xs font-medium cursor-pointer"
+                    >
+                      <MessageCircle className="size-3.5 text-[#2D7352]" />
+                      <span>
+                        {active.id === 'grandma' ? 'Next expression and line' : 'Another line'}
+                      </span>
+                    </button>
+                    <span className="font-sans text-xs text-[#4E665B] tabular-nums">
+                      {(activeStep % active.lines.length) + 1} / {active.lines.length}
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 
-          <div key={`${active.id}-${currentLine}`} className="animate-paper-settle flex flex-col gap-6 min-w-0">
-            <blockquote className="border-l-2 border-[#D99156] pl-5 py-1">
-              <p className="font-serif italic text-xl sm:text-2xl text-[#241912] leading-[1.55]" role="status" aria-live="polite">
-                &ldquo;{currentLine}&rdquo;
-              </p>
-              <footer className="mt-2 font-mono text-[11px] uppercase tracking-wider text-[#986524]">
-                {active.name} · Tap name again for another line
-              </footer>
-            </blockquote>
+          {/* Warm cedar counter ledge separating stage from walkable neighbor row */}
+          <div className="h-3 bg-[#C87228]/25 border-t border-b border-[#182D24]/20" aria-hidden="true" />
 
-            <dl className="grid gap-3 pt-2 border-t border-[#5D3D21]/14 text-sm font-sans">
-              <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-3 items-baseline">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">Signature</dt>
-                <dd className="font-serif text-base text-[#241912] break-words" lang="zh-Hant">{active.signature}</dd>
-              </div>
-              <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-3 items-baseline">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">Focus</dt>
-                <dd className="text-[#35261B] break-words">{active.focus}</dd>
-              </div>
-              <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-3 items-baseline">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#6E5643]">Status</dt>
-                <dd className="text-[#986524] font-medium break-words">{active.statusText}</dd>
-              </div>
-            </dl>
+          {/* Walkable Horizontal Taipei Street-Corner Cast Strip (replaces 9 tiny SaaS pills) */}
+          <div
+            role="group"
+            aria-label="People you can meet in the shop"
+            className="bg-[#FFFFFF] p-3 sm:p-4 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2"
+          >
+            {CAST.map((member) => {
+              const isSelected = member.id === active.id;
+              const resolvedAvatarSrc =
+                member.open && member.avatarSrc
+                  ? (member.stripSpriteSrc ?? resolveCastAvatarSrc(member.id, true) ?? member.avatarSrc)
+                  : !member.open && member.lockedAvatarSrc
+                    ? (resolveCastAvatarSrc(member.id, false) ?? member.lockedAvatarSrc)
+                    : null;
+              const isLockedAvatar = Boolean(!member.open && member.lockedAvatarSrc);
+              return (
+                <button
+                  key={member.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelect(member)}
+                  className={cn(
+                    'group flex flex-col items-center justify-end rounded-lg border px-1.5 pt-2 pb-2 transition-[transform,background-color,border-color,box-shadow,opacity] duration-150 cursor-pointer font-sans active:scale-[0.97]',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D7352] focus-visible:ring-offset-1',
+                    isSelected
+                      ? 'bg-[#EAF2EE] border-[#182D24] shadow-[0_3px_0_#2D7352] -translate-y-0.5'
+                      : member.open
+                        ? 'bg-[#F6F8F7] border-[#182D24]/14 hover:border-[#182D24]/50 hover:bg-[#EAF2EE]/60'
+                        : 'bg-[#F6F8F7]/65 border-[#182D24]/10 opacity-80 hover:opacity-100'
+                  )}
+                >
+                  <div
+                    className={cn(
+                      'w-full h-16 flex items-end justify-center overflow-hidden',
+                      isLockedAvatar && 'overflow-visible rounded-none items-center'
+                    )}
+                  >
+                    {resolvedAvatarSrc && (
+                      <img
+                        src={resolvedAvatarSrc}
+                        alt={member.open ? member.name : ''}
+                        className={cn(
+                          isLockedAvatar
+                            ? 'size-12 object-contain'
+                            : 'h-full w-full object-contain object-bottom transition-transform duration-200 group-hover:scale-[1.05]'
+                        )}
+                      />
+                    )}
+                  </div>
+                  <span className="mt-1.5 text-xs font-medium text-[#182D24] leading-tight truncate max-w-full inline-flex items-center gap-1">
+                    {member.name}
+                    {!member.open && <Lock className="size-2.5 text-[#4E665B] shrink-0" />}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Borderless 3-column chapter rhythm */}
-        <ol className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-10 border-t border-[#5D3D21]/12 list-none p-0 m-0">
+        {/* Clean 3-step sequence (genuine sequence, plain numbers, zero AI boilerplate cards) */}
+        <ol className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-[#182D24]/12 list-none p-0 m-0">
           {LOOP_STEPS.map((step) => (
             <li key={step.num} className="flex flex-col gap-2">
-              <span className="text-3xl italic text-[#D99156] leading-none" style={{ fontFamily: 'var(--font-display)' }}>
-                {step.num}
+              <span className="font-sans text-xs font-semibold text-[#2D7352]">
+                Step {step.num}
               </span>
-              <h3 className="text-2xl text-[#241912]">{step.title}</h3>
-              <p className="font-serif text-[0.98rem] text-[#6E5643] leading-relaxed">{step.body}</p>
+              <h3 className="text-2xl text-[#182D24]">{step.title}</h3>
+              <p className="font-serif text-[0.98rem] text-[#4E665B] leading-relaxed">{step.body}</p>
             </li>
           ))}
         </ol>

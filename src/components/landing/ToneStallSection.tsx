@@ -65,63 +65,60 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
   }
 
   return (
-    <section id="tones" className="py-20 sm:py-28 px-5 sm:px-6 bg-[#FBF2E3]/45">
-      <div className="mx-auto max-w-[620px] flex flex-col items-center gap-9 text-center">
-        <div className="flex flex-col gap-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#986524]">
-            Mini Tone Check · Zero Audio Needed
-          </p>
-          <h2 className="text-4xl sm:text-5xl text-[#241912]">
-            Tones people <em className="italic text-[#5D3D21]">actually</em> understand
+    <section id="tones" className="py-18 sm:py-24 px-5 sm:px-6 bg-[#EAF2EE]/70 border-t border-[#182D24]/10">
+      <div className="mx-auto max-w-4xl flex flex-col gap-10">
+        <div className="max-w-[560px] flex flex-col gap-3">
+          <h2 className="text-4xl sm:text-5xl text-[#182D24] leading-[1.08]">
+            Tones people actually understand
           </h2>
-          <p className="font-serif text-lg text-[#6E5643] leading-relaxed">
-            Taiwanese has seven tones, and they shift when words connect. Try picking the pitch shape for calling grandma right here with sound off.
+          <p className="font-serif text-lg text-[#4E665B] leading-relaxed">
+            Taiwanese has seven tones, and they shift when words connect. Pick the pitch shape for calling grandma right here with sound off.
           </p>
         </div>
 
-        {/* Direct-on-paper pitch sketch */}
-        <div className="w-full flex flex-col items-center gap-6 pt-2">
-          <div className="flex flex-col items-center gap-1">
-            <h3 className="font-serif text-5xl sm:text-6xl font-medium text-[#241912]">a-má</h3>
-            <p className="font-serif italic text-base text-[#6E5643]">
-              Grandma · Which pitch contour fits &ldquo;má&rdquo;?
-            </p>
+        <div className="bg-[#FFFFFF] rounded-2xl border-[1.5px] border-[#182D24] shadow-[4px_5px_0_rgba(24,45,36,0.1)] p-6 sm:p-8 flex flex-col gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-6 items-center">
+            <div className="flex flex-col gap-1.5">
+              <h3 className="font-serif text-5xl sm:text-6xl font-medium text-[#182D24]">a-má</h3>
+              <p className="font-serif text-base text-[#4E665B]">
+                Which pitch contour fits &ldquo;má&rdquo; when calling grandma?
+              </p>
+            </div>
+
+            <div className="w-full rounded-xl bg-[#F6F8F7] border border-[#182D24]/12 px-4 py-3">
+              <svg viewBox="0 0 240 96" className="w-full h-auto" role="img" aria-label="Pitch contour preview">
+                <line x1="24" y1="22" x2="220" y2="22" stroke="rgba(24,45,36,0.16)" strokeDasharray="3 5" />
+                <line x1="24" y1="48" x2="220" y2="48" stroke="rgba(24,45,36,0.16)" strokeDasharray="3 5" />
+                <line x1="24" y1="74" x2="220" y2="74" stroke="rgba(24,45,36,0.16)" strokeDasharray="3 5" />
+                <text x="4" y="25" fontSize="9" fill="#4E665B" fontFamily="monospace">Hi</text>
+                <text x="4" y="51" fontSize="9" fill="#4E665B" fontFamily="monospace">Mid</text>
+                <text x="4" y="77" fontSize="9" fill="#4E665B" fontFamily="monospace">Lo</text>
+                <path
+                  d={active ? active.pitchPath : 'M 28 48 L 216 48'}
+                  fill="none"
+                  stroke={active ? (active.correct ? '#2D7352' : '#A63D33') : '#C87228'}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  className="transition-[stroke] duration-200 ease-out"
+                />
+              </svg>
+            </div>
           </div>
 
-          <div className="w-full max-w-md py-2">
-            <svg viewBox="0 0 240 96" className="w-full h-auto" role="img" aria-label="Pitch contour preview">
-              <line x1="24" y1="22" x2="220" y2="22" stroke="rgba(93,61,33,0.18)" strokeDasharray="3 5" />
-              <line x1="24" y1="48" x2="220" y2="48" stroke="rgba(93,61,33,0.18)" strokeDasharray="3 5" />
-              <line x1="24" y1="74" x2="220" y2="74" stroke="rgba(93,61,33,0.18)" strokeDasharray="3 5" />
-              <text x="4" y="25" fontSize="9" fill="#6E5643" fontFamily="monospace">Hi</text>
-              <text x="4" y="51" fontSize="9" fill="#6E5643" fontFamily="monospace">Mid</text>
-              <text x="4" y="77" fontSize="9" fill="#6E5643" fontFamily="monospace">Lo</text>
-              <path
-                d={active ? active.pitchPath : 'M 28 48 L 216 48'}
-                fill="none"
-                stroke={active ? (active.correct ? '#986524' : '#8E443D') : '#D99156'}
-                strokeWidth="5"
-                strokeLinecap="round"
-                className="transition-[stroke] duration-200 ease-out"
-              />
-            </svg>
-          </div>
-
-          {/* 4 independent 3D stamp pills with unmistakable right/wrong state colors */}
           <div
             role="group"
             aria-label="Choose the pitch contour for má"
-            className="relative flex flex-wrap justify-center gap-3 w-full font-sans"
+            className="relative flex flex-wrap gap-2.5 w-full font-sans"
           >
             {popKey > 0 && (
               <span
                 key={popKey}
                 aria-hidden="true"
-                className="animate-pearl-pop pointer-events-none absolute -top-9 left-1/2 z-20 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#241912] bg-[#FBF2E3] px-3 py-1 font-mono text-xs font-semibold text-[#241912] shadow-[0_2.5px_0_#986524]"
+                className="animate-pearl-pop pointer-events-none absolute -top-9 left-16 z-20 inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#182D24] bg-[#EAF2EE] px-3 py-1 font-mono text-xs font-semibold text-[#182D24] shadow-[0_2.5px_0_#2D7352] tabular-nums"
               >
                 <span
-                  className="size-3 rounded-full inline-block"
-                  style={{ background: 'radial-gradient(circle at 32% 30%, #D99156 0 24%, #241912 32%)' }}
+                  className="size-2.5 rounded-full inline-block"
+                  style={{ background: 'radial-gradient(circle at 32% 30%, #C87228 0 24%, #182D24 32%)' }}
                 />
                 +1 pearl
               </span>
@@ -135,11 +132,11 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
                   aria-pressed={isSelected}
                   onClick={() => handleSelect(c)}
                   className={cn(
-                    'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium cursor-pointer transition-[transform,box-shadow,background-color,border-color,color] duration-150',
+                    'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium cursor-pointer transition-[transform,box-shadow,background-color,border-color,color] duration-150 active:scale-[0.98]',
                     isSelected
                       ? c.correct
-                        ? 'border-[1.5px] border-[#241912] bg-[#986524] text-[#FCF9F2] shadow-[0_3px_0_#241912] -translate-y-0.5'
-                        : 'border-[1.5px] border-[#241912] bg-[#8E443D] text-[#FCF9F2] shadow-[0_3px_0_#241912] -translate-y-0.5'
+                        ? 'border-[1.5px] border-[#182D24] bg-[#2D7352] text-[#F6F8F7] shadow-[0_3px_0_#182D24] -translate-y-0.5'
+                        : 'border-[1.5px] border-[#182D24] bg-[#A63D33] text-[#F6F8F7] shadow-[0_3px_0_#182D24] -translate-y-0.5'
                       : 'btn-stamp'
                   )}
                 >
@@ -155,26 +152,25 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
             })}
           </div>
 
-          {/* High-contrast color-coded feedback box */}
           <div
             key={active ? active.id : 'idle'}
             role="status"
             aria-live="polite"
             className={cn(
-              'animate-paper-settle w-full max-w-[500px] rounded-xl px-5 py-4 text-left transition-colors',
+              'animate-paper-settle w-full rounded-xl px-5 py-4 text-left transition-[background-color,border-color]',
               !active
-                ? 'border border-dashed border-[#5D3D21]/30 bg-[#FCF9F2]/80 text-center'
+                ? 'border border-dashed border-[#182D24]/25 bg-[#F6F8F7]'
                 : active.correct
-                  ? 'border-2 border-[#986524] bg-[#FBF2E3] shadow-[3px_4px_0_#986524]'
-                  : 'border-2 border-[#8E443D] bg-[#FAF0EE] shadow-[3px_4px_0_#8E443D]'
+                  ? 'border-[1.5px] border-[#2D7352] bg-[#EAF2EE]'
+                  : 'border-[1.5px] border-[#A63D33] bg-[#FDF2F0]'
             )}
           >
             {!active ? (
               <>
-                <p className="font-serif italic text-base text-[#5D3D21]">
+                <p className="font-serif text-base text-[#182D24]">
                   Tap any pitch contour above to test your ear.
                 </p>
-                <p className="font-serif text-sm text-[#6E5643] mt-1">
+                <p className="font-sans text-sm text-[#4E665B] mt-1">
                   Bobamama shows the pitch curve right away, even with sound muted.
                 </p>
               </>
@@ -183,8 +179,8 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    'mt-0.5 size-7 rounded-full inline-flex items-center justify-center shrink-0 text-[#FCF9F2]',
-                    active.correct ? 'bg-[#986524]' : 'bg-[#8E443D]'
+                    'mt-0.5 size-7 rounded-full inline-flex items-center justify-center shrink-0 text-[#F6F8F7]',
+                    active.correct ? 'bg-[#2D7352]' : 'bg-[#A63D33]'
                   )}
                 >
                   {active.correct ? <Check className="size-4" strokeWidth={2.5} /> : <X className="size-4" strokeWidth={2.5} />}
@@ -194,26 +190,26 @@ export function ToneStallSection({ onCorrect }: { onCorrect: () => void }) {
                     <p
                       className={cn(
                         'font-serif text-lg font-medium leading-snug',
-                        active.correct ? 'text-[#241912]' : 'text-[#5C231D]'
+                        active.correct ? 'text-[#182D24]' : 'text-[#6B211A]'
                       )}
                     >
                       {active.title}
                     </p>
                     {active.correct && (
                       <span
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#241912] bg-[#FCF9F2] px-2.5 py-0.5 font-mono text-xs font-medium text-[#241912] shrink-0"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#182D24] bg-[#FFFFFF] px-2.5 py-0.5 font-mono text-xs font-medium text-[#182D24] shrink-0 tabular-nums"
                         title="Pearl earned"
                       >
                         <span
                           aria-hidden="true"
                           className="size-2.5 rounded-full inline-block"
-                          style={{ background: 'radial-gradient(circle at 32% 30%, #D99156 0 24%, #241912 32%)' }}
+                          style={{ background: 'radial-gradient(circle at 32% 30%, #C87228 0 24%, #182D24 32%)' }}
                         />
                         +1
                       </span>
                     )}
                   </div>
-                  <p className="font-serif text-sm sm:text-base text-[#5D3D21] mt-1 leading-relaxed">
+                  <p className="font-serif text-sm sm:text-base text-[#4E665B] mt-1 leading-relaxed">
                     {active.body}
                   </p>
                 </div>

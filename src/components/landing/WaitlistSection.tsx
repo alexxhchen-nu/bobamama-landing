@@ -85,16 +85,13 @@ export function WaitlistSection({ onJoined }: { onJoined: () => void }) {
   const feedback = status !== 'idle' && status !== 'submitting' ? STATUS_COPY[status] : null;
 
   return (
-    <section id="waitlist" className="py-20 sm:py-28 px-5 sm:px-6 bg-[#FBF2E3]/45">
+    <section id="waitlist" className="py-18 sm:py-24 px-5 sm:px-6 bg-[#EAF2EE]/70 border-t border-[#182D24]/10">
       <div className="mx-auto max-w-[540px] flex flex-col gap-6">
         <div className="flex flex-col gap-2.5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#986524]">
-            Early Access
-          </p>
-          <h2 className="text-4xl sm:text-5xl text-[#241912]">
-            Save a seat at the <em className="italic text-[#5D3D21]">counter</em>
+          <h2 className="text-4xl sm:text-5xl text-[#182D24]">
+            Save a seat at the counter
           </h2>
-          <p className="font-serif text-lg text-[#6E5643] leading-relaxed">
+          <p className="font-serif text-lg text-[#4E665B] leading-relaxed">
             Free to join. One quiet note when Bobamama opens full speaking chapters with native Taiwanese audio.
           </p>
         </div>
@@ -113,7 +110,7 @@ export function WaitlistSection({ onJoined }: { onJoined: () => void }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={status === 'invalid'}
-            className="rounded-full h-11 px-5 flex-1 min-w-0 bg-[#FCF9F2] border-[#241912]/45 text-[#241912] placeholder:text-[#6E5643]/70 focus-visible:border-[#241912]"
+            className="rounded-full h-11 px-5 flex-1 min-w-0 bg-[#FFFFFF] border-[#182D24]/40 text-[#182D24] placeholder:text-[#4E665B]/70 focus-visible:border-[#182D24]"
           />
           {/* Honeypot field matching functions/api/waitlist.js */}
           <input
@@ -135,7 +132,7 @@ export function WaitlistSection({ onJoined }: { onJoined: () => void }) {
           </button>
         </form>
 
-        <p className="font-sans text-xs text-[#6E5643]">
+        <p className="font-sans text-xs text-[#4E665B]">
           Stored in Cloudflare KV. Unsubscribe anytime.
         </p>
 

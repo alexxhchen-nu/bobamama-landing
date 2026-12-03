@@ -191,13 +191,13 @@ const COMPANION_CARDS = {
   auntie: {
     name: 'Auntie Lin',
     role: 'Snack Lane',
-    src: '/assets/cards/cutouts/card_auntie_cutout.webp',
+    src: '/assets/sprites/spr_auntie_open.webp',
     alt: 'Auntie Lin character postcard',
   },
   driver: {
     name: 'Uncle Chen',
     role: 'Scooter Run',
-    src: '/assets/cards/cutouts/card_uncle_cutout.webp',
+    src: '/assets/sprites/spr_uncle_open.webp',
     alt: 'Uncle Chen character postcard',
   },
 } as const;

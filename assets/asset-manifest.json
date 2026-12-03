@@ -1293,8 +1293,8 @@
       "id": "spr_auntie_open",
       "featureId": "A-07",
       "track": "mvp",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1320,7 +1320,7 @@
         "doc_art_bible",
         "doc_character_sprites_spec"
       ],
-      "notes": "[Wave 2] External illustrator deliverable: Auntie Lin unlocked full-color sprite."
+      "notes": "[Wave 2] Native 768x768 true RGBA transparent cutout generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8XEC1306C5ZD0GARVGRV190, runId 2026-12-03-01 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "spr_uncle_locked",
@@ -1341,8 +1341,8 @@
       "id": "spr_uncle_open",
       "featureId": "A-07",
       "track": "mvp",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1368,7 +1368,7 @@
         "doc_art_bible",
         "doc_character_sprites_spec"
       ],
-      "notes": "[Wave 2] External illustrator deliverable: Uncle Chen unlocked full-color sprite."
+      "notes": "[Wave 2] Native 768x768 true RGBA transparent cutout generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8XEC132CCVK8GMF6TY75KX2, runId 2026-12-03-02 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "aud_tone_1",

@@ -7,7 +7,7 @@
 | 波次 | 磁盘已有 | 总数 |
 |---|---:|---:|
 | 第一波 · 着陆页与角色卡片 | 17 | 20 |
-| 第二波 · 章节场景与情绪立绘 | 11 | 19 |
+| 第二波 · 章节场景与情绪立绘 | 13 | 19 |
 | 第三波 · 台语真人语音 | 0 | 67 |
 | 已延后 · 旧版五层视差店面 | 0 | 7 |
 | 已完成 · 正式与矢量资产 | 40 | 40 |
@@ -51,8 +51,8 @@
 | [ ] | `spr_aming_shy` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_shy.webp` | - |
 | [ ] | `spr_aming_curious` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_curious.webp` | - |
 | [ ] | `spr_aming_celebrate` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_celebrate.webp` | - |
-| [ ] | `spr_auntie_open` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_auntie_open.webp` | - |
-| [ ] | `spr_uncle_open` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_uncle_open.webp` | - |
+| [ ] | `spr_auntie_open` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_auntie_open.webp` | - |
+| [ ] | `spr_uncle_open` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_uncle_open.webp` | - |
 | [ ] | `ch2_scene` | 待制作 | 场景/竖卡 | 1600x900 | `assets/scenes/ch2_snack_lane.webp` | `2026-12-01-02`（GPT Image 2 Ext (gpt-image-2-ext)） |
 | [ ] | `ch3_scene` | 待制作 | 场景/竖卡 | 1600x900 | `assets/scenes/ch3_scooter_run.webp` | `2026-12-01-03`（GPT Image 2 Ext (gpt-image-2-ext)） |
 | [ ] | `spr_grandpa_te_warm` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_grandpa_te_warm.webp` | `2026-12-02-14`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |

@@ -976,7 +976,7 @@ Constraints: Clean isolated character cutout on pure transparent background, zer
 - costUsd: `0.036432`
 - elapsedSec: `21.5`
 - outputSpec: `768x768 RGBA (pureAlpha=46.0%, webp=63.2KB, png=477.6KB)`
-- verdict: `accepted`
+- verdict: `superseded`
 - notes: `v2 zero-reference-bleed redesign of Brother A-Hao (阿豪): 90s Taipei indie-cinema heartthrob with tousled dark-espresso curtain-bangs hair, tiny silver earrings, dark navy vintage blazer with brass buttons and clean geometric crest, white shirt and loosened diagonal-striped necktie.`
 - prompt:
 ```text
@@ -1131,4 +1131,154 @@ Format & Layout: 1:1 square centered waist-up character sprite cutout, clean gen
 Subject: Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse.
 Expression & Pose: Playful amused half-smile, one eyebrow lightly raised in warm neighborhood humor, resting her chin gently on one curled hand while her other arm rests relaxed at her waist.
 Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks. Strictly NO boba tea cup, NO props, NO table or counter.
+```
+
+### Run `2026-12-03-01`
+- assetId: `spr_auntie_open`
+- targetPath: `assets/sprites/spr_auntie_open.webp` (plus lossless `assets/sprites/spr_auntie_open.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8XEC1306C5ZD0GARVGRV190`
+- referenceImages: `none` (text-only zero-bleed 1:1 transparent cutout matching cast style)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.03622`
+- elapsedSec: `26.1`
+- outputSpec: `768x768 RGBA (pureAlpha=44.1%, webp=96.6KB, png=601.2KB)`
+- verdict: `superseded`
+- notes: `Remade native 1:1 768x768 transparent RGBA sprite for spr_auntie_open matching flush-bottom geometry of all cast sprites.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Auntie Lin (林阿姨), an authentic, warm-hearted Taiwanese traditional snack-lane douhua stall owner in her early 50s: slightly wavy dark-chestnut shoulder-length hair pinned neatly back on one side with a small tortoiseshell clip, cheerful expressive crinkly eyes, warm everyday neighborhood smile, NO glasses. Wearing a soft muted sage-green linen work apron over a crisp breathable cream cotton short-sleeve collared blouse.
+Expression & Pose: Bright, welcoming neighborhood auntie smile with friendly crinkled eyes, looking warmly toward the viewer as she serves a fresh bowl.
+Body Pose: Relaxed waist-up three-quarter posture leaning slightly forward with lively energy, flush waist-up bottom edge.
+Props & Details: Holding a handcrafted speckled ceramic bowl of silky white Taiwanese tofu pudding (douhua) topped with peanuts and glossy dark tapioca pearls in her left hand while ladling golden syrup gently with a stainless ladle in her right hand (strictly NO table, NO counter, NO text).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+```
+
+### Run `2026-12-03-02`
+- assetId: `spr_uncle_open`
+- targetPath: `assets/sprites/spr_uncle_open.webp` (plus lossless `assets/sprites/spr_uncle_open.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8XEC132CCVK8GMF6TY75KX2`
+- referenceImages: `none` (text-only zero-bleed 1:1 transparent cutout matching cast style)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036204`
+- elapsedSec: `28.5`
+- outputSpec: `768x768 RGBA (pureAlpha=40.6%, webp=103.9KB, png=653.7KB)`
+- verdict: `superseded`
+- notes: `Remade native 1:1 768x768 transparent RGBA sprite for spr_uncle_open matching flush-bottom geometry of all cast sprites.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Uncle Chen (陳叔), an authentic, upbeat Taiwanese neighborhood scooter-delivery uncle in his late 40s: sun-tanned friendly face with hearty laugh lines, short salt-and-pepper bangs peeking beneath a classic cream-and-sage Taiwanese open-face scooter helmet with the clear visor flipped up and chin strap neatly buckled, NO glasses. Wearing a relaxed olive-sage cotton utility overshirt with rolled cuffs over a clean white cotton t-shirt.
+Expression & Pose: Big cheerful open grin with crinkly happy eyes and genuine neighborhood warmth, looking directly at the viewer.
+Body Pose: Lively waist-up front-facing posture leaning slightly forward as if handing over a fresh delivery, flush waist-up bottom edge.
+Props & Details: Holding out a neat kraft paper two-cup drink carrier with two clear iced pearl milk tea cups (with dark tapioca pearls and wide black straws) securely with both hands at chest height (strictly NO scooter, NO background, NO text or logos on the cups).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+```
+
+### Run `2026-12-03-03`
+- assetId: `spr_auntie_open`
+- targetPath: `assets/sprites/spr_auntie_open.webp` (plus lossless `assets/sprites/spr_auntie_open.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8XEXBNQ32CKZS5XJ447ZAAN`
+- referenceImages: `none` (unslop candid 1990s Taipei mid-action redesign, zero camera grin, zero uniform palette)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036324`
+- elapsedSec: `28.7`
+- outputSpec: `768x768 RGBA (pureAlpha=42.2%, webp=113.4KB, png=654.7KB)`
+- verdict: `accepted`
+- notes: `Unslopped candid 1990s Taipei film-still redesign of spr_auntie_open: off-camera gaze, authentic everyday props, non-uniform wardrobe, zero customer-service grin.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Auntie Lin (林阿姨), an authentic, down-to-earth Taiwanese traditional douhua stall auntie in her early 50s from a 1990s Taipei neighborhood film: slightly wavy dark-brown hair tied loosely back with a simple dark clip and natural stray wisps by her ears, warm weathered everyday Taiwanese face, NO glasses. Wearing a faded indigo-blue small-checked cotton work apron over a comfortable washed cream-white short-sleeve cotton t-shirt (strictly NO sage green).
+Expression & Pose: Candid, unposed expression looking DOWN intently at her bowl with calm focused eyes and a subtle, content closed-mouth half-smile (strictly NOT looking at the camera, NO wide open-mouth grin).
+Body Pose: Natural waist-up three-quarter working posture leaning slightly over her hands, flush waist-up bottom edge.
+Props & Details: Carefully ladling a silky slice of white Taiwanese tofu pudding (douhua) with a flat stainless skimmer ladle into a rustic speckled stoneware ceramic bowl with peanuts and dark tapioca pearls held steadily in her left hand (strictly NO table, NO counter, NO text).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+```
+
+### Run `2026-12-03-04`
+- assetId: `spr_uncle_open`
+- targetPath: `assets/sprites/spr_uncle_open.webp` (plus lossless `assets/sprites/spr_uncle_open.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8XEXBNJ1BTJ0YW2XVQ8W8EH`
+- referenceImages: `none` (unslop candid 1990s Taipei mid-action redesign, zero camera grin, zero uniform palette)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036312`
+- elapsedSec: `28.4`
+- outputSpec: `768x768 RGBA (pureAlpha=35.0%, webp=118.2KB, png=750.0KB)`
+- verdict: `accepted`
+- notes: `Unslopped candid 1990s Taipei film-still redesign of spr_uncle_open: off-camera gaze, authentic everyday props, non-uniform wardrobe, zero customer-service grin.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Uncle Chen (陳叔), a seasoned, wry-humored Taiwanese neighborhood scooter-delivery uncle in his late 40s from a 1990s Taipei street film: sun-tanned weathered face with light friendly stubble and character lines, short salt-and-pepper hair peeking beneath a slightly scuffed matte-white and faded-terracotta vintage open-face Taipei scooter helmet with the clear visor flipped up, NO glasses. Wearing a faded slate-blue cotton polo shirt under a worn washed denim utility vest (strictly NO sage green).
+Expression & Pose: Candid dry-humored expression squinting slightly downward-sideways with a subtle knowing half-smirk (strictly NOT grinning at the camera, NO wide open-mouth smile).
+Body Pose: Relaxed waist-up three-quarter posture leaning slightly to one side, flush waist-up bottom edge.
+Props & Details: Resting his right hand up on the rim of his pushed-up helmet visor while his left hand holds a small crumpled blank paper delivery slip at chest height (strictly ZERO text, ZERO letters, ZERO numbers on the paper, NO scooter, NO drinks).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+```
+
+### Run `2026-12-03-05`
+- assetId: `spr_yating_warm`
+- targetPath: `assets/sprites/spr_yating_warm.webp` (plus lossless `assets/sprites/spr_yating_warm.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8XEXBNM5JZ83RRDFV2V92XV`
+- referenceImages: `none` (unslop candid 1990s Taipei mid-action redesign, zero camera grin, zero uniform palette)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036204`
+- elapsedSec: `30.9`
+- outputSpec: `768x768 RGBA (pureAlpha=47.2%, webp=104.6KB, png=570.3KB)`
+- verdict: `accepted`
+- notes: `Unslopped candid 1990s Taipei film-still redesign of spr_yating_warm: off-camera gaze, authentic everyday props, non-uniform wardrobe, zero customer-service grin.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Ya-Ting (雅婷), a poised, cool-composed Taiwanese woman in her late 20s inspired by 1990s Taipei indie cinema: slender oval face, natural clean features, sleek straight jet-black hair tucked behind one ear under a tilted matte charcoal-black beret, NO glasses. Wearing a deep navy-blue sleeveless cotton top paired with a worn heavy natural-canvas florist tool waist-apron tied at the hip.
+Expression & Pose: Candid quiet concentration looking DOWN at the flowers in her hands with calm almond eyes and relaxed unposed neutral lips (strictly NOT posing for the camera, NOT a visual-novel stare).
+Body Pose: Natural candid waist-up three-quarter working posture with shoulders relaxed and angled slightly, flush waist-up bottom edge.
+Props & Details: Holding a small fresh bundle of white jasmine sprigs and green eucalyptus stems in her left hand while cleanly trimming a stem with dark iron florist shears in her right hand at chest height (strictly NO text, NO table).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
+```
+
+### Run `2026-12-03-06`
+- assetId: `spr_ahao_cheerful`
+- targetPath: `assets/sprites/spr_ahao_cheerful.webp` (plus lossless `assets/sprites/spr_ahao_cheerful.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8XEXBNM7NDFQD7Q19E2SRYC`
+- referenceImages: `none` (unslop candid 1990s Taipei mid-action redesign, zero camera grin, zero uniform palette)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.036292`
+- elapsedSec: `28.4`
+- outputSpec: `768x768 RGBA (pureAlpha=44.2%, webp=110.0KB, png=665.8KB)`
+- verdict: `accepted`
+- notes: `Unslopped candid 1990s Taipei film-still redesign of spr_ahao_cheerful: off-camera gaze, authentic everyday props, non-uniform wardrobe, zero customer-service grin.`
+- prompt:
+```text
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Brother A-Hao (阿豪), an authentic laid-back 1990s Taiwanese university student in his early 20s from a nostalgic Taipei street film: slightly tousled medium-short dark-brown hair with natural airy bangs, honest boyish everyday features (NOT overly glossy anime idol), NO glasses. Wearing a washed faded-burgundy cotton crewneck t-shirt under an unbuttoned worn stone-grey chambray overshirt, with the wide strap of a faded olive canvas messenger bag slung across his chest.
+Expression & Pose: Candid relaxed off-camera glance with easygoing slightly sleepy dark eyes and a faint natural closed-mouth half-smile (strictly NOT posing stiffly for the camera, NO exaggerated grin).
+Body Pose: Casual slouching waist-up three-quarter posture, flush waist-up bottom edge.
+Props & Details: Tucking a scuffed matte-black Taipei half-shell scooter helmet casually under his left arm while his right hand holds the thin classic red-and-white striped Taiwanese plastic bag sling carrying a clear iced amber tea cup with a straw (strictly ZERO text, ZERO logos on cup or bag).
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks.
 ```

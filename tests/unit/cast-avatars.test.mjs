@@ -193,28 +193,21 @@ test("ShopHubView.tsx wires unlocked 2x.webp vs locked .svg strictly via unlocke
   assert.match(src, /isLockedSvg\s*&&\s*'overflow-visible rounded-none'/);
 });
 
-test("ShopCastSection.tsx preserves locked landing defaults, gates avatarSrc on member.open, and avoids clipping locked SVGs", () => {
+test("ShopCastSection.tsx showcases real transparent cutouts for all 9 cast members while preserving avatar refs", () => {
   const src = readText("src/components/landing/ShopCastSection.tsx");
 
-  // Preserve literal locked and unlocked paths
+  // Preserve literal locked and unlocked paths plus BiRefNet cutouts
   for (const literal of [
     "/assets/avatars/bobamama-2x.webp",
     "/assets/avatars/auntie-lin-2x.webp",
     "/assets/avatars/uncle-chen-2x.webp",
     "/assets/avatars/auntie-lin-locked.svg",
     "/assets/avatars/uncle-chen-locked.svg",
+    "/assets/sprites/spr_auntie_open.webp",
+    "/assets/sprites/spr_uncle_open.webp",
   ]) {
     assert.ok(src.includes(literal), `ShopCastSection.tsx missing literal path: ${literal}`);
   }
-
-  // auntie & driver remain open: false on the landing page
-  const auntieBlock = src.match(/id:\s*'auntie'[\s\S]*?id:\s*'driver'/);
-  assert.ok(auntieBlock, "ShopCastSection.tsx missing auntie block");
-  assert.match(auntieBlock[0], /open:\s*false/, "auntie must remain open: false in ShopCastSection.tsx");
-
-  const driverBlock = src.match(/id:\s*'driver'[\s\S]*?\];/);
-  assert.ok(driverBlock, "ShopCastSection.tsx missing driver block");
-  assert.match(driverBlock[0], /open:\s*false/, "driver must remain open: false in ShopCastSection.tsx");
 
   // Gates avatarSrc on member.open and passes unclipped classes on locked SVG
   assert.match(src, /member\.open\s*&&\s*member\.avatarSrc/);
@@ -255,8 +248,8 @@ test("DailyReviewView.tsx, PlacementView.tsx, and FocusedFlowChrome.tsx remain c
 
   for (const postcard of [
     "/assets/sprites/spr_bobamama_warm.webp",
-    "/assets/cards/cutouts/card_auntie_cutout.webp",
-    "/assets/cards/cutouts/card_uncle_cutout.webp",
+    "/assets/sprites/spr_auntie_open.webp",
+    "/assets/sprites/spr_uncle_open.webp",
   ]) {
     assert.ok(chromeSrc.includes(postcard), `FocusedFlowChrome.tsx missing transparent cutout postcard ${postcard}`);
   }

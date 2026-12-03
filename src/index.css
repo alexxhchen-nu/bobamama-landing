@@ -51,43 +51,44 @@
 }
 
 /*
- * Bobamama Universal Editorial Paper Palette (zhongguose-grounded, zero green)
- * - 宣纸暖白 / 粉白 (#FCF9F2 / #FBF2E3)
- * - 荔肉白 (#F2E6CE)
- * - 茶褐 / 古铜褐 (#5D3D21 / #5C3719)
- * - 鹿皮褐 / 山鸡褐 (#D99156 / #986524)
- * - 檀褐 (#8E443D)
+ * Bobamama Taipei Morning Porcelain & Tea-Tile Palette (OKLCH-grounded, zero AI-slop cream)
+ * - Porcelain white ground (#F6F8F7)
+ * - Celadon tea-tile tint (#EAF2EE / #DCE9E2)
+ * - Deep oolong ink (#182D24)
+ * - Muted tea-leaf (#4E665B)
+ * - Matcha jade accent (#2D7352)
+ * - Boba amber highlight (#C87228)
  */
 :root {
   --radius: 0.75rem;
-  --background: #FCF9F2;
-  --foreground: #241912;
+  --background: #F6F8F7;
+  --foreground: #182D24;
   --card: #FFFFFF;
-  --card-foreground: #241912;
+  --card-foreground: #182D24;
   --popover: #FFFFFF;
-  --popover-foreground: #241912;
-  --primary: #5D3D21;
-  --primary-foreground: #FCF9F2;
-  --secondary: #FBF2E3;
-  --secondary-foreground: #5C3719;
-  --muted: #F5ECE0;
-  --muted-foreground: #6E5643;
-  --accent: #FBF2E3;
-  --accent-foreground: #5C3719;
-  --destructive: #8E443D;
-  --destructive-foreground: #FCF9F2;
-  --border: rgba(93, 61, 33, 0.18);
-  --input: rgba(93, 61, 33, 0.28);
-  --ring: #986524;
-  --oolong: #2F2016;
-  --oolong-light: #442E1E;
-  --ghibli-sky: #986524;
-  --meadow: #D99156;
-  --caramel: #D99156;
-  --paper-warm: #FBF2E3;
-  --paper-edge: #F2E6CE;
-  --ink: #241912;
-  --tea-brown: #5D3D21;
+  --popover-foreground: #182D24;
+  --primary: #2D7352;
+  --primary-foreground: #F6F8F7;
+  --secondary: #EAF2EE;
+  --secondary-foreground: #182D24;
+  --muted: #E4EDE8;
+  --muted-foreground: #4E665B;
+  --accent: #EAF2EE;
+  --accent-foreground: #182D24;
+  --destructive: #A63D33;
+  --destructive-foreground: #F6F8F7;
+  --border: rgba(24, 45, 36, 0.16);
+  --input: rgba(24, 45, 36, 0.26);
+  --ring: #2D7352;
+  --oolong: #182D24;
+  --oolong-light: #264538;
+  --ghibli-sky: #2D7352;
+  --meadow: #2D7352;
+  --caramel: #C87228;
+  --paper-warm: #EAF2EE;
+  --paper-edge: #D5E4DC;
+  --ink: #182D24;
+  --tea-brown: #2D7352;
 }
 
 @theme inline {
@@ -139,7 +140,7 @@
   }
   body {
     @apply bg-background text-foreground font-serif antialiased overflow-x-clip;
-    background-color: #FCF9F2;
+    background-color: #F6F8F7;
     font-optical-sizing: auto;
   }
   h1, h2, h3 {
@@ -149,105 +150,117 @@
     color: var(--foreground);
     text-wrap: balance;
   }
+  p {
+    text-wrap: pretty;
+  }
 }
 
-/* Superr-inspired high-contrast 3D tactile paper stamp controls */
+/* Crisp Taipei porcelain & oolong tactile controls */
 .btn-stamp {
-  border: 1.5px solid #241912;
-  background-color: #FCF9F2;
-  color: #241912;
-  box-shadow: 0 3px 0 #241912;
+  border: 1.5px solid #182D24;
+  background-color: #FFFFFF;
+  color: #182D24;
+  box-shadow: 0 3px 0 #182D24;
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
 }
 .btn-stamp:hover:not(:disabled) {
   transform: translateY(-2px);
-  background-color: #FBF2E3;
-  box-shadow: 0 5px 0 #241912;
+  background-color: #EAF2EE;
+  box-shadow: 0 5px 0 #182D24;
 }
 .btn-stamp:active:not(:disabled) {
-  transform: translateY(2px);
-  background-color: #F2E6CE;
-  box-shadow: 0 0.5px 0 #241912;
+  transform: translateY(2px) scale(0.98);
+  background-color: #DCE9E2;
+  box-shadow: 0 0.5px 0 #182D24;
 }
 
 .btn-stamp-dark {
-  border: 1.5px solid #241912;
-  background-color: #241912;
-  color: #FCF9F2;
-  box-shadow: 0 3px 0 #986524;
+  border: 1.5px solid #182D24;
+  background-color: #182D24;
+  color: #F6F8F7;
+  box-shadow: 0 3px 0 #2D7352;
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease;
 }
 .btn-stamp-dark:hover:not(:disabled) {
   transform: translateY(-2px);
-  background-color: #3B2616;
-  box-shadow: 0 5px 0 #986524;
+  background-color: #264538;
+  box-shadow: 0 5px 0 #2D7352;
 }
 .btn-stamp-dark:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 0.5px 0 #986524;
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 0.5px 0 #2D7352;
 }
 
-/* High-contrast 3D tactile nav pills (flat at rest, crisp stamped lift on hover/active) */
+/* Tactile nav links (clean at rest, crisp celadon lift on hover) */
 .nav-pill-3d {
   border: 1.5px solid transparent;
-  color: #5D3D21;
+  color: #4E665B;
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 .nav-pill-3d:hover {
-  color: #241912;
-  background-color: #FBF2E3;
-  border-color: #241912;
-  box-shadow: 0 2.5px 0 #241912;
+  color: #182D24;
+  background-color: #EAF2EE;
+  border-color: #182D24;
+  box-shadow: 0 2.5px 0 #182D24;
   transform: translateY(-1.5px);
 }
 .nav-pill-3d:active {
-  color: #241912;
-  background-color: #F2E6CE;
-  border-color: #241912;
-  box-shadow: 0 0.5px 0 #241912;
+  color: #182D24;
+  background-color: #DCE9E2;
+  border-color: #182D24;
+  box-shadow: 0 0.5px 0 #182D24;
   transform: translateY(1.5px);
 }
 
-/* Tactile 3D paper option/card rows for quizzes and hub entries */
+/* Tactile option/card rows */
 .option-3d {
-  border: 1.5px solid rgba(36, 25, 18, 0.28);
+  border: 1.5px solid rgba(24, 45, 36, 0.24);
   background-color: #FFFFFF;
-  color: #241912;
-  box-shadow: 0 2.5px 0 rgba(36, 25, 18, 0.14);
+  color: #182D24;
+  box-shadow: 0 2.5px 0 rgba(24, 45, 36, 0.12);
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease;
 }
 .option-3d:hover:not(:disabled) {
-  background-color: #FBF2E3;
-  border-color: #241912;
-  box-shadow: 0 4px 0 #241912;
+  background-color: #EAF2EE;
+  border-color: #182D24;
+  box-shadow: 0 4px 0 #182D24;
   transform: translateY(-2px);
 }
 .option-3d:active:not(:disabled) {
   transform: translateY(1.5px);
-  box-shadow: 0 0.5px 0 #241912;
+  box-shadow: 0 0.5px 0 #182D24;
 }
 .option-3d-active {
-  border: 1.5px solid #241912;
-  background-color: #241912;
-  color: #FCF9F2;
-  box-shadow: 0 3px 0 var(--scene-accent, #986524);
+  border: 1.5px solid #182D24;
+  background-color: #182D24;
+  color: #F6F8F7;
+  box-shadow: 0 3px 0 var(--scene-accent, #2D7352);
   transform: translateY(-1px);
 }
 
 .paper-frame {
   background-color: #FFFFFF;
-  border: 1px solid rgba(36, 25, 18, 0.78);
-  box-shadow: 3px 4px 0 rgba(93, 61, 33, 0.14);
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1.5px solid #182D24;
+  box-shadow: 4px 5px 0 rgba(45, 115, 82, 0.2);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .paper-frame:hover {
-  box-shadow: 5px 7px 0 rgba(93, 61, 33, 0.17);
+  box-shadow: 5px 7px 0 rgba(45, 115, 82, 0.28);
 }
 
 .paper-sheet {
   background-color: #FFFFFF;
-  border: 1px solid rgba(93, 61, 33, 0.22);
-  box-shadow: 2px 3px 0 rgba(93, 61, 33, 0.07);
+  border: 1.5px solid rgba(24, 45, 36, 0.2);
+  box-shadow: 2px 3px 0 rgba(24, 45, 36, 0.08);
+}
+
+/* Taipei ceramic celadon wall tile backdrop for the interactive shop counter stage */
+.tile-stage {
+  background-color: #EAF2EE;
+  background-image:
+    linear-gradient(to right, rgba(45, 115, 82, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 115, 82, 0.09) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
 @keyframes paper-settle {

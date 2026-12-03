@@ -8,19 +8,19 @@ const POSTCARDS = [
   {
     assetId: 'bobamama-characters',
     alt: "First-person sunlit view across Grandma Bobamama's pearl milk tea counter in Taipei",
-    caption: "Grandma's counter · Morning shift",
+    caption: "Grandma's counter, morning shift",
     tilt: 'md:-rotate-[1.8deg] md:translate-y-1',
   },
   {
     assetId: 'ch2-snack-lane',
     alt: "Auntie Lin's steaming douhua stall down the sunlit Taipei snack lane",
-    caption: "Auntie Lin's stall · Snack lane",
+    caption: "Auntie Lin's stall, snack lane",
     tilt: 'md:rotate-0',
   },
   {
     assetId: 'ch3-scooter-run',
     alt: "Uncle Chen's scooter delivery run through a quiet morning Taipei alley",
-    caption: "Uncle Chen's run · Back alley",
+    caption: "Uncle Chen's run, back alley",
     tilt: 'md:rotate-[1.6deg] md:translate-y-1',
   },
 ] as const;
@@ -30,13 +30,13 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
     <section
       id="heritage"
       aria-labelledby="our-story-heading"
-      className="relative overflow-x-clip bg-[#FCF9F2] py-20 sm:py-28 px-5 sm:px-6"
+      className="relative overflow-x-clip bg-[#F6F8F7] py-18 sm:py-24 px-5 sm:px-6 border-t border-[#182D24]/10"
     >
       {/* Opening letter column */}
-      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.1rem] sm:text-[1.18rem] leading-[1.82] text-[#35261B]">
+      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.1rem] sm:text-[1.18rem] leading-[1.82] text-[#182D24]">
         <h2
           id="our-story-heading"
-          className="text-4xl sm:text-5xl text-[#241912] mb-1"
+          className="text-4xl sm:text-5xl text-[#182D24] mb-1"
         >
           Our Story
         </h2>
@@ -64,7 +64,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
               className={`group transition-transform duration-300 ease-out hover:rotate-0 hover:-translate-y-1 ${card.tilt}`}
             >
               <div className="paper-frame p-1.5">
-                <div className="aspect-[16/10] overflow-hidden bg-[#FBF2E3]">
+                <div className="aspect-[16/10] overflow-hidden bg-[#EAF2EE]">
                   <ResponsivePicture
                     assetId={card.assetId}
                     alt={card.alt}
@@ -73,7 +73,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
                   />
                 </div>
               </div>
-              <figcaption className="mt-2.5 text-center font-mono text-[11px] tracking-wide text-[#6E5643]">
+              <figcaption className="mt-2.5 text-center font-sans text-xs text-[#4E665B]">
                 {card.caption}
               </figcaption>
             </figure>
@@ -82,7 +82,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
       </div>
 
       {/* Closing letter column + handwritten signature */}
-      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.0625rem] sm:text-[1.125rem] leading-[1.8] text-[#35261B]">
+      <div className="mx-auto max-w-[540px] flex flex-col gap-6 font-serif text-[1.0625rem] sm:text-[1.125rem] leading-[1.8] text-[#182D24]">
         <p>
           So we built Bobamama around what a heritage ear already recognizes.
           Instead of memorizing loose words, you sit at a familiar counter,
@@ -101,7 +101,7 @@ export function OurStorySection({ onOpenApp }: OurStorySectionProps) {
             <svg
               aria-hidden="true"
               viewBox="0 0 180 42"
-              className="w-36 h-9 text-[#D99156]"
+              className="w-36 h-9 text-[#2D7352]"
               fill="none"
             >
               <path

@@ -16,27 +16,26 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FCF9F2] text-[#241912]">
+    <div className="min-h-screen flex flex-col bg-[#F6F8F7] text-[#182D24]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-[#241912] text-[#FCF9F2] px-4 py-2 rounded-full font-sans text-sm"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-[#182D24] text-[#F6F8F7] px-4 py-2 rounded-full font-sans text-sm"
       >
         Skip to content
       </a>
 
-      {/* Superr-minimal floating warm-paper bar */}
-      <header className="sticky top-0 z-40 bg-[#FCF9F2]/90 backdrop-blur-md">
-        <div className="mx-auto max-w-5xl h-16 px-5 sm:px-6 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-[#F6F8F7]/92 backdrop-blur-md border-b border-[#182D24]/10">
+        <div className="mx-auto max-w-6xl h-16 px-5 sm:px-6 flex items-center justify-between gap-4">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="flex items-center gap-2.5 text-2xl tracking-tight text-[#241912] shrink-0"
+            className="flex items-center gap-2.5 text-2xl tracking-tight text-[#182D24] shrink-0"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            <span className="inline-flex items-center justify-center size-8 rounded-full border border-[#241912]/80 bg-[#FBF2E3] shadow-[0_1.5px_0_#241912] transition-transform duration-200 hover:-rotate-6">
+            <span className="inline-flex items-center justify-center size-8 rounded-full border border-[#182D24] bg-[#EAF2EE] shadow-[0_1.5px_0_#182D24] transition-transform duration-200 hover:-rotate-6">
               <img src="/favicon.svg" alt="" width={18} height={18} className="size-4.5 shrink-0" />
             </span>
             <span>Bobamama</span>
@@ -74,20 +73,17 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       </header>
 
       <main id="main-content" className="flex-1">
-        {/* Editorial Storybook Hero */}
-        <section className="px-5 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28">
-          <div className="mx-auto max-w-5xl flex flex-col items-center gap-14 sm:gap-16">
-            <div className="mx-auto max-w-[620px] text-center flex flex-col items-center gap-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#986524]">
-                Taipei Morning · Taiwanese Hokkien
-              </p>
-              <h1 className="text-5xl sm:text-6xl md:text-[4.5rem] leading-[1.03] tracking-tight text-[#241912]">
-                Learn Taiwanese in <em className="italic text-[#5D3D21]">grandma&apos;s</em> boba shop
+        {/* Taipei Morning Porcelain Hero: asymmetric split on desktop, illustration forward */}
+        <section className="px-5 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
+          <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-10 lg:gap-12 items-center">
+            <div className="flex flex-col items-start gap-5">
+              <h1 className="text-5xl sm:text-6xl leading-[1.03] tracking-tight text-[#182D24]">
+                Learn Taiwanese in grandma&apos;s boba shop
               </h1>
-              <p className="font-serif text-lg sm:text-[1.25rem] leading-[1.72] text-[#6E5643] max-w-[42ch]">
-                You grew up hearing Taiwanese at home. Practice speaking it back with clear tones, one conversation at a time.
+              <p className="font-serif text-lg sm:text-[1.2rem] leading-[1.7] text-[#4E665B] max-w-[38ch]">
+                You grew up hearing Taiwanese at home. Practice speaking it back with clear tones, one counter conversation at a time.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2 font-sans">
+              <div className="flex flex-wrap items-center gap-3 pt-1 font-sans">
                 <a
                   href="#waitlist"
                   className="btn-stamp-dark inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-medium"
@@ -103,56 +99,56 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   <ArrowRight className="size-4" />
                 </button>
               </div>
-              <p className="font-sans text-xs text-[#6E5643]">
+              <p className="font-sans text-xs text-[#4E665B]">
                 Free to join. Chapters 1 to 3 are open in the prototype now.
               </p>
             </div>
 
-            <figure className="w-full max-w-4xl group">
-              <div className="paper-frame p-2 sm:p-2.5 md:-rotate-[0.4deg] group-hover:rotate-0">
-                <div className="aspect-[16/9] overflow-hidden bg-[#FBF2E3]">
+            <figure className="w-full">
+              <div className="paper-frame p-2 sm:p-2.5 rounded-xl">
+                <div className="aspect-[16/9] overflow-hidden rounded-lg bg-[#EAF2EE]">
                   <ResponsivePicture
                     assetId="bobamama-shop-hero"
                     alt="First-person Studio Ghibli morning view across Grandma Bobamama's Taipei pearl milk tea stall"
-                    sizes="(max-width: 1024px) 100vw, 896px"
+                    sizes="(max-width: 1024px) 100vw, 680px"
                     priority
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+                    className="w-full h-full object-cover"
                   />
                 </div>
               </div>
-              <figcaption className="mt-3.5 text-center font-mono text-[11px] tracking-wide text-[#6E5643]">
-                Morning shift at Ah-ma&apos;s stall · Pull up a stool and order in Taiwanese
+              <figcaption className="mt-3 text-left font-sans text-xs text-[#4E665B]">
+                Morning shift at Ah-ma&apos;s counter. Pull up a stool and order in Taiwanese.
               </figcaption>
             </figure>
           </div>
         </section>
 
-        <ShopCastSection onPearl={() => notifyPearl('+1 pearl from the counter!')} />
+        <ShopCastSection />
 
-        <ToneStallSection onCorrect={() => notifyPearl('+1 pearl · Clean Tone 2!')} />
+        <ToneStallSection onCorrect={() => {}} />
 
         <OurStorySection onOpenApp={() => onNavigate('/app')} />
 
-        <WaitlistSection onJoined={() => notifyPearl('+1 pearl — seat saved!')} />
+        <WaitlistSection onJoined={() => notifyPearl('Seat saved on the waitlist.')} />
       </main>
 
-      <footer className="border-t border-[#5D3D21]/12 bg-[#FCF9F2] text-[#241912] py-14 px-5 sm:px-6">
+      <footer className="border-t border-[#182D24]/12 bg-[#F6F8F7] text-[#182D24] py-14 px-5 sm:px-6">
         <div className="mx-auto max-w-[540px] flex flex-col gap-4">
-          <div className="flex items-center gap-2 text-2xl text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>
+          <div className="flex items-center gap-2 text-2xl text-[#182D24]" style={{ fontFamily: 'var(--font-display)' }}>
             <img src="/favicon.svg" alt="" width={18} height={18} className="size-4.5" />
             <span>Bobamama</span>
           </div>
-          <p className="font-serif text-sm text-[#6E5643] leading-relaxed">
+          <p className="font-serif text-sm text-[#4E665B] leading-relaxed">
             Design prototype. Native Taiwanese audio recordings are in progress; all drills work 100% visually.
           </p>
-          <div className="flex flex-wrap items-center gap-5 pt-1 font-sans text-sm text-[#5D3D21]">
+          <div className="flex flex-wrap items-center gap-5 pt-1 font-sans text-sm text-[#2D7352]">
             <a
               href="/app"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/app');
               }}
-              className="underline decoration-[#D99156] underline-offset-4 hover:text-[#241912]"
+              className="underline decoration-[#C87228] underline-offset-4 hover:text-[#182D24]"
             >
               Interactive App
             </a>
@@ -162,7 +158,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 e.preventDefault();
                 onNavigate('/privacy');
               }}
-              className="underline decoration-[#D99156] underline-offset-4 hover:text-[#241912]"
+              className="underline decoration-[#C87228] underline-offset-4 hover:text-[#182D24]"
             >
               Privacy
             </a>
@@ -172,7 +168,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                 e.preventDefault();
                 onNavigate('/terms');
               }}
-              className="underline decoration-[#D99156] underline-offset-4 hover:text-[#241912]"
+              className="underline decoration-[#C87228] underline-offset-4 hover:text-[#182D24]"
             >
               Terms
             </a>
