@@ -163,6 +163,7 @@ export function DailyReviewView({
           statusLabel={picked === null ? 'Boba Pot' : isCorrect ? 'Spot on!' : 'Try again'}
           align="center"
           reactState={picked === null ? 'idle' : isCorrect ? 'ok' : 'warn'}
+          emotion={picked === null ? 'listen' : isCorrect ? 'proud' : 'encourage'}
         />
 
         <div className="flex flex-col justify-center gap-7 min-w-0">

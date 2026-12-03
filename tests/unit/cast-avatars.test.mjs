@@ -254,11 +254,11 @@ test("DailyReviewView.tsx, PlacementView.tsx, and FocusedFlowChrome.tsx remain c
   }
 
   for (const postcard of [
-    "/assets/cards/card_bobamama.webp",
-    "/assets/cards/card_auntie.webp",
-    "/assets/cards/card_uncle.webp",
+    "/assets/sprites/spr_bobamama_warm.webp",
+    "/assets/cards/cutouts/card_auntie_cutout.webp",
+    "/assets/cards/cutouts/card_uncle_cutout.webp",
   ]) {
-    assert.ok(chromeSrc.includes(postcard), `FocusedFlowChrome.tsx missing 2:3 postcard ${postcard}`);
+    assert.ok(chromeSrc.includes(postcard), `FocusedFlowChrome.tsx missing transparent cutout postcard ${postcard}`);
   }
   assert.doesNotMatch(chromeSrc, /\/assets\/avatars\//, "FocusedFlowChrome.tsx must not switch 2:3 postcards to 1:1 avatars");
 });

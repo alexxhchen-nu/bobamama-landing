@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { resolveBobamamaEmotionCard, type BobamamaEmotion } from '@/lib/bobamama-emotions';
 
 interface FocusedTopBarProps {
   backLabel?: string;
@@ -177,25 +178,26 @@ export interface CompanionPostcardProps {
   statusLabel: string;
   align?: 'center' | 'start';
   reactState?: 'idle' | 'ok' | 'warn';
+  emotion?: BobamamaEmotion | string | null;
 }
 
 const COMPANION_CARDS = {
   grandma: {
     name: 'Bobamama',
     role: 'Stall Owner',
-    src: '/assets/cards/card_bobamama.webp',
+    src: '/assets/sprites/spr_bobamama_warm.webp',
     alt: 'Grandma Bobamama character postcard',
   },
   auntie: {
     name: 'Auntie Lin',
     role: 'Snack Lane',
-    src: '/assets/cards/card_auntie.webp',
+    src: '/assets/cards/cutouts/card_auntie_cutout.webp',
     alt: 'Auntie Lin character postcard',
   },
   driver: {
     name: 'Uncle Chen',
     role: 'Scooter Run',
-    src: '/assets/cards/card_uncle.webp',
+    src: '/assets/cards/cutouts/card_uncle_cutout.webp',
     alt: 'Uncle Chen character postcard',
   },
 } as const;
@@ -205,8 +207,11 @@ export function CompanionPostcard({
   statusLabel,
   align = 'center',
   reactState = 'idle',
+  emotion = null,
 }: CompanionPostcardProps) {
   const info = COMPANION_CARDS[character];
+  const cardSrc =
+    character === 'grandma' ? resolveBobamamaEmotionCard(emotion, reactState) : info.src;
   return (
     <aside
       className={cn(
@@ -225,7 +230,7 @@ export function CompanionPostcard({
         )}
       >
         <div className="relative aspect-[2/3] overflow-hidden bg-[#FBF2E3] outline outline-1 outline-[#241912]/10">
-          <img src={info.src} alt={info.alt} className="w-full h-full object-cover" />
+          <img src={cardSrc} alt={info.alt} className="w-full h-full object-contain object-bottom px-2 pt-4" />
         </div>
         <div className="text-center border-t border-dashed border-[#5D3D21]/25 pt-2">
           <p className="text-xl leading-tight text-[#241912]" style={{ fontFamily: 'var(--font-display)' }}>

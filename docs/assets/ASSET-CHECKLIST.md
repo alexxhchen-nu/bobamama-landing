@@ -7,7 +7,7 @@
 | 波次 | 磁盘已有 | 总数 |
 |---|---:|---:|
 | 第一波 · 着陆页与角色卡片 | 17 | 20 |
-| 第二波 · 章节场景与情绪立绘 | 7 | 19 |
+| 第二波 · 章节场景与情绪立绘 | 11 | 19 |
 | 第三波 · 台语真人语音 | 0 | 67 |
 | 已延后 · 旧版五层视差店面 | 0 | 7 |
 | 已完成 · 正式与矢量资产 | 40 | 40 |
@@ -43,10 +43,10 @@
 |---|---|---|---|---|---|---|
 | [ ] | `scene_ch1_opening` | 待制作 | 场景/竖卡 | 1600x900 | `assets/scenes/ch1-boba-shop-opening.webp` | - |
 | [ ] | `spr_bobamama_warm` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_warm.webp` | `2026-12-02-13`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
-| [ ] | `spr_bobamama_listen` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_listen.webp` | - |
-| [ ] | `spr_bobamama_encourage` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_encourage.webp` | - |
-| [ ] | `spr_bobamama_proud` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_proud.webp` | - |
-| [ ] | `spr_bobamama_tease` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_tease.webp` | - |
+| [ ] | `spr_bobamama_listen` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_listen.webp` | - |
+| [ ] | `spr_bobamama_encourage` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_encourage.webp` | - |
+| [ ] | `spr_bobamama_proud` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_proud.webp` | - |
+| [ ] | `spr_bobamama_tease` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_bobamama_tease.webp` | - |
 | [ ] | `spr_aming_cheerful` | 过渡原型 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_cheerful.webp` | - |
 | [ ] | `spr_aming_shy` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_shy.webp` | - |
 | [ ] | `spr_aming_curious` | 待制作 | 情绪立绘 | 768x768 | `assets/sprites/spr_aming_curious.webp` | - |

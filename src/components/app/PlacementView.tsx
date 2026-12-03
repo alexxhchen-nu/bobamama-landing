@@ -104,6 +104,7 @@ export function PlacementView({
           statusLabel={selectedOpt ? 'Listening' : 'Ear Check'}
           align="center"
           reactState={selectedOpt ? 'ok' : 'idle'}
+          emotion={selectedOpt ? 'listen' : 'warm'}
         />
 
         <div className="flex flex-col justify-center gap-7 min-w-0">

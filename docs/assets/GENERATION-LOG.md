@@ -1032,3 +1032,103 @@ Constraints: Clean isolated character cutout on pure transparent background, zer
 ```text
 python scripts/remove-bg.py assets/cards --out-dir assets/cards/cutouts --model birefnet-general
 ```
+
+### Run `2026-12-02-26`
+- assetId: `spr_bobamama_listen`
+- targetPath: `assets/sprites/spr_bobamama_listen.webp` (plus lossless `assets/sprites/spr_bobamama_listen.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8X5SWCX69PJTQCBNCW0Q69H`
+- referenceImages: `assets/sprites/spr_bobamama_warm.png` (Delta Lock identity_lock, cup-free waist-up transparent cutout)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.042766`
+- elapsedSec: `26.5`
+- outputSpec: `768x768 RGBA (pureAlpha=46.0%, webp=109.3KB, png=571.8KB)`
+- verdict: `accepted`
+- notes: `Cup-free 768x768 transparent RGBA Bobamama 'listen' expression matching spr_bobamama_warm.png flush-bottom geometry.`
+- prompt:
+```text
+Keep Grandma Bobamama's exact face, silver bun hairstyle, thin round wire glasses, sage-green rolled-sleeve blouse, linen-cream apron, line weight, cel-shading, framing, waist-up crop, and pure transparent alpha background 100% identical to the reference image. Change ONLY her facial expression and hand gesture below. Strictly NO boba cup, NO glass, NO counter, NO props.
+
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse.
+Expression & Pose: Leaning slightly closer with bright attentive warm eyes and a soft reassuring smile, head tilted gently in patient listening, both hands softly curled into loose gentle fists held close to her chest in quiet anticipation.
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks. Strictly NO boba tea cup, NO props, NO table or counter.
+```
+
+### Run `2026-12-02-27`
+- assetId: `spr_bobamama_encourage`
+- targetPath: `assets/sprites/spr_bobamama_encourage.webp` (plus lossless `assets/sprites/spr_bobamama_encourage.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8X5SWVMP5HTT0684P5KY37B`
+- referenceImages: `assets/sprites/spr_bobamama_warm.png` (Delta Lock identity_lock, cup-free waist-up transparent cutout)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.042746`
+- elapsedSec: `27.1`
+- outputSpec: `768x768 RGBA (pureAlpha=44.1%, webp=109.2KB, png=597.5KB)`
+- verdict: `accepted`
+- notes: `Cup-free 768x768 transparent RGBA Bobamama 'encourage' expression matching spr_bobamama_warm.png flush-bottom geometry.`
+- prompt:
+```text
+Keep Grandma Bobamama's exact face, silver bun hairstyle, thin round wire glasses, sage-green rolled-sleeve blouse, linen-cream apron, line weight, cel-shading, framing, waist-up crop, and pure transparent alpha background 100% identical to the reference image. Change ONLY her facial expression and hand gesture below. Strictly NO boba cup, NO glass, NO counter, NO props.
+
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse.
+Expression & Pose: Gentle reassuring smile with soft eyebrows, lightly gesturing with one open palm turned gently upward in warmth as if saying take your time, other hand resting relaxed near her waist.
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks. Strictly NO boba tea cup, NO props, NO table or counter.
+```
+
+### Run `2026-12-02-28`
+- assetId: `spr_bobamama_proud`
+- targetPath: `assets/sprites/spr_bobamama_proud.webp` (plus lossless `assets/sprites/spr_bobamama_proud.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8X5SW8TJKTW3CZ5Q54NBQTR`
+- referenceImages: `assets/sprites/spr_bobamama_warm.png` (Delta Lock identity_lock, cup-free waist-up transparent cutout)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.04273`
+- elapsedSec: `26.3`
+- outputSpec: `768x768 RGBA (pureAlpha=47.2%, webp=111.7KB, png=566.7KB)`
+- verdict: `accepted`
+- notes: `Cup-free 768x768 transparent RGBA Bobamama 'proud' expression matching spr_bobamama_warm.png flush-bottom geometry.`
+- prompt:
+```text
+Keep Grandma Bobamama's exact face, silver bun hairstyle, thin round wire glasses, sage-green rolled-sleeve blouse, linen-cream apron, line weight, cel-shading, framing, waist-up crop, and pure transparent alpha background 100% identical to the reference image. Change ONLY her facial expression and hand gesture below. Strictly NO boba cup, NO glass, NO counter, NO props.
+
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse.
+Expression & Pose: Beaming joyful smile with crinkled happy eyes and open happy laugh, clapping both hands softly together in front of her chest in proud celebration.
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks. Strictly NO boba tea cup, NO props, NO table or counter.
+```
+
+### Run `2026-12-02-29`
+- assetId: `spr_bobamama_tease`
+- targetPath: `assets/sprites/spr_bobamama_tease.webp` (plus lossless `assets/sprites/spr_bobamama_tease.png`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8X5SWTWEWE1K7MJPMCXMK8J`
+- referenceImages: `assets/sprites/spr_bobamama_warm.png` (Delta Lock identity_lock, cup-free waist-up transparent cutout)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- costUsd: `0.042746`
+- elapsedSec: `26.8`
+- outputSpec: `768x768 RGBA (pureAlpha=47.8%, webp=106.6KB, png=556.5KB)`
+- verdict: `accepted`
+- notes: `Cup-free 768x768 transparent RGBA Bobamama 'tease' expression matching spr_bobamama_warm.png flush-bottom geometry.`
+- prompt:
+```text
+Keep Grandma Bobamama's exact face, silver bun hairstyle, thin round wire glasses, sage-green rolled-sleeve blouse, linen-cream apron, line weight, cel-shading, framing, waist-up crop, and pure transparent alpha background 100% identical to the reference image. Change ONLY her facial expression and hand gesture below. Strictly NO boba cup, NO glass, NO counter, NO props.
+
+Classic 1990s-2010s Japanese theatrical hand-drawn anime character cel (Studio Ghibli cel-animation aesthetic), crisp organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shading and fresh morning daylight rim highlights. Isolated character sprite only, pure empty transparent alpha background.
+
+Format & Layout: 1:1 square centered waist-up character sprite cutout, clean generous margin around head and shoulders, isolated solely on a pure transparent background with NO background scenery, NO counter, NO room, NO sky, NO floor shadow.
+Subject: Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse.
+Expression & Pose: Playful amused half-smile, one eyebrow lightly raised in warm neighborhood humor, resting her chin gently on one curled hand while her other arm rests relaxed at her waist.
+Constraints: Clean isolated character cutout on pure transparent background, zero cast floor shadow, zero text, zero letters, zero watermarks. Strictly NO boba tea cup, NO props, NO table or counter.
+```

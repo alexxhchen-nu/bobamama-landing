@@ -1014,8 +1014,8 @@
       "id": "spr_bobamama_listen",
       "featureId": "A-07",
       "track": "mvp",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1041,14 +1041,14 @@
         "doc_art_bible",
         "doc_character_sprites_spec"
       ],
-      "notes": "[Wave 2] Bobamama attentive listening portrait sprite (768x768, anchor [0.5, 0.85])."
+      "notes": "[Wave 2] Cup-free true RGBA 768x768 transparent Bobamama 'listen' sprite generated via APIMart Delta Lock from spr_bobamama_warm.png (gpt-image-2.6-sunburst, background=transparent, task_01M8X5SWCX69PJTQCBNCW0Q69H, runId 2026-12-02-26 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "spr_bobamama_encourage",
       "featureId": "A-07",
       "track": "mvp",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1074,14 +1074,14 @@
         "doc_art_bible",
         "doc_character_sprites_spec"
       ],
-      "notes": "[Wave 2] Bobamama encouraging retry portrait sprite (768x768, anchor [0.5, 0.85])."
+      "notes": "[Wave 2] Cup-free true RGBA 768x768 transparent Bobamama 'encourage' sprite generated via APIMart Delta Lock from spr_bobamama_warm.png (gpt-image-2.6-sunburst, background=transparent, task_01M8X5SWVMP5HTT0684P5KY37B, runId 2026-12-02-27 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "spr_bobamama_proud",
       "featureId": "A-07",
       "track": "mvp",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1107,14 +1107,14 @@
         "doc_art_bible",
         "doc_character_sprites_spec"
       ],
-      "notes": "[Wave 2] Bobamama proud celebration portrait sprite (768x768, anchor [0.5, 0.85])."
+      "notes": "[Wave 2] Cup-free true RGBA 768x768 transparent Bobamama 'proud' sprite generated via APIMart Delta Lock from spr_bobamama_warm.png (gpt-image-2.6-sunburst, background=transparent, task_01M8X5SW8TJKTW3CZ5Q54NBQTR, runId 2026-12-02-28 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "spr_bobamama_tease",
       "featureId": "A-07",
       "track": "mvp",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1140,7 +1140,7 @@
         "doc_art_bible",
         "doc_character_sprites_spec"
       ],
-      "notes": "[Wave 2] Bobamama playful teasing portrait sprite (768x768, anchor [0.5, 0.85])."
+      "notes": "[Wave 2] Cup-free true RGBA 768x768 transparent Bobamama 'tease' sprite generated via APIMart Delta Lock from spr_bobamama_warm.png (gpt-image-2.6-sunburst, background=transparent, task_01M8X5SWTWEWE1K7MJPMCXMK8J, runId 2026-12-02-29 in docs/assets/GENERATION-LOG.md)."
     },
     {
       "id": "spr_aming_cheerful",

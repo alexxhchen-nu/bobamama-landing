@@ -149,6 +149,7 @@ export function ChapterStoryView({
               ok: false,
               title: fb?.title || `Try Tone ${targetSyl.surfaceTone} instead`,
               body: fb?.body || `You picked Tone ${pickedTone}; this syllable lands on Tone ${targetSyl.surfaceTone}.`,
+              spriteId: fb?.spriteId || 'spr_bobamama_encourage',
             };
           })()
       : null;
@@ -251,6 +252,14 @@ export function ChapterStoryView({
             : ''
           : '';
 
+  const companionEmotion = feedback
+    ? feedback.ok
+      ? 'proud'
+      : ('spriteId' in feedback && feedback.spriteId) || 'encourage'
+    : isLearnerTurn
+      ? 'listen'
+      : 'warm';
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 mx-auto max-w-[920px] w-full px-5 sm:px-6 py-6 sm:py-9 grid grid-cols-1 lg:grid-cols-[232px_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
@@ -259,6 +268,7 @@ export function ChapterStoryView({
           statusLabel={feedback ? (feedback.ok ? 'Spot on!' : 'Listen again') : `Turn ${turn.turn}/${dialogue.length}`}
           align="start"
           reactState={!feedback ? 'idle' : feedback.ok ? 'ok' : 'warn'}
+          emotion={companionCharacter === 'grandma' ? companionEmotion : null}
         />
 
         <div className="flex flex-col gap-7 min-w-0">
