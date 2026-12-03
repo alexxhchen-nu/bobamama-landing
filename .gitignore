@@ -30,3 +30,4 @@ tmp/
 
 # Private local inspiration and backup notes (never commit or publish)
 docs/private/
+.archify/
