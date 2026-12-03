@@ -14,6 +14,7 @@ Zero external dependencies (pure Python 3 stdlib).
 
 from __future__ import annotations
 
+import csv
 import html
 import json
 import re
@@ -23,6 +24,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "assets" / "asset-manifest.json"
 GEN_LOG_PATH = ROOT / "docs" / "assets" / "GENERATION-LOG.md"
 OUT_PATH = ROOT / "docs" / "assets" / "asset-library.html"
+OUT_MD = ROOT / "docs" / "assets" / "ASSET-CHECKLIST.md"
+OUT_CSV = ROOT / "docs" / "assets" / "asset-checklist.csv"
 
 IMAGE_FORMATS = {"png", "jpg", "jpeg", "webp", "avif", "svg"}
 AUDIO_FORMATS = {"ogg", "mp3", "wav"}
@@ -653,11 +656,120 @@ ${{esc(latestRun.prompt)}}</div>
 """
 
 
+STATUS_ZH = {
+    "production": "已上线",
+    "vector_ready": "矢量就绪",
+    "interim_prototype": "过渡原型",
+    "placeholder_1x": "1x 占位",
+    "external_required": "待制作",
+}
+
+CAT_ZH = {
+    "hero": "首页横幅",
+    "og": "分享图 OG",
+    "scene": "场景/竖卡",
+    "avatar": "头像",
+    "sprite": "情绪立绘",
+    "hub_layer": "视差层",
+    "ui_icon": "UI 图标",
+    "icon": "应用图标",
+    "pwa": "PWA 清单",
+    "audio_speech": "台语人声",
+    "audio_sfx": "交互音效",
+    "spec": "规范文档",
+    "schema": "结构校验",
+    "script": "脚本工具",
+}
+
+WAVE_ZH = {
+    "wave1": "第一波 · 着陆页与角色卡片",
+    "wave2": "第二波 · 章节场景与情绪立绘",
+    "wave3": "第三波 · 台语真人语音",
+    "deferred": "已延后 · 旧版五层视差店面",
+    "done": "已完成 · 正式与矢量资产",
+}
+
+
+def write_markdown(records: list[dict], meta: dict) -> None:
+    wave_order = ["wave1", "wave2", "wave3", "deferred", "done"]
+    lines = [
+        "# Bobamama 资产清单与更新进度表",
+        "",
+        f"> 由 `assets/asset-manifest.json`（{meta['totalManifest']} 项）与 `docs/assets/GENERATION-LOG.md`（{meta['totalLoggedRuns']} 条溯源记录）自动生成。更新命令：`python scripts/build-asset-library.py`。",
+        "",
+        "## 总览",
+        "",
+        "| 波次 | 磁盘已有 | 总数 |",
+        "|---|---:|---:|",
+    ]
+    for wkey in wave_order:
+        items = [r for r in records if r["wave"] == wkey]
+        ready = sum(1 for r in items if r["exists"])
+        lines.append(f"| {WAVE_ZH[wkey]} | {ready} | {len(items)} |")
+
+    for wkey in wave_order:
+        items = [r for r in records if r["wave"] == wkey]
+        if not items:
+            continue
+        lines.extend([
+            "",
+            f"## {WAVE_ZH[wkey]}（{len(items)} 项）",
+            "",
+            "| 完成 | 资产 ID | 状态 | 分类 | 尺寸 | 文件路径 | 溯源记录 / 模型 |",
+            "|---|---|---|---|---|---|---|",
+        ])
+        for r in items:
+            box = "[x]" if r["status"] in ("production", "vector_ready") else "[ ]"
+            f0 = r["files"][0] if r["files"] else {}
+            dims = f"{f0['width']}x{f0['height']}" if f0.get("width") and f0.get("height") else "-"
+            path = f0.get("path", "-")
+            if r["runs"]:
+                last = r["runs"][-1]
+                prov = f"`{last['runId']}`（{last['model']}）"
+            else:
+                prov = "-"
+            st_zh = STATUS_ZH.get(r["status"], r["status"])
+            cat_zh = CAT_ZH.get(r["category"], r["category"])
+            lines.append(f"| {box} | `{r['id']}` | {st_zh} | {cat_zh} | {dims} | `{path}` | {prov} |")
+
+    OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def write_csv(records: list[dict]) -> None:
+    fields = [
+        "波次", "状态", "磁盘已有", "资产ID", "分类", "轨道", "分级",
+        "尺寸", "体积KB", "主文件路径", "溯源ID", "生成模型", "备注",
+    ]
+    with OUT_CSV.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        for r in records:
+            f0 = r["files"][0] if r["files"] else {}
+            dims = f"{f0['width']}x{f0['height']}" if f0.get("width") and f0.get("height") else ""
+            last = r["runs"][-1] if r["runs"] else {}
+            w.writerow({
+                "波次": WAVE_ZH.get(r["wave"], r["wave"]),
+                "状态": STATUS_ZH.get(r["status"], r["status"]),
+                "磁盘已有": "是" if r["exists"] else "否",
+                "资产ID": r["id"],
+                "分类": CAT_ZH.get(r["category"], r["category"]),
+                "轨道": r["track"],
+                "分级": f"T{r['tier']}",
+                "尺寸": dims,
+                "体积KB": f0.get("sizeKb") or "",
+                "主文件路径": f0.get("path", ""),
+                "溯源ID": last.get("runId", ""),
+                "生成模型": last.get("model", ""),
+                "备注": r["notes"],
+            })
+
+
 def main() -> None:
     records, meta = build_records()
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(render_html(records, meta), encoding="utf-8", newline="\n")
-    print(f"Generated {OUT_PATH} ({len(records)} items, {meta['totalLoggedRuns']} provenance runs linked)")
+    write_markdown(records, meta)
+    write_csv(records)
+    print(f"Generated {OUT_MD} and {OUT_CSV} ({len(records)} items, {meta['totalLoggedRuns']} provenance runs linked)")
 
 
 if __name__ == "__main__":

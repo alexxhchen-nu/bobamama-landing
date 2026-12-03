@@ -1,0 +1,142 @@
+﻿波次,状态,磁盘已有,资产ID,分类,轨道,分级,尺寸,体积KB,主文件路径,溯源ID,生成模型,备注
+已完成 · 正式与矢量资产,已上线,是,doc_art_bible,规范文档,landing,T1,,24.2,docs/assets/ART-BIBLE.md,,,Authoritative Chinese Art Bible binding DESIGN.md tokens and canonical character sheets.
+已完成 · 正式与矢量资产,已上线,是,doc_landing_assets_spec,规范文档,landing,T1,,12.7,docs/assets/LANDING-ASSETS-SPEC.md,,,"Chinese landing page 2x Hero, Shop Stage, OG, and Avatar production spec."
+已完成 · 正式与矢量资产,已上线,是,doc_hub_layers_spec,规范文档,mvp,T1,,10.1,docs/assets/HUB-LAYERS-SPEC.md,,,"Chinese App Hub 5-layer z-index spec and Chapter 1 opening scene illustration brief (A-06, A-08)."
+已完成 · 正式与矢量资产,已上线,是,doc_character_sprites_spec,规范文档,mvp,T1,,8.2,docs/assets/CHARACTER-SPRITES-SPEC.md,,,"Chinese character portrait sprites & emotion-to-pedagogy spec for Bobamama (5), A-Ming (4), and cast lock states (4)."
+已完成 · 正式与矢量资产,已上线,是,doc_audio_production_spec,规范文档,mvp,T1,,16.4,docs/assets/AUDIO-PRODUCTION-SPEC.md,,,Chinese Taiwanese Hokkien 48kHz/24-bit/-16 LUFS mastering spec and verbatim recording script for all 33 speech IDs + 6 SFX IDs.
+已完成 · 正式与矢量资产,已上线,是,doc_asset_roadmap_spec,规范文档,mvp,T1,,13.9,docs/specs/0001-asset-production-roadmap.md,,,Architect build spec defining Wave 1-3 asset production roadmap and deferring legacy 5-layer parallax Hub assets.
+已完成 · 正式与矢量资产,已上线,是,doc_generation_log,规范文档,mvp,T1,,18.9,docs/assets/GENERATION-LOG.md,,,"Reproducible visual asset generation provenance log recording model, resolution, aspect ratio, count, moderation/fallback toggles, reference images, verbatim prompts, and post-processing."
+已完成 · 正式与矢量资产,已上线,是,schema_asset_manifest,结构校验,mvp,T1,,3.3,docs/assets/ASSET-MANIFEST-SCHEMA.json,,,Draft 2020-12 JSON Schema for assets/asset-manifest.json.
+已完成 · 正式与矢量资产,已上线,是,script_validate_assets,脚本工具,mvp,T1,,28.0,scripts/validate-assets.py,,,"Automated Python stdlib + Pillow validator checking schema, disk existence, dimensions, SVG palette, PWA manifest, HTML meta, honesty, and M3 cross-track IDs."
+第一波 · 着陆页与角色卡片,1x 占位,是,landing_hero_1x_placeholder,首页横幅,landing,T3,1280x720,269.1,assets/bobamama-shop-hero.jpg,,,[Wave 1 - replaced by 2x] Existing 1x 1280x720 hero placeholder; honestly tagged placeholder_1x until 2x illustrator art arrives.
+第一波 · 着陆页与角色卡片,待制作,否,landing_hero_2x_master,首页横幅,landing,T3,2560x1440,,assets/bobamama-shop-hero-2x.webp,,,[Wave 1] External illustrator deliverable: 2560x1440 hand-drawn hero panorama with clean signage and mobile safe focal zone.
+第一波 · 着陆页与角色卡片,过渡原型,是,landing_og_image,分享图 OG,landing,T2,1200x630,192.6,assets/og-bobamama.jpg,,,[Wave 1] Tier 2 Pillow-composited 1200x630 OG card wired into index.html; replace after final 2x hero illustration.
+第一波 · 着陆页与角色卡片,1x 占位,是,landing_shop_stage_1x_placeholder,场景/竖卡,landing,T3,1280x720,287.8,assets/bobamama-characters.jpg,2026-12-01-01,GPT Image 2 Ext (gpt-image-2-ext),[Wave 1 - replaced by 2x] Existing 1x 1280x720 shop stage placeholder; honestly tagged placeholder_1x until 2x illustrator art arrives.
+第一波 · 着陆页与角色卡片,待制作,否,landing_shop_stage_2x_master,场景/竖卡,landing,T3,2560x1440,,assets/bobamama-characters-2x.webp,,,"[Wave 1] External illustrator deliverable: 2560x1440 shop stage ensemble (Bobamama, A-Ming, sleeping orange tabby shop cat)."
+已完成 · 正式与矢量资产,矢量就绪,是,ui_avatar_frame,头像,landing,T1,,1.3,assets/avatars/avatar-frame.svg,,,Production vector circular avatar frame for unlocked cast slots.
+第一波 · 着陆页与角色卡片,过渡原型,是,avatar_bobamama_2x,头像,landing,T2,512x512,56.9,assets/avatars/bobamama-2x.webp,,,[Wave 1] Interim crop of the v0.3 shop-stage art (assets/bobamama-characters.jpg). Replace with a dedicated avatar render.
+第一波 · 着陆页与角色卡片,待制作,否,avatar_aming_2x,头像,landing,T3,512x512,,assets/avatars/aming-2x.webp,,,[Wave 1] External illustrator deliverable: full-color A-Ming circular avatar.
+已完成 · 正式与矢量资产,已上线,是,pwa_manifest,PWA 清单,mvp,T1,,0.9,manifest.webmanifest,,,PWA web manifest synced with index.html theme-color #7A5649 and DESIGN.md milk #FFF8F0.
+已完成 · 正式与矢量资产,矢量就绪,是,pwa_favicon_svg,应用图标,landing,T1,,0.5,favicon.svg,,,Canonical Bobamama boba-cup vector favicon.
+已完成 · 正式与矢量资产,已上线,是,pwa_icon_192,应用图标,mvp,T1,192x192,11.4,icons/icon-192.png,,,Standard 192x192 PWA app icon (4x supersampled LANCZOS matching favicon.svg).
+已完成 · 正式与矢量资产,已上线,是,pwa_icon_512,应用图标,mvp,T1,512x512,3.8,icons/icon-512.png,,,Standard 512x512 PWA app icon.
+已完成 · 正式与矢量资产,已上线,是,pwa_icon_maskable_192,应用图标,mvp,T1,192x192,5.6,icons/icon-maskable-192.png,,,Maskable 192x192 PWA app icon with opaque #7A5649 full-bleed background and 70% centered motif.
+已完成 · 正式与矢量资产,已上线,是,pwa_icon_maskable_512,应用图标,mvp,T1,512x512,14.6,icons/icon-maskable-512.png,,,Maskable 512x512 PWA app icon with opaque #7A5649 full-bleed background and 70% centered motif.
+已完成 · 正式与矢量资产,已上线,是,pwa_apple_touch_icon,应用图标,mvp,T1,180x180,1.2,icons/apple-touch-icon.png,,,iOS 180x180 apple-touch-icon.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_pearl,UI 图标,mvp,T1,,0.5,assets/ui/icon-pearl.svg,,,Production 48x48 SVG icon for tapioca pearl HUD counter.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_boba_cup,UI 图标,mvp,T1,,0.8,assets/ui/icon-boba-cup.svg,,,Production 48x48 SVG icon for bubble tea cup prop.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_teacup,UI 图标,mvp,T1,,0.9,assets/ui/icon-teacup.svg,,,Production 48x48 SVG icon for warm ceramic teacup prop.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_lock,UI 图标,mvp,T1,,0.6,assets/ui/icon-lock.svg,,,Production 48x48 SVG icon for locked character/chapter badge.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_unlocked,UI 图标,mvp,T1,,0.7,assets/ui/icon-unlocked.svg,,,Production 48x48 SVG icon for unlocked character/chapter badge.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_audio,UI 图标,mvp,T1,,0.5,assets/ui/icon-audio.svg,,,Production 48x48 SVG icon for audio playback control.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_mic,UI 图标,mvp,T1,,0.8,assets/ui/icon-mic.svg,,,Production 48x48 SVG icon for microphone recording control.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_tone_1,UI 图标,mvp,T1,,0.7,assets/ui/icon-tone-1.svg,,,Production 48x48 SVG tone contour icon: Tone 1 High Level (55).
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_tone_2,UI 图标,mvp,T1,,0.8,assets/ui/icon-tone-2.svg,,,Production 48x48 SVG tone contour icon: Tone 2 High Falling (53).
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_tone_3,UI 图标,mvp,T1,,0.8,assets/ui/icon-tone-3.svg,,,Production 48x48 SVG tone contour icon: Tone 3 Low Falling (21).
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_tone_4,UI 图标,mvp,T1,,0.8,assets/ui/icon-tone-4.svg,,,Production 48x48 SVG tone contour icon: Tone 4 Low Checked (32) with glottal stop marker.
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_tone_5,UI 图标,mvp,T1,,0.8,assets/ui/icon-tone-5.svg,,,Production 48x48 SVG tone contour icon: Tone 5 Rising (24).
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_tone_7,UI 图标,mvp,T1,,0.7,assets/ui/icon-tone-7.svg,,,Production 48x48 SVG tone contour icon: Tone 7 Mid Level (33).
+已完成 · 正式与矢量资产,矢量就绪,是,ui_icon_tone_8,UI 图标,mvp,T1,,0.8,assets/ui/icon-tone-8.svg,,,Production 48x48 SVG tone contour icon: Tone 8 High Checked (54) with glottal stop marker.
+已完成 · 正式与矢量资产,已上线,是,audio_sfx_engine,交互音效,mvp,T1,,9.0,assets/audio/sfx-engine.js,,,Zero-dependency Web Audio API procedural SFX engine synthesizing all 6 canonical cozy UI SFX.
+第二波 · 章节场景与情绪立绘,待制作,否,scene_ch1_opening,场景/竖卡,mvp,T3,1600x900,,assets/scenes/ch1-boba-shop-opening.webp,,,[Wave 2] External illustrator deliverable: 1600x900 Chapter 1 opening illustration synced with chapter1-boba-shop.json.
+已延后 · 旧版五层视差店面,待制作,否,hub_l0_sky_alley,视差层,mvp,T3,1920x1080,,assets/hub/hub-l0-sky-alley.webp,,,[DEFERRED] External illustrator deliverable: Hub L0 afternoon alley backdrop. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView).
+已延后 · 旧版五层视差店面,待制作,否,hub_l1_shop_wall,视差层,mvp,T3,1920x1080,,assets/hub/hub-l1-shop-wall.webp,,,[DEFERRED] External illustrator deliverable: Hub L1 shop wall and shelves transparent layer. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView).
+已延后 · 旧版五层视差店面,待制作,否,hub_l4_ambient,视差层,mvp,T3,1920x1080,,assets/hub/hub-l4-ambient.webp,,,[DEFERRED] External illustrator deliverable: Hub L4 foreground steam and potted plant leaves. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView).
+已延后 · 旧版五层视差店面,待制作,否,hub_counter,视差层,mvp,T3,1920x1080,,assets/hub/hub-l2-counter.webp,,,[DEFERRED] Canonical Hub clickable hotspot: main wooden counter entering Chapter 1. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView).
+已延后 · 旧版五层视差店面,待制作,否,hub_menu_board,视差层,mvp,T3,512x512,,assets/hub/hub-menu-board.webp,,,[DEFERRED] Canonical Hub clickable hotspot: hanging wooden menu board opening vocab & tone review. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView).
+已延后 · 旧版五层视差店面,待制作,否,hub_boba_pot,视差层,mvp,T3,512x512,,assets/hub/hub-boba-pot.webp,,,[DEFERRED] Canonical Hub clickable hotspot: simmering brown-sugar boba pot launching daily backflow/SRS drill. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView).
+已延后 · 旧版五层视差店面,待制作,否,hub_shop_cat,视差层,mvp,T3,512x512,,assets/hub/hub-shop-cat.webp,,,[DEFERRED] Canonical Hub clickable hotspot: sleeping orange tabby shop cat ambient delight prop. Deferred per docs/specs/0001-asset-production-roadmap.md (not rendered by current React ShopHubView).
+第二波 · 章节场景与情绪立绘,待制作,否,spr_bobamama_warm,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_bobamama_warm.webp,,,"[Wave 2] Bobamama warm greeting portrait sprite (768x768, anchor [0.5, 0.85])."
+第二波 · 章节场景与情绪立绘,待制作,否,spr_bobamama_listen,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_bobamama_listen.webp,,,"[Wave 2] Bobamama attentive listening portrait sprite (768x768, anchor [0.5, 0.85])."
+第二波 · 章节场景与情绪立绘,待制作,否,spr_bobamama_encourage,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_bobamama_encourage.webp,,,"[Wave 2] Bobamama encouraging retry portrait sprite (768x768, anchor [0.5, 0.85])."
+第二波 · 章节场景与情绪立绘,待制作,否,spr_bobamama_proud,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_bobamama_proud.webp,,,"[Wave 2] Bobamama proud celebration portrait sprite (768x768, anchor [0.5, 0.85])."
+第二波 · 章节场景与情绪立绘,待制作,否,spr_bobamama_tease,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_bobamama_tease.webp,,,"[Wave 2] Bobamama playful teasing portrait sprite (768x768, anchor [0.5, 0.85])."
+第二波 · 章节场景与情绪立绘,待制作,否,spr_aming_cheerful,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_aming_cheerful.webp,,,"[Wave 2] A-Ming cheerful peer portrait sprite (768x768, anchor [0.5, 0.85])."
+第二波 · 章节场景与情绪立绘,待制作,否,spr_aming_shy,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_aming_shy.webp,,,"[Wave 2] A-Ming shy heritage-speaker empathy portrait sprite (768x768, anchor [0.5, 0.85])."
+第二波 · 章节场景与情绪立绘,待制作,否,spr_aming_curious,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_aming_curious.webp,,,"[Wave 2] A-Ming curious discovery portrait sprite (768x768, anchor [0.5, 0.85])."
+第二波 · 章节场景与情绪立绘,待制作,否,spr_aming_celebrate,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_aming_celebrate.webp,,,"[Wave 2] A-Ming celebration portrait sprite (768x768, anchor [0.5, 0.85])."
+已完成 · 正式与矢量资产,矢量就绪,是,spr_auntie_locked,头像,mvp,T1,,2.9,assets/avatars/auntie-lin-locked.svg,,,Production Tier 1 vector locked silhouette for Auntie Lin (delivered in M1).
+第二波 · 章节场景与情绪立绘,待制作,否,spr_auntie_open,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_auntie_open.webp,,,[Wave 2] External illustrator deliverable: Auntie Lin unlocked full-color sprite.
+已完成 · 正式与矢量资产,矢量就绪,是,spr_uncle_locked,头像,mvp,T1,,3.1,assets/avatars/uncle-chen-locked.svg,,,Production Tier 1 vector locked silhouette for Uncle Chen (delivered in M1).
+第二波 · 章节场景与情绪立绘,待制作,否,spr_uncle_open,情绪立绘,mvp,T3,768x768,,assets/sprites/spr_uncle_open.webp,,,[Wave 2] External illustrator deliverable: Uncle Chen unlocked full-color sprite.
+第三波 · 台语真人语音,待制作,否,aud_tone_1,台语人声,mvp,T3,,,assets/audio/speech/aud_tone_1.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 1 (55, high-flat) — tinn/lim/ping."
+第三波 · 台语真人语音,待制作,否,aud_tone_2,台语人声,mvp,T3,,,assets/audio/speech/aud_tone_2.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 2 (53, high-fall) — má/hó/pá."
+第三波 · 台语真人语音,待制作,否,aud_tone_3,台语人声,mvp,T3,,,assets/audio/speech/aud_tone_3.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 3 (21, low-fall) — mài/iàu."
+第三波 · 台语真人语音,待制作,否,aud_tone_4,台语人声,mvp,T3,,,assets/audio/speech/aud_tone_4.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 4 (32, low-short checked) — beh/mih."
+第三波 · 台语真人语音,待制作,否,aud_tone_5,台语人声,mvp,T3,,,assets/audio/speech/aud_tone_5.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 5 (24, rise) — tê/lâi/înn."
+第三波 · 台语真人语音,待制作,否,aud_tone_7,台语人声,mvp,T3,,,assets/audio/speech/aud_tone_7.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 7 (33, mid-flat) — tsē/siā/bān."
+第三波 · 台语真人语音,待制作,否,aud_tone_8,台语人声,mvp,T3,,,assets/audio/speech/aud_tone_8.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording: Citation Tone 8 (54, high-short checked) — tsia̍h/tsi̍t/ji̍p."
+第三波 · 台语真人语音,待制作,否,aud_place_welcome,台语人声,mvp,T3,,,assets/audio/speech/aud_place_welcome.ogg,,,[Wave 3] Native Taiwanese Hokkien studio recording (P-W1): Tsia̍h-pá--bē?
+第三波 · 台语真人语音,待制作,否,aud_place_l1,台语人声,mvp,T3,,,assets/audio/speech/aud_place_l1.ogg,,,[Wave 3] Native Taiwanese Hokkien studio recording (P-L1): Beh lim siánn?
+第三波 · 台语真人语音,待制作,否,aud_place_l2,台语人声,mvp,T3,,,assets/audio/speech/aud_place_l2.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording (P-L2): Mài siunn tinn, mài ping."
+第三波 · 台语真人语音,待制作,否,aud_place_l3,台语人声,mvp,T3,,,assets/audio/speech/aud_place_l3.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording (P-L3): A-má kā lí kóng, bān-bān-á lim, mài kín."
+第三波 · 台语真人语音,待制作,否,aud_place_l4,台语人声,mvp,T3,,,assets/audio/speech/aud_place_l4.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording (P-L4): Tsit pue gû-ling-tê tsin hó-lim, lí beh koh tsi̍t pue--bô?"
+第三波 · 台语真人语音,待制作,否,aud_place_t1_a,台语人声,mvp,T3,,,assets/audio/speech/aud_place_t1_a.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording (P-T1 pair A): má (Tone 2, 53)."
+第三波 · 台语真人语音,待制作,否,aud_place_t1_b,台语人声,mvp,T3,,,assets/audio/speech/aud_place_t1_b.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording (P-T1 pair B): mâ (Tone 5, 24)."
+第三波 · 台语真人语音,待制作,否,aud_place_t2_a,台语人声,mvp,T3,,,assets/audio/speech/aud_place_t2_a.ogg,,,"[Wave 3] Native Taiwanese Hokkien studio recording (P-T2 pair A): hó (Tone 2, 53)."
+第三波 · 台语真人语音,待制作,否,aud_place_t2_b,台语人声,mvp,T3,,,assets/audio/speech/aud_place_t2_b.ogg,,,[Wave 3] Native Taiwanese Hokkien studio recording (P-T2 pair B): hó-lim (hó 2->1).
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_01,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_01.ogg,,,[Wave 3] Chapter 1 Turn 1 (Bobamama): Ji̍p-lâi tsē! Tsia̍h-pá--bē?
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_02,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_02.ogg,,,"[Wave 3] Chapter 1 Turn 2 (Learner model): A-má, tsia̍h-pá--ah!"
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_03,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_03.ogg,,,[Wave 3] Chapter 1 Turn 3 (Bobamama): Hó! Lí beh lim siánn?
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_04,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_04.ogg,,,[Wave 3] Chapter 1 Turn 4 (A-Ming): A-má ê tsin-tsu ling-tê tsin hó-lim--ooh!
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_05,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_05.ogg,,,[Wave 3] Chapter 1 Turn 5 (Learner model): Guá beh tsi̍t pue tsin-tsu ling-tê.
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_06,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_06.ogg,,,[Wave 3] Chapter 1 Turn 6 (Bobamama): Beh sio--ê á-sī líng--ê?
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_07,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_07.ogg,,,"[Wave 3] Chapter 1 Turn 7 (Learner model): Líng--ê, mài siunn tinn. To-siā a-má!"
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_08,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_08.ogg,,,[Wave 3] Chapter 1 Turn 8 (Bobamama): Bān-bān-á lim! Hó-lim--bô?
+第三波 · 台语真人语音,待制作,否,aud_ch1_dlg_09,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_dlg_09.ogg,,,[Wave 3] Chapter 1 Turn 9 (Learner model): Tsin hó-lim!
+第三波 · 台语真人语音,待制作,否,aud_ch1_voc_ama,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_voc_ama.ogg,,,[Wave 3] Chapter 1 Vocab (also reused by placement P-M1): a-má (阿嬤).
+第三波 · 台语真人语音,待制作,否,aud_ch1_voc_tsiahpabe,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_voc_tsiahpabe.ogg,,,[Wave 3] Chapter 1 Vocab: tsia̍h-pá--bē (食飽未).
+第三波 · 台语真人语音,待制作,否,aud_ch1_voc_behlim,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_voc_behlim.ogg,,,[Wave 3] Chapter 1 Vocab: beh lim (欲啉).
+第三波 · 台语真人语音,待制作,否,aud_ch1_voc_tsitpue,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_voc_tsitpue.ogg,,,[Wave 3] Chapter 1 Vocab: tsi̍t pue (一杯).
+第三波 · 台语真人语音,待制作,否,aud_ch1_voc_lingte,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_voc_lingte.ogg,,,[Wave 3] Chapter 1 Vocab: tsin-tsu ling-tê (珍珠奶茶; regional variants gû-ling-tê / ni-tê).
+第三波 · 台语真人语音,待制作,否,aud_ch1_voc_maisiunntinn,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_voc_maisiunntinn.ogg,,,[Wave 3] Chapter 1 Vocab: mài siunn tinn (莫傷甜).
+第三波 · 台语真人语音,待制作,否,aud_ch1_voc_tosia,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_voc_tosia.ogg,,,[Wave 3] Chapter 1 Vocab: to-siā (多謝).
+第三波 · 台语真人语音,待制作,否,aud_ch1_voc_holim,台语人声,mvp,T3,,,assets/audio/speech/aud_ch1_voc_holim.ogg,,,[Wave 3] Chapter 1 Vocab: hó-lim (好啉).
+已完成 · 正式与矢量资产,已上线,是,sfx_tap_wood,交互音效,mvp,T1,,9.0,assets/audio/sfx-engine.js,,,Procedural Web Audio SFX: soft wooden tap.
+已完成 · 正式与矢量资产,已上线,是,sfx_pearl_pop,交互音效,mvp,T1,,9.0,assets/audio/sfx-engine.js,,,Procedural Web Audio SFX: warm tapioca pearl bubble pop.
+已完成 · 正式与矢量资产,已上线,是,sfx_cup_clink,交互音效,mvp,T1,,9.0,assets/audio/sfx-engine.js,,,Procedural Web Audio SFX: gentle ceramic cup clink.
+已完成 · 正式与矢量资产,已上线,是,sfx_tone_correct,交互音效,mvp,T1,,9.0,assets/audio/sfx-engine.js,,,Procedural Web Audio SFX: warm 2-note marimba rising fifth.
+已完成 · 正式与矢量资产,已上线,是,sfx_gentle_nudge,交互音效,mvp,T1,,9.0,assets/audio/sfx-engine.js,,,Procedural Web Audio SFX: soft muffled low wood double-tap (non-shaming retry nudge).
+已完成 · 正式与矢量资产,已上线,是,sfx_unlock_chime,交互音效,mvp,T1,,9.0,assets/audio/sfx-engine.js,,,Procedural Web Audio SFX: cozy 4-note rising arpeggio unlock chime.
+第二波 · 章节场景与情绪立绘,待制作,否,ch2_scene,场景/竖卡,mvp,T3,1600x900,,assets/scenes/ch2_snack_lane.webp,2026-12-01-02,GPT Image 2 Ext (gpt-image-2-ext),[Wave 2] External illustrator deliverable: Chapter 2 Auntie Lin's Snack Lane scene (1600x900).
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_01,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_01.ogg,,,[Wave 3] Chapter 2 Turn 1 (Auntie Lin): Lâi-tsē--lah! Lîm a-î tsia ū sio tāu-hue!
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_02,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_02.ogg,,,[Wave 3] Chapter 2 Turn 2 (Learner model): Lîm a-î hó! Guá tú-tsiah lim ling-tê.
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_03,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_03.ogg,,,[Wave 3] Chapter 2 Turn 3 (Auntie Lin): Lí beh tsia̍h tāu-hue á-sī ô-á-tsian?
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_04,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_04.ogg,,,[Wave 3] Chapter 2 Turn 4 (A-Ming): A-î ê tāu-hue kap tshàu-tāu-hū tsiok hó-tsia̍h--ooh!
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_05,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_05.ogg,,,"[Wave 3] Chapter 2 Turn 5 (Learner model): Guá beh tsi̍t uánn tāu-hue, mài siunn tinn."
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_06,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_06.ogg,,,"[Wave 3] Chapter 2 Turn 6 (Auntie Lin): Beh tī tsia tsia̍h, á-sī pau--tńg-khì?"
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_07,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_07.ogg,,,[Wave 3] Chapter 2 Turn 7 (Learner model): Tī tsia tsia̍h! Koh beh tsi̍t puânn tshàu-tāu-hū.
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_08,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_08.ogg,,,"[Wave 3] Chapter 2 Turn 8 (Auntie Lin): Lâi--ah! Tsuân-pōo hó--ah, bān-bān tsia̍h!"
+第三波 · 台语真人语音,待制作,否,aud_ch2_dlg_09,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_dlg_09.ogg,,,[Wave 3] Chapter 2 Turn 9 (Learner model): Tsiok hó-tsia̍h! To-siā Lîm a-î!
+第三波 · 台语真人语音,待制作,否,aud_ch2_voc_limai,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_voc_limai.ogg,,,[Wave 3] Chapter 2 Vocab: Lîm a-î (林阿姨).
+第三波 · 台语真人语音,待制作,否,aud_ch2_voc_tauhue,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_voc_tauhue.ogg,,,[Wave 3] Chapter 2 Vocab: tāu-hue (豆花).
+第三波 · 台语真人语音,待制作,否,aud_ch2_voc_tshautauhu,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_voc_tshautauhu.ogg,,,[Wave 3] Chapter 2 Vocab: tshàu-tāu-hū (臭豆腐).
+第三波 · 台语真人语音,待制作,否,aud_ch2_voc_oatsian,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_voc_oatsian.ogg,,,[Wave 3] Chapter 2 Vocab: ô-á-tsian (蚵仔煎).
+第三波 · 台语真人语音,待制作,否,aud_ch2_voc_titsiatsiah,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_voc_titsiatsiah.ogg,,,[Wave 3] Chapter 2 Vocab: tī tsia tsia̍h (佇遮食).
+第三波 · 台语真人语音,待制作,否,aud_ch2_voc_pautngkhi,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_voc_pautngkhi.ogg,,,[Wave 3] Chapter 2 Vocab: pau--tńg-khì (包轉去).
+第三波 · 台语真人语音,待制作,否,aud_ch2_voc_banbantsiah,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_voc_banbantsiah.ogg,,,[Wave 3] Chapter 2 Vocab: bān-bān tsia̍h (慢慢食).
+第三波 · 台语真人语音,待制作,否,aud_ch2_voc_tsiokhotsiah,台语人声,mvp,T3,,,assets/audio/speech/aud_ch2_voc_tsiokhotsiah.ogg,,,[Wave 3] Chapter 2 Vocab: tsiok hó-tsia̍h (足好食).
+第二波 · 章节场景与情绪立绘,待制作,否,ch3_scene,场景/竖卡,mvp,T3,1600x900,,assets/scenes/ch3_scooter_run.webp,2026-12-01-03,GPT Image 2 Ext (gpt-image-2-ext),[Wave 2] External illustrator deliverable: Chapter 3 Uncle Chen's Scooter Run scene (1600x900).
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_01,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_01.ogg,,,"[Wave 3] Chapter 3 Turn 1 (Uncle Chen): A-má, tāu-hue kap ling-tê tsuân-pōo pau hó--ah--bô?"
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_02,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_02.ogg,,,[Wave 3] Chapter 3 Turn 2 (Learner model): Tân tsik hó! A-má kóng beh sàng khì hāng-á-kháu.
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_03,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_03.ogg,,,"[Wave 3] Chapter 3 Turn 3 (Uncle Chen): Thinn-khì beh lo̍h-hōo--ah, guá kín khiâ oo-tóo-bái khì!"
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_04,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_04.ogg,,,"[Wave 3] Chapter 3 Turn 4 (Bobamama): Tân tsik, lōo-bīn kút, mài khiâ siunn kín--ooh!"
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_05,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_05.ogg,,,"[Wave 3] Chapter 3 Turn 5 (Learner model): Tuì tò-pîng uan, tsi̍t-ē-á tō kàu--ah!"
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_06,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_06.ogg,,,"[Wave 3] Chapter 3 Turn 6 (Uncle Chen): Bô būn-tê! Guá tsit-má tshut-mn̂g, tsa̍p hun-tsing tō tńg--lâi."
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_07,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_07.ogg,,,[Wave 3] Chapter 3 Turn 7 (Learner model): Tńg--lâi tsiah koh lim tsi̍t pue sio tê!
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_08,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_08.ogg,,,[Wave 3] Chapter 3 Turn 8 (Uncle Chen): Lí ê Tâi-gí tsiok tshing-tshó! Ta̍k-ke lóng thiann ū--ooh!
+第三波 · 台语真人语音,待制作,否,aud_ch3_dlg_09,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_dlg_09.ogg,,,[Wave 3] Chapter 3 Turn 9 (Learner model): Tân tsik sūn-hong! Lán bîn-á-tsài koh lâi khui-káng!
+第三波 · 台语真人语音,待制作,否,aud_ch3_voc_tantsik,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_voc_tantsik.ogg,,,[Wave 3] Chapter 3 Vocab: Tân tsik (陳叔).
+第三波 · 台语真人语音,待制作,否,aud_ch3_voc_hangakhau,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_voc_hangakhau.ogg,,,[Wave 3] Chapter 3 Vocab: hāng-á-kháu (巷仔口).
+第三波 · 台语真人语音,待制作,否,aud_ch3_voc_lohhoo,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_voc_lohhoo.ogg,,,[Wave 3] Chapter 3 Vocab: lo̍h-hōo--ah (落雨矣).
+第三波 · 台语真人语音,待制作,否,aud_ch3_voc_topinguan,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_voc_topinguan.ogg,,,[Wave 3] Chapter 3 Vocab: tuì tò-pîng uan (對倒爿彎).
+第三波 · 台语真人语音,待制作,否,aud_ch3_voc_tsitma,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_voc_tsitma.ogg,,,[Wave 3] Chapter 3 Vocab: tsit-má tshut-mn̂g (這馬出門).
+第三波 · 台语真人语音,待制作,否,aud_ch3_voc_tsaphuntsing,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_voc_tsaphuntsing.ogg,,,[Wave 3] Chapter 3 Vocab: tsa̍p hun-tsing (十分鐘).
+第三波 · 台语真人语音,待制作,否,aud_ch3_voc_taigi,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_voc_taigi.ogg,,,[Wave 3] Chapter 3 Vocab: Tâi-gí tsiok tshing-tshó (臺語足清楚).
+第三波 · 台语真人语音,待制作,否,aud_ch3_voc_binatsai,台语人声,mvp,T3,,,assets/audio/speech/aud_ch3_voc_binatsai.ogg,,,[Wave 3] Chapter 3 Vocab: bîn-á-tsài koh lâi (明仔載閣來).
+第一波 · 着陆页与角色卡片,过渡原型,是,card_bobamama,场景/竖卡,landing,T2,480x720,79.7,assets/cards/card_bobamama.webp,2026-12-01-04,GPT Image 2 Ext (gpt-image-2-ext),[Wave 1] Interim 2:3 collector card crop of v0.3 Bobamama art.
+第一波 · 着陆页与角色卡片,过渡原型,是,card_auntie,场景/竖卡,landing,T2,480x720,76.5,assets/cards/card_auntie.webp,2026-12-01-05,GPT Image 2 Ext (gpt-image-2-ext),[Wave 1] Interim 2:3 collector card crop of v0.3 Chapter 2 art.
+第一波 · 着陆页与角色卡片,过渡原型,是,card_uncle,场景/竖卡,landing,T2,480x720,82.2,assets/cards/card_uncle.webp,2026-12-01-06,GPT Image 2 Ext (gpt-image-2-ext),[Wave 1] Interim 2:3 collector card crop of v0.3 Chapter 3 art.
+第一波 · 着陆页与角色卡片,过渡原型,是,card_aming,场景/竖卡,landing,T2,480x720,106.5,assets/cards/card_aming.webp,2026-12-02-01,GPT Image 2 Ext (gpt-image-2-ext),"[Wave 1] Generated via APIMart (GPT Image 2 Ext / gpt-image-2-ext, 1k, auto ratio, runId 2026-12-02-01 in docs/assets/GENERATION-LOG.md) and downscaled to 480x720 WebP."
+第一波 · 着陆页与角色卡片,过渡原型,是,scene_aming_counter_16x9,场景/竖卡,mvp,T2,,192.1,assets/scenes/aming-counter-16x9.webp,2026-12-02-02,GPT Image 2 Ext (gpt-image-2-ext),"High-consistency 16:9 widescreen variant of A-Ming across the boba counter; matches runId 2026-12-02-01 face, headphones, outfit, and Taipei 101 morning sky."
+第一波 · 着陆页与角色卡片,过渡原型,是,scene_shop_cat_16x9,场景/竖卡,mvp,T2,,152.4,assets/scenes/shop-cat-16x9.webp,2026-12-02-03,GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst),"First 6-slot modular prompt test on gpt-image-2.6-sunburst (planningStrength=high, quality=medium). Exceptional Nicker gouache brushwork, dappled leaf shadows, zero text artifacts, exact Taipei 101 morning sky and tabby markings. Note UI aspect ratio 16:9 overrode ""2:3 vertical"" text cleanly."
