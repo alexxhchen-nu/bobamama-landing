@@ -1,18 +1,18 @@
 # Bobamama 资产清单与更新进度表
 
-> 由 `assets/asset-manifest.json`（141 项）与 `docs/assets/GENERATION-LOG.md`（13 条溯源记录）自动生成。更新命令：`python scripts/build-asset-library.py`。
+> 由 `assets/asset-manifest.json`（141 项）与 `docs/assets/GENERATION-LOG.md`（14 条溯源记录）自动生成。更新命令：`python scripts/build-asset-library.py`。
 
 ## 总览
 
 | 波次 | 磁盘已有 | 总数 |
 |---|---:|---:|
-| 第一波 · 着陆页与角色卡片 | 13 | 15 |
+| 第一波 · 着陆页与角色卡片 | 14 | 16 |
 | 第二波 · 章节场景与情绪立绘 | 0 | 14 |
 | 第三波 · 台语真人语音 | 0 | 67 |
 | 已延后 · 旧版五层视差店面 | 0 | 7 |
 | 已完成 · 正式与矢量资产 | 40 | 40 |
 
-## 第一波 · 着陆页与角色卡片（15 项）
+## 第一波 · 着陆页与角色卡片（16 项）
 
 | 完成 | 资产 ID | 状态 | 分类 | 尺寸 | 文件路径 | 溯源记录 / 模型 |
 |---|---|---|---|---|---|---|
@@ -31,6 +31,7 @@
 | [ ] | `card_aming` | 过渡原型 | 场景/竖卡 | 480x720 | `assets/cards/card_aming.webp` | `2026-12-02-01`（GPT Image 2 Ext (gpt-image-2-ext)） |
 | [ ] | `scene_aming_counter_16x9` | 过渡原型 | 场景/竖卡 | - | `assets/scenes/aming-counter-16x9.webp` | `2026-12-02-02`（GPT Image 2 Ext (gpt-image-2-ext)） |
 | [ ] | `scene_shop_cat_16x9` | 过渡原型 | 场景/竖卡 | - | `assets/scenes/shop-cat-16x9.webp` | `2026-12-02-03`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
+| [ ] | `card_bobamama_proud` | 过渡原型 | 场景/竖卡 | - | `assets/cards/card_bobamama_proud.webp` | `2026-12-02-08`（GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)） |
 
 ## 第二波 · 章节场景与情绪立绘（14 项）
 

@@ -412,6 +412,43 @@ Copy this block for every new generation run (including rejected takes if they i
   outputFiles:
     - assets/avatars/uncle-chen-2x.webp
   notes: Dedicated 1:1 Uncle Chen avatar generated via APIMart API using compose-prompt.py v2 (bobamama_avatar profile, character_only ref_mode). Unified sunlit celadon bokeh + cerulean sky matching aming-2x.webp.
+
+- runId: 2026-12-02-08
+  assetId: card_bobamama_proud
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8WV4HBW473KZFG7JS12B8N3
+  params:
+    resolution: 1k
+    aspectRatio: 2:3
+    outputFormat: png
+    background: auto
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.033582
+    actualTimeSec: 25
+  referenceImages:
+    - assets/cards/card_bobamama.webp
+  prompt: |
+    Keep character identity, outfit, line weight, lighting, framing, and background 100% identical to the reference image. Change ONLY the Expression & Pose (and specified prop if changed) below.
+    Classic 1990s-2010s Japanese theatrical hand-drawn animated film still (Studio Ghibli cel-animation aesthetic), organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shaded character layer seamlessly composited over a lush hand-painted Nicker gouache background with visible painterly brushwork, dappled morning leaf shadows, and subtle 35mm theatrical film warmth. Vivid cerulean blue sky (#2E8BC0), billowing porcelain-white cumulus clouds (#F5F8FA), sunlit viridian foliage (#4D9E4A), matte celadon-green tiles, natural linen cream (#F4EFE2), fresh Taipei morning daylight.
+    Format & Layout: 2:3 vertical FIRST-PERSON POV medium close-up across a sunlit wooden counter (companion postcard framing).
+    Subject: Grandma Bobamama, warm smiling Taiwanese grandmother with silver-gray hair in a neat high bun with breezy wisps, thin round wire glasses, crisp linen-cream apron (#F4EFE2) over a muted sage-green rolled-sleeve cotton blouse.
+    Expression & Pose: Beaming joyful smile with crinkled happy eyes, clapping hands softly above the counter in proud celebration.
+    Props & Details: A freshly poured glass cup of iced pearl milk tea with condensation droplets and dark tapioca pearls resting neatly on the sunlit pale wooden counter in front of her.
+    Background & World: Grandma Bobamama's Taipei neighborhood pearl milk tea stall: pale sunlit wooden counter, matte celadon-green ceramic wall tiles, wooden shelf with glass jars of dark tapioca pearls and tea leaves, small terracotta teapot, hanging sunlit green ferns casting dappled leaf shadows, open wooden casement window showing Taipei alley rooftops, Taipei 101 in the distance, green hills, and vivid blue sky with billowing cumulus clouds.
+    Constraints: ZERO yellow sepia tint, ZERO muddy amber glow, ZERO 3D render, strictly ZERO text, ZERO letters, ZERO Chinese characters, ZERO watermarks.
+  postProcessing: Downscaled from 1024x1536 PNG master via Pillow LANCZOS to exact 480x720 WebP (quality=90, method=6, 98.8 KB)
+  outputFiles:
+    - assets/cards/card_bobamama_proud.webp
+  notes: First Wave 2 Delta Lock emotion postcard test (proud). Background, shelf jars, tiles, ferns, and iced boba glass stayed pixel-consistent with card_bobamama.webp; only Grandma's beaming smile and clapping hands changed cleanly.
 ```
 
 ---
