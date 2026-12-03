@@ -51,7 +51,23 @@ export function App() {
   return (
     <>
       {page}
-      <Toaster position="bottom-right" />
+      <Toaster
+        position="top-center"
+        offset={72}
+        toastOptions={{
+          style: {
+            background: '#FBF2E3',
+            color: '#241912',
+            border: '1.5px solid #241912',
+            boxShadow: '0 3px 0 #986524',
+            borderRadius: '999px',
+            padding: '10px 18px',
+            fontFamily: 'var(--font-sans)',
+            fontSize: '13px',
+            fontWeight: 500,
+          },
+        }}
+      />
     </>
   );
 }

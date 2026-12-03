@@ -265,6 +265,29 @@
   animation: paper-settle 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes pearl-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.96);
+  }
+}
+
+.animate-pearl-pop {
+  animation: pearl-pop 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* 3 Taipei Scene Themes (zhongguose-grounded, shared warm paper base) */
 .theme-paper-boba {
   --scene-accent: #D99156;

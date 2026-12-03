@@ -129,7 +129,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
 
         <ShopCastSection onPearl={() => notifyPearl('+1 pearl from the counter!')} />
 
-        <ToneStallSection onCorrect={() => notifyPearl('+1 pearl — clean Tone 2!')} />
+        <ToneStallSection onCorrect={() => notifyPearl('+1 pearl · Clean Tone 2!')} />
 
         <OurStorySection onOpenApp={() => onNavigate('/app')} />
 
