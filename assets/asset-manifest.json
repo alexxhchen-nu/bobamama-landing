@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-02T18:27:00Z",
+  "generatedAt": "2026-12-02T19:46:00Z",
   "paletteTokens": {
     "milk": "#FFF8F0",
     "foam": "#FFFCF7",
@@ -319,8 +319,8 @@
       "id": "avatar_aming_2x",
       "featureId": "A-04",
       "track": "landing",
-      "tier": 3,
-      "status": "external_required",
+      "tier": 2,
+      "status": "interim_prototype",
       "category": "avatar",
       "files": [
         {
@@ -334,7 +334,7 @@
         "doc_art_bible",
         "ui_avatar_frame"
       ],
-      "notes": "[Wave 1] External illustrator deliverable: full-color A-Ming circular avatar."
+      "notes": "[Wave 1] Generated via APIMart (gpt-image-2.6-sunburst, 1k, 1:1, task_01M8WS7GHMQTZ7BXCH15P47868, runId 2026-12-02-04 in docs/assets/GENERATION-LOG.md) and downscaled to 512x512 WebP."
     },
     {
       "id": "pwa_manifest",

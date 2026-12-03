@@ -268,6 +268,42 @@ Copy this block for every new generation run (including rejected takes if they i
   outputFiles:
     - assets/scenes/shop-cat-16x9.webp
   notes: First 6-slot modular prompt test on gpt-image-2.6-sunburst (planningStrength=high, quality=medium). Exceptional Nicker gouache brushwork, dappled leaf shadows, zero text artifacts, exact Taipei 101 morning sky and tabby markings. Note UI aspect ratio 16:9 overrode "2:3 vertical" text cleanly.
+
+- runId: 2026-12-02-04
+  assetId: avatar_aming_2x
+  status: selected
+  date: 2026-12-02
+  provider: APIMart
+  model: GPT Image 2.6 Sunburst (gpt-image-2.6-sunburst)
+  taskId: task_01M8WS7GHMQTZ7BXCH15P47868
+  params:
+    resolution: 1k
+    aspectRatio: 1:1
+    outputFormat: png
+    background: auto
+    moderationLevel: low
+    imageCount: 1
+    quality: medium
+    planningStrength: high
+    annotationLayer: none
+    contentModeration: false
+    officialChannelFallback: false
+    costUsd: 0.040834
+    actualTimeSec: 30
+  referenceImages:
+    - assets/cards/card_aming.webp
+  prompt: |
+    Preserve the exact character face, hair, and outfit design from the reference image, while freely creating the new pose, framing, and background described below.
+    Classic 1990s-2010s Japanese theatrical hand-drawn animated film still (Studio Ghibli cel-animation aesthetic), organic hand-inked dark warm-charcoal outlines (#2B2624) with clean two-tone cel-shaded character layer seamlessly composited over a lush hand-painted Nicker gouache background with visible painterly brushwork, dappled morning leaf shadows, and subtle 35mm theatrical film warmth. Vivid cerulean blue sky (#2E8BC0), billowing porcelain-white cumulus clouds (#F5F8FA), sunlit viridian foliage (#4D9E4A), matte celadon-green tiles, natural linen cream (#F4EFE2), fresh Taipei morning daylight.
+    Format & Layout: 1:1 square centered head-and-shoulders portrait with generous breathing room around the head for circular avatar cropping.
+    Subject: A-Ming, friendly young Taiwanese-American learner in his early 20s with slightly messy warm-brown short hair, wearing a crisp linen-cream overshirt (#F4EFE2) over a muted sage-green t-shirt, sage-and-cream over-ear headphones resting around his neck, and the strap of a brown canvas crossbody satchel over one shoulder.
+    Expression & Pose: Bright friendly shy-cheerful smile with lively eyes, leaning forward eagerly toward the viewer.
+    Background & World: Soft sunlit matte celadon-green bokeh and airy porcelain-white morning light with dappled green leaf highlights, clean unobstructed background.
+    Constraints: ZERO yellow sepia tint, ZERO muddy amber glow, ZERO 3D render, strictly ZERO text, ZERO letters, ZERO Chinese characters, ZERO watermarks.
+  postProcessing: Downscaled from 1024x1024 PNG master via Pillow LANCZOS to exact 512x512 WebP (quality=90, method=6, 73.6 KB)
+  outputFiles:
+    - assets/avatars/aming-2x.webp
+  notes: Generated directly via APIMart API using compose-prompt.py v2 (bobamama_avatar profile, character_only ref_mode). 100% consistent with card_aming.webp face, hair, headphones, cream overshirt, sage tee, and satchel strap; clean circular-safe framing.
 ```
 
 ---
