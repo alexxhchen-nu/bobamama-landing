@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Lock } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
+import { resolveCastAvatarSrc } from '@/lib/cast-avatars.mjs';
 import { cn } from '@/lib/utils';
 
 interface CastMember {
@@ -60,6 +61,7 @@ const CAST: CastMember[] = [
     role: 'Snack Lane Neighbor',
     open: false,
     monogram: 'L',
+    avatarSrc: '/assets/avatars/auntie-lin-2x.webp',
     lockedAvatarSrc: '/assets/avatars/auntie-lin-locked.svg',
     cardSrc: '/assets/cards/card_auntie.webp',
     cardNo: 'NO. 03',
@@ -76,6 +78,7 @@ const CAST: CastMember[] = [
     role: 'Scooter Delivery',
     open: false,
     monogram: 'C',
+    avatarSrc: '/assets/avatars/uncle-chen-2x.webp',
     lockedAvatarSrc: '/assets/avatars/uncle-chen-locked.svg',
     cardSrc: '/assets/cards/card_uncle.webp',
     cardNo: 'NO. 04',
@@ -157,6 +160,13 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
         >
           {CAST.map((member) => {
             const isSelected = member.id === active.id;
+            const resolvedAvatarSrc =
+              member.open && member.avatarSrc
+                ? (resolveCastAvatarSrc(member.id, true) ?? member.avatarSrc)
+                : !member.open && member.lockedAvatarSrc
+                  ? (resolveCastAvatarSrc(member.id, false) ?? member.lockedAvatarSrc)
+                  : null;
+            const isLockedAvatar = Boolean(!member.open && member.lockedAvatarSrc);
             return (
               <button
                 key={member.id}
@@ -173,12 +183,19 @@ export function ShopCastSection({ onPearl }: { onPearl: () => void }) {
                       : 'bg-[#F5ECE0]/70 text-[#6E5643] border-[#5D3D21]/18 hover:bg-[#F5ECE0]'
                 )}
               >
-                <Avatar className="size-6 shrink-0 border border-[#5D3D21]/25">
-                  {member.avatarSrc ? (
-                    <AvatarImage src={member.avatarSrc} alt={member.name} className="object-cover" />
-                  ) : member.lockedAvatarSrc ? (
-                    <AvatarImage src={member.lockedAvatarSrc} alt="" className="object-cover" />
-                  ) : null}
+                <Avatar
+                  className={cn(
+                    'size-6 shrink-0 border border-[#5D3D21]/25',
+                    isLockedAvatar && 'overflow-visible rounded-none border-0'
+                  )}
+                >
+                  {resolvedAvatarSrc && (
+                    <AvatarImage
+                      src={resolvedAvatarSrc}
+                      alt={member.open ? member.name : ''}
+                      className="object-cover"
+                    />
+                  )}
                   <AvatarFallback className="font-serif text-xs bg-[#FBF2E3] text-[#5C3719]">
                     {member.monogram}
                   </AvatarFallback>

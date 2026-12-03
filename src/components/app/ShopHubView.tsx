@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Compass, Coffee, Lock, RotateCcw, Sparkles } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
+import { resolveCastAvatarSrc } from '@/lib/cast-avatars.mjs';
 import { datasets, getDueReviews } from '@/lib/learning';
 import type { PersistedAppState } from '@/lib/state';
 import { cn } from '@/lib/utils';
@@ -40,6 +41,7 @@ const HUB_CAST = [
     name: 'Auntie Lin',
     letter: 'L',
     unlockKey: 'auntie' as const,
+    avatarSrc: '/assets/avatars/auntie-lin-2x.webp',
     lockedImg: '/assets/avatars/auntie-lin-locked.svg',
     lockedHint: 'Finish Chapter 1 at Bobamama’s stall to open Auntie Lin’s warm douhua cart next door.',
     lines: [
@@ -51,6 +53,7 @@ const HUB_CAST = [
     name: 'Uncle Chen',
     letter: 'C',
     unlockKey: 'driver' as const,
+    avatarSrc: '/assets/avatars/uncle-chen-2x.webp',
     lockedImg: '/assets/avatars/uncle-chen-locked.svg',
     lockedHint: 'Finish Chapter 2 (or 3 daily Boba Pot reviews) to hop on Uncle Chen’s morning scooter run.',
     lines: [
@@ -289,6 +292,11 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
             {HUB_CAST.map((member) => {
               const unlocked = member.alwaysOpen || Boolean(member.unlockKey && unlocks[member.unlockKey]?.unlocked);
               const selected = member.id === selectedCast;
+              const resolvedAvatarSrc =
+                resolveCastAvatarSrc(member.id, unlocked) ??
+                (unlocked ? member.avatarSrc : member.lockedImg) ??
+                null;
+              const isLockedSvg = Boolean(!unlocked && resolvedAvatarSrc?.endsWith('-locked.svg'));
               return (
                 <button
                   key={member.id}
@@ -307,12 +315,14 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
                       : 'bg-white text-[#241912] border-[#5D3D21]/25 hover:bg-[#FBF2E3]'
                   )}
                 >
-                  <Avatar className="size-5">
-                    {member.avatarSrc ? (
-                      <AvatarImage src={member.avatarSrc} alt={member.name} className="object-cover" />
-                    ) : !unlocked && member.lockedImg ? (
-                      <AvatarImage src={member.lockedImg} alt="" className="object-cover" />
-                    ) : null}
+                  <Avatar className={cn('size-5', isLockedSvg && 'overflow-visible rounded-none')}>
+                    {resolvedAvatarSrc && (
+                      <AvatarImage
+                        src={resolvedAvatarSrc}
+                        alt={unlocked ? member.name : ''}
+                        className="object-cover"
+                      />
+                    )}
                     <AvatarFallback className="font-serif text-[10px] bg-[#FBF2E3] text-[#5C3719]">
                       {member.letter}
                     </AvatarFallback>

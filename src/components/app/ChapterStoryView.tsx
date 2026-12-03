@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { CompanionPostcard, FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
+import { resolveCastAvatarSrc, resolveSpeakerAvatarSrc } from '@/lib/cast-avatars.mjs';
 import {
   CHAPTER_META,
   TONE_PITCH_PATHS,
@@ -177,8 +178,20 @@ export function ChapterStoryView({
           : 'Final alley reply!';
 
   if (isLocked) {
+    const lockedAvatarSrc = meta.unlockKey ? resolveCastAvatarSrc(meta.unlockKey, false) : null;
     return (
       <div className="flex-1 mx-auto max-w-xl w-full px-5 sm:px-6 py-12 flex flex-col justify-center items-center text-center gap-6">
+        {lockedAvatarSrc && (
+          <img
+            src={lockedAvatarSrc}
+            alt={
+              meta.unlockKey === 'auntie'
+                ? 'Auntie Lin — locked character silhouette'
+                : 'Uncle Chen — locked character silhouette'
+            }
+            className="size-24 object-contain select-none"
+          />
+        )}
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#5D3D21]/25 bg-[#FBF2E3] px-3 py-1 font-mono text-xs text-[#5D3D21]">
           <Lock className="size-3.5" strokeWidth={1.75} />
           Chapter Locked
@@ -223,6 +236,20 @@ export function ChapterStoryView({
   }
 
   const companionCharacter = chapterId === 'ch2' ? 'auntie' : chapterId === 'ch3' ? 'driver' : 'grandma';
+  const speakerAvatarSrc = resolveSpeakerAvatarSrc(turn.speaker, unlocks);
+  const isSpeakerLockedSvg = Boolean(speakerAvatarSrc?.endsWith('-locked.svg'));
+  const speakerAvatarAlt =
+    turn.speaker === 'grandma'
+      ? 'Bobamama'
+      : turn.speaker === 'auntie'
+        ? unlocks.auntie?.unlocked
+          ? turn.speakerName || 'Auntie Lin'
+          : ''
+        : turn.speaker === 'driver'
+          ? unlocks.driver?.unlocked
+            ? turn.speakerName || 'Uncle Chen'
+            : ''
+          : '';
 
   return (
     <div className="flex-1 flex flex-col">
@@ -310,9 +337,18 @@ export function ChapterStoryView({
         {/* Focused single turn */}
         <div key={turnKey} className="animate-paper-settle flex flex-col gap-6">
           <div className="flex items-start gap-3.5">
-            <Avatar className="size-11 shrink-0 border border-[#241912]/40">
-              {turn.speaker === 'grandma' && (
-                <AvatarImage src="/assets/avatars/bobamama-2x.webp" alt="Bobamama" className="object-cover" />
+            <Avatar
+              className={cn(
+                'size-11 shrink-0 border border-[#241912]/40',
+                isSpeakerLockedSvg && 'overflow-visible rounded-none border-0'
+              )}
+            >
+              {speakerAvatarSrc && (
+                <AvatarImage
+                  src={speakerAvatarSrc}
+                  alt={speakerAvatarAlt}
+                  className="object-cover"
+                />
               )}
               <AvatarFallback className="font-serif bg-[#FBF2E3] text-[#5D3D21]">
                 {letterMap[turn.speaker] || 'B'}
