@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """
-Bobamama 6-Slot Modular Visual Prompt Composer.
+Bobamama Universal Modular Visual Prompt Composer (v2).
 
-Assembles repeatable prompts from docs/assets/prompt-blocks.json without
-making any network or paid API calls. Optionally appends a ready-to-fill
-YAML provenance entry to docs/assets/GENERATION-LOG.md.
+100% data-driven from docs/assets/prompt-blocks.json: add any new style,
+character, layout, camera, lighting, palette, or custom slot in JSON (or
+inline via --set) without editing this script. Never makes paid API calls.
 
-Usage:
+Examples:
   python scripts/compose-prompt.py --list
-  python scripts/compose-prompt.py --char grandma --expr proud --prop counter_hands --bg boba_counter --frame card_2x3
-  python scripts/compose-prompt.py --char grandma --expr proud --prop counter_hands --bg boba_counter --frame card_2x3 --asset-id spr_bobamama_proud --log
+  python scripts/compose-prompt.py --profile bobamama_card --slot expression=proud
+  python scripts/compose-prompt.py --slot style=indie_watercolor_summer --slot subject=grandma,aming --slot background=boba_counter --slot layout=card_2x3 --ref none
+  python scripts/compose-prompt.py --profile bobamama_scene_16x9 --set weather="gentle Taipei afternoon drizzle" --param resolution=2k --param background=transparent
 """
 
 from __future__ import annotations
@@ -28,75 +29,113 @@ def load_blocks() -> dict:
     return json.loads(BLOCKS_PATH.read_text(encoding="utf-8"))
 
 
-def compose_prompt(
+def parse_kv(items: list[str] | None) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    for raw in items or []:
+        if "=" not in raw:
+            raise ValueError(f"Expected key=value, got: {raw!r}")
+        k, v = raw.split("=", 1)
+        out.append((k.strip(), v.strip()))
+    return out
+
+
+def coerce_param(val: str):
+    low = val.lower()
+    if low == "true":
+        return True
+    if low == "false":
+        return False
+    if val.isdigit():
+        return int(val)
+    return val
+
+
+def resolve_slot_entry(blocks: dict, slot_name: str, preset_csv: str) -> tuple[str, list[str], str | None]:
+    slot_dict = blocks["slots"].get(slot_name)
+    if slot_dict is None:
+        valid = ", ".join(blocks["slots"].keys())
+        raise ValueError(f"Unknown slot '{slot_name}'. Defined slots: {valid} (or use --set {slot_name}=\"...\")")
+    texts: list[str] = []
+    refs: list[str] = []
+    ratio: str | None = None
+    for key in [k.strip() for k in preset_csv.split(",") if k.strip()]:
+        if key not in slot_dict:
+            valid = ", ".join(slot_dict.keys())
+            raise ValueError(f"Unknown preset '{key}' for slot '{slot_name}'. Valid: {valid}")
+        val = slot_dict[key]
+        if isinstance(val, dict):
+            if val.get("text"):
+                texts.append(val["text"])
+            if val.get("defaultRef"):
+                refs.append(val["defaultRef"])
+            if val.get("aspectRatio"):
+                ratio = val["aspectRatio"]
+        elif isinstance(val, str) and val:
+            texts.append(val)
+    return " ".join(texts), refs, ratio
+
+
+def compose(
     blocks: dict,
-    char_key: str,
-    expr_key: str,
-    prop_key: str,
-    bg_key: str,
-    frame_key: str,
-    use_delta_lock: bool,
-    extra: str | None,
-) -> tuple[str, dict]:
-    frame = blocks["frames"][frame_key]
-    char = blocks["characters"][char_key]
-    expr = blocks["expressions"][expr_key]
-    prop = blocks["props"][prop_key]
-    bg = blocks["backgrounds"][bg_key]
+    selected_slots: dict[str, str],
+    raw_overrides: dict[str, str],
+    omitted: set[str],
+) -> tuple[str, list[str], str | None]:
+    ordered_keys = list(blocks.get("slotOrder", []))
+    for k in list(selected_slots.keys()) + list(raw_overrides.keys()):
+        if k not in ordered_keys:
+            ordered_keys.append(k)
 
-    parts: list[str] = []
-    if use_delta_lock:
-        parts.append(blocks["deltaLockTemplate"])
-    parts.append(blocks["styleAnchor"])
-    parts.append("")
-    parts.append(frame["description"])
-    parts.append(f"Subject: {char['description']}")
-    parts.append(f"Expression & Pose: {expr}")
-    if prop_key != "none":
-        parts.append(f"Props & Details: {prop}")
-    parts.append(f"Background: {bg}")
-    if extra:
-        parts.append(f"Extra Detail: {extra.strip()}")
+    labels = blocks.get("slotLabels", {})
+    lines: list[str] = []
+    auto_refs: list[str] = []
+    inferred_ratio: str | None = None
 
-    meta = {
-        "aspectRatio": frame["aspectRatio"],
-        "defaultRef": char["defaultRef"],
-        "charLabel": char["label"],
-    }
-    return "\n".join(parts), meta
+    for key in ordered_keys:
+        if key in omitted:
+            continue
+        text = ""
+        if key in raw_overrides:
+            text = raw_overrides[key]
+        elif key in selected_slots:
+            text, refs, ratio = resolve_slot_entry(blocks, key, selected_slots[key])
+            auto_refs.extend(refs)
+            if ratio:
+                inferred_ratio = ratio
+        if not text:
+            continue
+        label = labels.get(key, key.replace("_", " ").title())
+        lines.append(f"{label}: {text}" if label else text)
+
+    return "\n".join(lines), auto_refs, inferred_ratio
 
 
 def format_log_block(
-    blocks: dict,
+    provider: str,
+    model: str,
+    params: dict,
     asset_id: str,
     prompt: str,
-    aspect_ratio: str,
-    ref_path: str | None,
+    refs: list[str],
     output_path: str,
 ) -> str:
     today = dt.date.today().isoformat()
-    dp = blocks["defaultParams"]
     indented_prompt = "\n".join(f"    {line}" if line else "" for line in prompt.splitlines())
-    ref_yaml = f"    - {ref_path}" if ref_path else "    []"
+    ref_yaml = "\n".join(f"    - {r}" for r in refs) if refs else "    []"
+    param_lines = []
+    for k, v in params.items():
+        rendered = str(v).lower() if isinstance(v, bool) else str(v)
+        param_lines.append(f"    {k}: {rendered}")
+    params_yaml = "\n".join(param_lines)
     return (
         f"- runId: PENDING-{asset_id}\n"
         f"  assetId: {asset_id}\n"
         f"  status: draft\n"
         f"  date: {today}\n"
-        f"  provider: {blocks['defaultProvider']}\n"
-        f"  model: {blocks['defaultModel']}\n"
+        f"  provider: {provider}\n"
+        f"  model: {model}\n"
         f"  params:\n"
-        f"    resolution: {dp['resolution']}\n"
-        f"    aspectRatio: {aspect_ratio}\n"
-        f"    outputFormat: {dp['outputFormat']}\n"
-        f"    background: {dp['background']}\n"
-        f"    moderationLevel: {dp['moderationLevel']}\n"
-        f"    imageCount: {dp['imageCount']}\n"
-        f"    quality: {dp['quality']}\n"
-        f"    planningStrength: {dp['planningStrength']}\n"
-        f"    annotationLayer: {dp['annotationLayer']}\n"
-        f"    contentModeration: {str(dp['contentModeration']).lower()}\n"
-        f"    officialChannelFallback: {str(dp['officialChannelFallback']).lower()}\n"
+        f"{params_yaml}\n"
         f"  referenceImages:\n"
         f"{ref_yaml}\n"
         f"  prompt: |\n"
@@ -104,59 +143,116 @@ def format_log_block(
         f"  postProcessing: TBD\n"
         f"  outputFiles:\n"
         f"    - {output_path}\n"
-        f"  notes: Composed via scripts/compose-prompt.py\n"
+        f"  notes: Composed via scripts/compose-prompt.py (v2 universal schema)\n"
     )
 
 
 def main() -> None:
     blocks = load_blocks()
-    parser = argparse.ArgumentParser(description="Compose a repeatable Bobamama 6-slot visual prompt.")
-    parser.add_argument("--list", action="store_true", help="List all available block keys and exit.")
-    parser.add_argument("--char", choices=sorted(blocks["characters"].keys()), help="Character key.")
-    parser.add_argument("--expr", choices=sorted(blocks["expressions"].keys()), default="warm", help="Expression key.")
-    parser.add_argument("--prop", choices=sorted(blocks["props"].keys()), default="counter_hands", help="Prop key.")
-    parser.add_argument("--bg", choices=sorted(blocks["backgrounds"].keys()), default="boba_counter", help="Background key.")
-    parser.add_argument("--frame", choices=sorted(blocks["frames"].keys()), default="card_2x3", help="Frame key.")
-    parser.add_argument("--ref", help="Override reference image path (defaults to character canonical card). Use 'none' for no ref.")
-    parser.add_argument("--no-delta-lock", action="store_true", help="Omit the reference-image delta lock line.")
-    parser.add_argument("--extra", help="Optional one-line extra detail.")
+    parser = argparse.ArgumentParser(description="Universal modular prompt composer for Bobamama (v2).")
+    parser.add_argument("--list", action="store_true", help="List profiles, slots, and preset keys.")
+    parser.add_argument("--profile", choices=sorted(blocks.get("profiles", {}).keys()), help="Starter profile.")
+    parser.add_argument("--slot", action="append", help="Preset slot key=preset[,preset2] (repeatable).")
+    parser.add_argument("--set", dest="raw_set", action="append", help="Ad-hoc free-text slot key=text (repeatable).")
+    parser.add_argument("--omit", action="append", help="Remove a slot inherited from profile (repeatable).")
+    parser.add_argument("--ref", action="append", help="Reference image path, 'auto', or 'none' (repeatable).")
+    parser.add_argument("--param", action="append", help="Override generation param key=val (repeatable).")
+    # Backward-compatible v1 shorthand flags
+    parser.add_argument("--char", help="Shorthand for --slot subject=<val>.")
+    parser.add_argument("--expr", help="Shorthand for --slot expression=<val>.")
+    parser.add_argument("--prop", help="Shorthand for --slot prop=<val>.")
+    parser.add_argument("--bg", help="Shorthand for --slot background=<val>.")
+    parser.add_argument("--frame", help="Shorthand for --slot layout=<val>.")
     parser.add_argument("--asset-id", default="custom_asset", help="Asset ID for --log block.")
     parser.add_argument("--out", default="assets/TBD.webp", help="Expected output path for --log block.")
-    parser.add_argument("--log", action="store_true", help="Append a draft YAML block to docs/assets/GENERATION-LOG.md.")
+    parser.add_argument("--log", action="store_true", help="Append draft YAML block to docs/assets/GENERATION-LOG.md.")
     args = parser.parse_args()
 
     if args.list:
-        for section in ("frames", "characters", "expressions", "props", "backgrounds"):
-            print(f"{section}: {', '.join(blocks[section].keys())}")
+        print("=== PROFILES ===")
+        for name, cfg in blocks.get("profiles", {}).items():
+            print(f"  {name}: {cfg.get('description', '')}")
+        print("\n=== SLOTS (in assembly order) ===")
+        for slot_name in blocks.get("slotOrder", []):
+            keys = ", ".join(blocks["slots"].get(slot_name, {}).keys())
+            print(f"  {slot_name}: {keys}")
         return
 
-    if not args.char:
-        parser.error("--char is required unless --list is set.")
+    selected_slots: dict[str, str] = {}
+    params: dict = dict(blocks["defaultParams"])
+    provider = blocks["defaultProvider"]
+    model = blocks["defaultModel"]
 
-    ref_path = None if args.ref == "none" else (args.ref or blocks["characters"][args.char]["defaultRef"])
-    use_delta = bool(ref_path) and not args.no_delta_lock
+    if args.profile:
+        prof = blocks["profiles"][args.profile]
+        selected_slots.update(prof.get("slots", {}))
+        params.update(prof.get("params", {}))
 
-    prompt, meta = compose_prompt(
-        blocks,
-        char_key=args.char,
-        expr_key=args.expr,
-        prop_key=args.prop,
-        bg_key=args.bg,
-        frame_key=args.frame,
-        use_delta_lock=use_delta,
-        extra=args.extra,
-    )
+    # Apply backward-compatible shorthand flags
+    for flag_val, slot_name in (
+        (args.char, "subject"),
+        (args.expr, "expression"),
+        (args.prop, "prop"),
+        (args.bg, "background"),
+        (args.frame, "layout"),
+    ):
+        if flag_val:
+            if flag_val == "none":
+                selected_slots.pop(slot_name, None)
+            else:
+                selected_slots[slot_name] = flag_val
 
-    print("=== APIMART SETTINGS ===")
-    print(f"Provider : {blocks['defaultProvider']}")
-    print(f"Model    : {blocks['defaultModel']}")
-    print(f"Ratio    : {meta['aspectRatio']} | Resolution: {blocks['defaultParams']['resolution']} | Quality: {blocks['defaultParams']['quality']} | Planning: {blocks['defaultParams']['planningStrength']}")
-    print(f"Ref Image: {ref_path or 'none'}")
+    for k, v in parse_kv(args.slot):
+        selected_slots[k] = v
+
+    raw_overrides = dict(parse_kv(args.raw_set))
+    omitted = set(args.omit or [])
+
+    # Default style if user used shorthand without --profile
+    if "style" not in selected_slots and "style" not in raw_overrides and "style" not in omitted:
+        selected_slots["style"] = "ghibli_nicker_v03"
+
+    # Resolve references before composing so ref_mode=none when no ref is attached
+    prompt_preview, auto_refs, inferred_ratio = compose(blocks, selected_slots, raw_overrides, omitted)
+
+    if args.ref:
+        if "none" in args.ref:
+            refs: list[str] = []
+        else:
+            refs = []
+            for r in args.ref:
+                if r == "auto":
+                    refs.extend(auto_refs)
+                else:
+                    refs.append(r)
+    else:
+        refs = auto_refs if selected_slots.get("ref_mode") not in (None, "none") else []
+
+    if not refs and selected_slots.get("ref_mode") in ("identity_lock", "character_only", "style_only"):
+        omitted.add("ref_mode")
+        prompt_preview, _, _ = compose(blocks, selected_slots, raw_overrides, omitted)
+
+    if inferred_ratio and params.get("aspectRatio") == "auto":
+        params["aspectRatio"] = inferred_ratio
+
+    for k, v in parse_kv(args.param):
+        if k == "provider":
+            provider = v
+        elif k == "model":
+            model = v
+        else:
+            params[k] = coerce_param(v)
+
+    print("=== GENERATION SETTINGS ===")
+    print(f"Provider : {provider}")
+    print(f"Model    : {model}")
+    print(f"Params   : " + " | ".join(f"{k}={v}" for k, v in params.items()))
+    print(f"Ref Image: {', '.join(refs) if refs else 'none'}")
     print("\n=== PROMPT ===\n")
-    print(prompt)
+    print(prompt_preview)
 
     if args.log:
-        block = format_log_block(blocks, args.asset_id, prompt, meta["aspectRatio"], ref_path, args.out)
+        block = format_log_block(provider, model, params, args.asset_id, prompt_preview, refs, args.out)
         existing = LOG_PATH.read_text(encoding="utf-8")
         marker = "\n```"
         idx = existing.rfind(marker)
