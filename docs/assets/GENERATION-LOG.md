@@ -1297,3 +1297,31 @@ Constraints: Clean isolated character cutout on pure transparent background, zer
 - params: `aspectRatio=16:9, format=webp (quality=92, method=6), native 1k resolution (no fake upscaling)`
 - verdict: `accepted`
 - notes: `All 6 empty background scenes follow anti-slop 1990s Taipei neighborhood realism (zero people, zero readable text/gibberish, distinct spatial layouts per chapter, open center staging for transparent 768x768 character cutouts). Night-market lamb stall saved as atmospheric painterly study.`
+
+### Run `2026-12-03-14`
+- assetId: `scene_fruit_market_stall`
+- targetPath: `assets/scenes/fruit-market-stall-16x9.webp`
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8Z4TGS72XMKSVB3N5SVGF1C`
+- referenceImages: `none` (text-only `indie_manga_komorebi` empty background)
+- params: `size=16:9, resolution=1k, quality=medium, complexity=high, background=auto, output_format=png, moderation=low`
+- costUsd: `0.024444`
+- elapsedSec: `38.4`
+- outputSpec: `1536x864 RGB WebP (quality=92, method=6)`
+- verdict: `accepted`
+- notes: `Sister Hsiu-Chin (秀琴姐) morning fruit market stall empty 16x9 background: wax apples, mangoes, guavas, foam-netted sugar apples, bananas, red hanging spring scale, red-white plastic bag roll, zero people, zero text.`
+
+### Run `2026-12-03-15`
+- assetId: `scene_daan_corner_florist`
+- targetPath: `assets/scenes/daan-corner-florist-16x9.webp`
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- taskId: `task_01M8Z4THX64WXHXSFHPBDSANK8`
+- referenceImages: `none` (text-only `indie_manga_komorebi` empty background)
+- params: `size=16:9, resolution=1k, quality=medium, complexity=high, background=auto, output_format=png, moderation=low`
+- costUsd: `0.024468`
+- elapsedSec: `44.4`
+- outputSpec: `1536x864 RGB WebP (quality=92, method=6)`
+- verdict: `accepted`
+- notes: `Ya-Ting (雅婷) Da'an corner florist storefront empty 16x9 background: galvanized buckets of jasmine, eucalyptus, chamomile, freesia, peach roses, kraft paper and shears on wooden stool, banyan tree, bougainvillea wall, pastel bicycle, zero people, zero text.`
