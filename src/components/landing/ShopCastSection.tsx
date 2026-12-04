@@ -22,6 +22,8 @@ interface CastMember {
   lockedAvatarSrc?: string;
   cardSrc?: string;
   cardVariants?: string[];
+  sceneSrc: string;
+  sceneAlt: string;
   phrase: string;
   focus: string;
   statusText: string;
@@ -37,6 +39,8 @@ const CAST: CastMember[] = [
     avatarSrc: '/assets/avatars/bobamama-2x.webp',
     stripSpriteSrc: '/assets/sprites/spr_bobamama_warm.webp',
     cardSrc: '/assets/sprites/spr_bobamama_warm.webp',
+    sceneSrc: '/assets/scenes/ch1-boba-shop-opening-16x9.webp',
+    sceneAlt: 'Bobamama pearl milk tea counter with celadon tiles',
     cardVariants: [
       '/assets/sprites/spr_bobamama_warm.webp',
       '/assets/sprites/spr_bobamama_listen.webp',
@@ -63,6 +67,8 @@ const CAST: CastMember[] = [
     avatarSrc: '/assets/sprites/spr_aming_cheerful.webp',
     stripSpriteSrc: '/assets/sprites/spr_aming_cheerful.webp',
     cardSrc: '/assets/sprites/spr_aming_cheerful.webp',
+    sceneSrc: '/assets/scenes/vintage-tea-drygoods-16x9.webp',
+    sceneAlt: 'Old neighborhood tea and dry-goods counter',
     phrase: '真好啉 tsin hó-lim',
     focus: 'Heritage ear-to-voice warm-ups and sandhi shifts.',
     statusText: 'Open in Chapter 1',
@@ -80,6 +86,8 @@ const CAST: CastMember[] = [
     stripSpriteSrc: '/assets/sprites/spr_auntie_open.webp',
     lockedAvatarSrc: '/assets/avatars/auntie-lin-locked.svg',
     cardSrc: '/assets/sprites/spr_auntie_open.webp',
+    sceneSrc: '/assets/scenes/ch2-snack-lane-16x9.webp',
+    sceneAlt: 'Morning snack lane with a douhua cart under a striped awning',
     phrase: '豆花 tāu-hue (Tone 7 to 3)',
     focus: 'Mid-to-low shifts and snack lane topping orders.',
     statusText: 'Unlocks in Chapter 2',
@@ -97,6 +105,8 @@ const CAST: CastMember[] = [
     stripSpriteSrc: '/assets/sprites/spr_uncle_open.webp',
     lockedAvatarSrc: '/assets/avatars/uncle-chen-locked.svg',
     cardSrc: '/assets/sprites/spr_uncle_open.webp',
+    sceneSrc: '/assets/scenes/ch3-scooter-run-16x9.webp',
+    sceneAlt: 'Sunlit alley corner with a parked mint-grey scooter',
     phrase: '多謝 to-siā',
     focus: 'Fast alley banter and checked-tone stops.',
     statusText: 'Unlocks in Chapter 3',
@@ -113,6 +123,8 @@ const CAST: CastMember[] = [
     avatarSrc: '/assets/sprites/spr_yating_warm.webp',
     stripSpriteSrc: '/assets/sprites/spr_yating_warm.webp',
     cardSrc: '/assets/sprites/spr_yating_warm.webp',
+    sceneSrc: '/assets/scenes/daan-corner-florist-16x9.webp',
+    sceneAlt: "Da'an corner flower shop doorway with buckets of jasmine and roses",
     phrase: '水喔 suí--ooh',
     focus: 'Unhurried Taipei phrasing and polite everyday requests.',
     statusText: 'Upcoming neighbor',
@@ -129,6 +141,8 @@ const CAST: CastMember[] = [
     avatarSrc: '/assets/sprites/spr_fruit_auntie_warm.webp',
     stripSpriteSrc: '/assets/sprites/spr_fruit_auntie_warm.webp',
     cardSrc: '/assets/sprites/spr_fruit_auntie_warm.webp',
+    sceneSrc: '/assets/scenes/fruit-market-stall-16x9.webp',
+    sceneAlt: 'Morning market fruit stall with wax apples, mangoes, and bananas',
     phrase: '釋迦 sik-khia',
     focus: 'Morning market numbers, weights, and fruit names.',
     statusText: 'Upcoming neighbor',
@@ -145,6 +159,8 @@ const CAST: CastMember[] = [
     avatarSrc: '/assets/sprites/spr_grandpa_te_warm.webp',
     stripSpriteSrc: '/assets/sprites/spr_grandpa_te_warm.webp',
     cardSrc: '/assets/sprites/spr_grandpa_te_warm.webp',
+    sceneSrc: '/assets/scenes/banyan-chess-corner-16x9.webp',
+    sceneAlt: 'Banyan shade street corner with a chess table and aluminum kettle',
     phrase: '食飽未 tsia̍h-pá--bē',
     focus: 'Elder cadence, classic greetings, and checked endings.',
     statusText: 'Upcoming neighbor',
@@ -161,6 +177,8 @@ const CAST: CastMember[] = [
     avatarSrc: '/assets/sprites/spr_aong_cheerful.webp',
     stripSpriteSrc: '/assets/sprites/spr_aong_cheerful.webp',
     cardSrc: '/assets/sprites/spr_aong_cheerful.webp',
+    sceneSrc: '/assets/scenes/alley-bbq-twilight-16x9.webp',
+    sceneAlt: 'Twilight alley corner with a charcoal grill and string lights',
     phrase: '免客氣 bián kheh-khì',
     focus: 'Dry humor and relaxed corner-table banter.',
     statusText: 'Upcoming neighbor',
@@ -177,6 +195,8 @@ const CAST: CastMember[] = [
     avatarSrc: '/assets/sprites/spr_ahao_cheerful.webp',
     stripSpriteSrc: '/assets/sprites/spr_ahao_cheerful.webp',
     cardSrc: '/assets/sprites/spr_ahao_cheerful.webp',
+    sceneSrc: '/assets/scenes/night-market-lamb-stall-16x9.webp',
+    sceneAlt: 'Warm night-market food stall under a corrugated roof',
     phrase: '歹勢 pháinn-sè',
     focus: 'Casual youth phrasing and quick everyday replies.',
     statusText: 'Upcoming neighbor',
@@ -244,16 +264,28 @@ export function ShopCastSection({ onPearl }: { onPearl?: () => void }) {
 
         {/* Signature Move: Taipei Celadon-Tile Counter Stage */}
         <div className="tile-stage rounded-2xl border-[1.5px] border-[#182D24] shadow-[5px_6px_0_rgba(24,45,36,0.12)] overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)] gap-6 md:gap-10 items-stretch px-6 sm:px-10">
+          <div className="relative grid grid-cols-1 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)] gap-6 md:gap-10 items-stretch px-6 sm:px-10">
+            <img
+              key={active.sceneSrc}
+              src={active.sceneSrc}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-[#F6F8F7]/15 via-[#F6F8F7]/45 to-[#F6F8F7]/78 pointer-events-none"
+              aria-hidden="true"
+            />
             {/* Active character standing directly on the counter ledge */}
-            <div className="relative flex items-end justify-center pt-6 sm:pt-8 h-[280px] sm:h-[324px]">
+            <div className="relative z-10 flex items-end justify-center pt-6 sm:pt-8 h-[280px] sm:h-[324px]">
               {activeCardSrc && (
                 <img
                   key={activeCardSrc}
                   src={activeCardSrc}
                   alt={`${active.name} at the counter`}
                   className={cn(
-                    'h-full max-w-full object-contain object-bottom select-none transition-[transform,opacity] duration-200',
+                    'h-full max-w-full object-contain object-bottom select-none transition-[transform,opacity] duration-200 drop-shadow-[0_6px_14px_rgba(24,45,36,0.24)]',
                     !active.open && 'grayscale brightness-80 blur-[2px] opacity-85'
                   )}
                 />
@@ -269,7 +301,7 @@ export function ShopCastSection({ onPearl }: { onPearl?: () => void }) {
             </div>
 
             {/* Clean porcelain conversation card, vertically centered inside the tile stage */}
-            <div className="flex items-center py-6 sm:py-8">
+            <div className="relative z-10 flex items-center py-6 sm:py-8">
               <div
                 key={`${active.id}-${currentLine}`}
                 className="w-full animate-paper-settle bg-[#FFFFFF] rounded-xl border-[1.5px] border-[#182D24] p-6 sm:p-7 shadow-[3px_4px_0_rgba(45,115,82,0.2)] flex flex-col gap-4"
