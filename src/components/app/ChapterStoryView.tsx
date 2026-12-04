@@ -268,6 +268,17 @@ export function ChapterStoryView({
       ? 'listen'
       : 'warm';
 
+  const amingSprite = feedback
+    ? feedback.ok
+      ? '/assets/sprites/spr_aming_celebrate.webp'
+      : '/assets/sprites/spr_aming_shy.webp'
+    : '/assets/sprites/spr_aming_curious.webp';
+  const amingAlt = feedback
+    ? feedback.ok
+      ? 'A-Ming cheering with a fist pump'
+      : 'A-Ming rubbing his neck sheepishly'
+    : 'A-Ming jotting a note in his pocket notebook';
+
   return (
     <div className="flex-1 flex flex-col">
       <div className="flex-1 mx-auto max-w-[920px] w-full px-5 sm:px-6 py-6 sm:py-9 grid grid-cols-1 lg:grid-cols-[232px_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
@@ -447,13 +458,23 @@ export function ChapterStoryView({
           {/* Learner tone selection (zero nested cards) */}
           {isLearnerTurn && targetSyl && (
             <div className="pt-4 border-t border-dashed border-[#182D24]/20 flex flex-col items-center text-center gap-5">
-              <div>
-                <p className="font-sans text-xs font-semibold" style={{ color: 'var(--scene-text-accent, #2D7352)' }}>
-                  Your turn, pick the surface tone for &ldquo;{targetSyl.text}&rdquo;
-                </p>
-                <p className="font-serif text-base text-[#4E665B] mt-1">
-                  Citation Tone {targetSyl.citationTone} — what tone does it land on inside this phrase?
-                </p>
+              <div className="flex items-center gap-3.5 text-left">
+                <div className="tile-stage shrink-0 size-[72px] rounded-xl border border-[#182D24]/20 overflow-hidden flex items-end justify-center">
+                  <img
+                    key={amingSprite}
+                    src={amingSprite}
+                    alt={amingAlt}
+                    className="animate-paper-settle h-full w-auto object-contain object-bottom select-none"
+                  />
+                </div>
+                <div>
+                  <p className="font-sans text-xs font-semibold" style={{ color: 'var(--scene-text-accent, #2D7352)' }}>
+                    Your turn, pick the surface tone for &ldquo;{targetSyl.text}&rdquo;
+                  </p>
+                  <p className="font-serif text-base text-[#4E665B] mt-1">
+                    Citation Tone {targetSyl.citationTone} — what tone does it land on inside this phrase?
+                  </p>
+                </div>
               </div>
 
               <div className="w-full max-w-sm tile-stage rounded-xl border border-[#182D24]/15 px-4 py-3">
