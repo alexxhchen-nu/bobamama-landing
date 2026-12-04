@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Lock } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { CompanionPostcard, FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
+import { resolveBobamamaEmotionCard } from '@/lib/bobamama-emotions';
 import { VoicePracticeBar } from '@/components/app/VoicePracticeBar';
 import { resolveCastAvatarSrc, resolveSpeakerAvatarSrc } from '@/lib/cast-avatars.mjs';
 import {
@@ -272,6 +272,7 @@ export function ChapterStoryView({
           align="start"
           reactState={!feedback ? 'idle' : feedback.ok ? 'ok' : 'warn'}
           emotion={companionCharacter === 'grandma' ? companionEmotion : null}
+          sceneBg={meta.sceneArt}
         />
 
         <div className="flex flex-col gap-7 min-w-0">
@@ -328,14 +329,28 @@ export function ChapterStoryView({
         </div>
 
         {/* Compact framed scene banner + living progress whisper */}
-        <div className="grid grid-cols-1 sm:grid-cols-[168px_minmax(0,1fr)] gap-5 items-center">
-          <div className="paper-frame p-1.5 sm:-rotate-[1deg] hover:rotate-0 max-w-[200px]">
-            <div className="aspect-[16/10] overflow-hidden bg-[#EAF2EE]">
-              <ResponsivePicture
-                assetId={meta.sceneAssetId}
+        <div className="grid grid-cols-1 sm:grid-cols-[208px_minmax(0,1fr)] gap-5 items-center">
+          <div className="paper-frame p-1.5 sm:-rotate-[1deg] hover:rotate-0 max-w-[260px] sm:max-w-[208px]">
+            <div className="relative aspect-[16/10] overflow-hidden bg-[#EAF2EE]">
+              <img
+                src={meta.sceneArt}
                 alt={meta.sceneAlt}
-                sizes="200px"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover select-none"
+              />
+              <img
+                src={
+                  companionCharacter === 'grandma'
+                    ? resolveBobamamaEmotionCard(
+                        companionEmotion,
+                        !feedback ? 'idle' : feedback.ok ? 'ok' : 'warn'
+                      )
+                    : companionCharacter === 'auntie'
+                      ? '/assets/sprites/spr_auntie_open.webp'
+                      : '/assets/sprites/spr_uncle_open.webp'
+                }
+                alt=""
+                aria-hidden="true"
+                className="lg:hidden absolute bottom-0 left-1/2 -translate-x-1/2 h-[88%] w-auto object-contain object-bottom drop-shadow-[0_4px_10px_rgba(24,45,36,0.25)] select-none pointer-events-none"
               />
             </div>
           </div>

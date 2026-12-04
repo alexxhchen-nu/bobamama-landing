@@ -179,6 +179,7 @@ export interface CompanionPostcardProps {
   align?: 'center' | 'start';
   reactState?: 'idle' | 'ok' | 'warn';
   emotion?: BobamamaEmotion | string | null;
+  sceneBg?: string;
 }
 
 const COMPANION_CARDS = {
@@ -186,18 +187,21 @@ const COMPANION_CARDS = {
     name: 'Bobamama',
     role: 'Stall Owner',
     src: '/assets/sprites/spr_bobamama_warm.webp',
+    sceneBg: '/assets/scenes/ch1-boba-shop-opening-16x9.webp',
     alt: 'Grandma Bobamama character postcard',
   },
   auntie: {
     name: 'Auntie Lin',
     role: 'Snack Lane',
     src: '/assets/sprites/spr_auntie_open.webp',
+    sceneBg: '/assets/scenes/ch2-snack-lane-16x9.webp',
     alt: 'Auntie Lin character postcard',
   },
   driver: {
     name: 'Uncle Chen',
     role: 'Scooter Run',
     src: '/assets/sprites/spr_uncle_open.webp',
+    sceneBg: '/assets/scenes/ch3-scooter-run-16x9.webp',
     alt: 'Uncle Chen character postcard',
   },
 } as const;
@@ -208,10 +212,12 @@ export function CompanionPostcard({
   align = 'center',
   reactState = 'idle',
   emotion = null,
+  sceneBg,
 }: CompanionPostcardProps) {
   const info = COMPANION_CARDS[character];
   const cardSrc =
     character === 'grandma' ? resolveBobamamaEmotionCard(emotion, reactState) : info.src;
+  const backdropSrc = sceneBg || info.sceneBg;
   return (
     <aside
       className={cn(
@@ -231,12 +237,22 @@ export function CompanionPostcard({
       >
         <div className="tile-stage relative aspect-[2/3] overflow-hidden outline outline-1 outline-[#182D24]/12 flex flex-col justify-end">
           <img
-            src={cardSrc}
-            alt={info.alt}
-            className="min-h-0 flex-1 w-full object-contain object-bottom px-2 pt-3 select-none"
+            src={backdropSrc}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center scale-[1.04] select-none"
           />
           <div
-            className="h-2.5 w-full bg-[#C87228]/25 border-t border-[#182D24]/20 shrink-0"
+            className="absolute inset-0 bg-gradient-to-t from-[#182D24]/20 via-transparent to-[#F6F8F7]/15 pointer-events-none"
+            aria-hidden="true"
+          />
+          <img
+            src={cardSrc}
+            alt={info.alt}
+            className="relative z-10 min-h-0 flex-1 w-full object-contain object-bottom px-1.5 pt-6 drop-shadow-[0_6px_12px_rgba(24,45,36,0.22)] select-none"
+          />
+          <div
+            className="relative z-10 h-2.5 w-full bg-[#C87228]/30 border-t border-[#182D24]/25 shrink-0"
             aria-hidden="true"
           />
         </div>

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Compass, Coffee, Lock, MessageCircle, RotateCcw, Sparkles } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { ResponsivePicture } from '@/components/ResponsivePicture';
 import { resolveCastAvatarSrc } from '@/lib/cast-avatars.mjs';
 import { datasets, getDueReviews } from '@/lib/learning';
 import type { PersistedAppState } from '@/lib/state';
@@ -23,6 +22,7 @@ interface HubCastMember {
   unlockKey?: 'auntie' | 'driver';
   avatarSrc: string;
   spriteSrc: string;
+  sceneSrc: string;
   lockedImg?: string;
   lockedHint?: string;
   lines: string[];
@@ -37,6 +37,7 @@ const HUB_CAST: HubCastMember[] = [
     alwaysOpen: true,
     avatarSrc: '/assets/avatars/bobamama-2x.webp',
     spriteSrc: '/assets/sprites/spr_bobamama_warm.webp',
+    sceneSrc: '/assets/scenes/ch1-boba-shop-opening-16x9.webp',
     lines: [
       'Ji̍p-lâi tsē! Pull up a stool. Take the quick ear check or jump right into ordering at my counter.',
       'Your tones get sharper every time you say a whole phrase out loud, no rushing.',
@@ -50,6 +51,7 @@ const HUB_CAST: HubCastMember[] = [
     alwaysOpen: true,
     avatarSrc: '/assets/avatars/aming-2x.webp',
     spriteSrc: '/assets/sprites/spr_aming_cheerful.webp',
+    sceneSrc: '/assets/scenes/vintage-tea-drygoods-16x9.webp',
     lines: [
       'I started by just recognizing grandma’s words. Two chapters in, I ordered my own drink!',
       'Peek into the Sandhi Lab whenever a tone shifts mid-phrase.',
@@ -63,6 +65,7 @@ const HUB_CAST: HubCastMember[] = [
     unlockKey: 'auntie',
     avatarSrc: '/assets/avatars/auntie-lin-2x.webp',
     spriteSrc: '/assets/sprites/spr_auntie_open.webp',
+    sceneSrc: '/assets/scenes/ch2-snack-lane-16x9.webp',
     lockedImg: '/assets/avatars/auntie-lin-locked.svg',
     lockedHint: 'Finish Chapter 1 at Bobamama’s stall to open Auntie Lin’s warm douhua cart next door.',
     lines: [
@@ -77,6 +80,7 @@ const HUB_CAST: HubCastMember[] = [
     unlockKey: 'driver',
     avatarSrc: '/assets/avatars/uncle-chen-2x.webp',
     spriteSrc: '/assets/sprites/spr_uncle_open.webp',
+    sceneSrc: '/assets/scenes/ch3-scooter-run-16x9.webp',
     lockedImg: '/assets/avatars/uncle-chen-locked.svg',
     lockedHint: 'Finish Chapter 2 (or 3 daily Boba Pot reviews) to hop on Uncle Chen’s morning scooter run.',
     lines: [
@@ -159,13 +163,20 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
 
         <figure className="group">
           <div className="paper-frame p-2 rounded-xl md:rotate-[0.6deg] group-hover:rotate-0">
-            <div className="aspect-[16/10] rounded-lg overflow-hidden bg-[#EAF2EE]">
-              <ResponsivePicture
-                assetId="bobamama-characters"
-                alt="Grandma Bobamama handing you a glass of pearl milk tea at the morning counter"
-                sizes="(max-width: 768px) 100vw, 420px"
-                priority
-                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            <div className="relative aspect-[16/10] rounded-lg overflow-hidden bg-[#EAF2EE]">
+              <img
+                src="/assets/scenes/ch1-boba-shop-opening-16x9.webp"
+                alt="Grandma Bobamama's sunlit Taipei pearl milk tea counter"
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] select-none"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#182D24]/20 via-transparent to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+              <img
+                src="/assets/sprites/spr_bobamama_warm.webp"
+                alt="Grandma Bobamama smiling behind her pearl milk tea counter"
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[88%] w-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(24,45,36,0.24)] select-none pointer-events-none"
               />
             </div>
           </div>
@@ -256,6 +267,8 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
               num: 'Ch. 01',
               title: 'Grandma’s Counter',
               sub: 'Ordering boba & Tone 2',
+              sceneSrc: '/assets/scenes/ch1-boba-shop-opening-16x9.webp',
+              sceneAlt: 'Sunlit Taipei pearl milk tea shop counter',
               done: ch1Done,
               total: ch1Total,
               open: true,
@@ -266,6 +279,8 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
               num: 'Ch. 02',
               title: 'Auntie Lin’s Douhua',
               sub: 'Dihua snack lane sandhi',
+              sceneSrc: '/assets/scenes/ch2-snack-lane-16x9.webp',
+              sceneAlt: 'Taipei morning snack lane with douhua cart under striped awning',
               done: ch2Done,
               total: ch2Total,
               open: auntieOpen,
@@ -276,6 +291,8 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
               num: 'Ch. 03',
               title: 'Uncle Chen’s Scooter',
               sub: 'Dadaocheng alley banter',
+              sceneSrc: '/assets/scenes/ch3-scooter-run-16x9.webp',
+              sceneAlt: 'Sunlit Taipei morning alley with parked mint-grey scooter',
               done: ch3Done,
               total: ch3Total,
               open: driverOpen,
@@ -287,12 +304,23 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
               type="button"
               onClick={() => onNavigateView(ch.id)}
               className={cn(
-                'rounded-xl p-5 text-left flex flex-col gap-2.5 cursor-pointer',
+                'rounded-xl p-4 text-left flex flex-col gap-2.5 cursor-pointer overflow-hidden',
                 ch.open
                   ? 'option-3d'
                   : 'border border-[#182D24]/14 bg-[#EAF2EE]/75 text-[#4E665B] hover:border-[#182D24]/40 transition-colors'
               )}
             >
+              <div className="relative aspect-[16/9] w-full rounded-lg overflow-hidden border border-[#182D24]/15 bg-[#EAF2EE]">
+                <img
+                  src={ch.sceneSrc}
+                  alt={ch.sceneAlt}
+                  loading="lazy"
+                  className={cn(
+                    'w-full h-full object-cover select-none',
+                    !ch.open && 'grayscale-[45%] opacity-75'
+                  )}
+                />
+              </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tabular-nums text-[#2D7352]">
                   <span
@@ -320,10 +348,24 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
       {/* Taipei Celadon-Tile Counter Stage (Cast) + Quick Practice Links */}
       <section className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-8 pt-6 border-t border-[#182D24]/12 items-start">
         <div className="tile-stage rounded-2xl border-[1.5px] border-[#182D24] shadow-[4px_5px_0_rgba(24,45,36,0.1)] overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] gap-5 px-6 sm:px-8">
+          <div className="relative grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)] gap-5 px-6 sm:px-8">
+            <img
+              key={activeMember.sceneSrc}
+              src={activeMember.sceneSrc}
+              alt=""
+              aria-hidden="true"
+              className={cn(
+                'absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none',
+                !activeUnlocked && 'grayscale-[55%] opacity-45'
+              )}
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-r from-[#F6F8F7]/20 via-[#F6F8F7]/45 to-[#F6F8F7]/75 pointer-events-none"
+              aria-hidden="true"
+            />
             <div
               className={cn(
-                'relative h-[220px] sm:h-[260px] flex justify-center pt-4',
+                'relative z-10 h-[220px] sm:h-[260px] flex justify-center pt-4',
                 activeUnlocked ? 'items-end' : 'items-center pb-4'
               )}
             >
@@ -332,7 +374,7 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
                   key={activeMember.spriteSrc}
                   src={activeMember.spriteSrc}
                   alt={`${activeMember.name} at the counter`}
-                  className="h-full w-auto object-contain object-bottom select-none"
+                  className="h-full w-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(24,45,36,0.24)] select-none"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center gap-3">
@@ -351,7 +393,7 @@ export function ShopHubView({ state, onNavigateView, onAddPearl, onReset }: Shop
               )}
             </div>
 
-            <div className="flex items-center py-5 sm:py-7">
+            <div className="relative z-10 flex items-center py-5 sm:py-7">
               <div
                 key={`${activeMember.id}-${bubbleLine}`}
                 className="w-full animate-paper-settle bg-[#FFFFFF] rounded-xl border-[1.5px] border-[#182D24] p-5 shadow-[3px_4px_0_rgba(45,115,82,0.18)] flex flex-col gap-3"
