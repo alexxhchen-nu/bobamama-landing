@@ -1325,3 +1325,16 @@ Constraints: Clean isolated character cutout on pure transparent background, zer
 - outputSpec: `1536x864 RGB WebP (quality=92, method=6)`
 - verdict: `accepted`
 - notes: `Ya-Ting (雅婷) Da'an corner florist storefront empty 16x9 background: galvanized buckets of jasmine, eucalyptus, chamomile, freesia, peach roses, kraft paper and shears on wooden stool, banyan tree, bougainvillea wall, pastel bicycle, zero people, zero text.`
+
+### Run `2026-12-03-16..18` (Wave 2 A-Ming Transparent Emotion Sheet — Delta Lock)
+- assetIds:
+  - `spr_aming_shy` -> `assets/sprites/spr_aming_shy.{webp,png}` (`768x768 RGBA`, `pureAlpha=47.8%`, `task_01M8ZKP6D5KCRHDR1F32246QAE`, `costUsd=0.042402`, `40.6s`)
+  - `spr_aming_curious` -> `assets/sprites/spr_aming_curious.{webp,png}` (`768x768 RGBA`, `pureAlpha=34.8%`, `task_01M8ZKP7X8PE3RVTTHS2BSSH8J`, `costUsd=0.042458`, `59.0s`)
+  - `spr_aming_celebrate` -> `assets/sprites/spr_aming_celebrate.{webp,png}` (`768x768 RGBA`, `pureAlpha=46.8%`, `task_01M8ZKP9Q7ZRWFMHWC4V38XDBD`, `costUsd=0.042386`, `78.6s`)
+- provider: `APIMart`
+- model: `gpt-image-2.6-sunburst`
+- referenceImages: `assets/sprites/spr_aming_cheerful.png` (Delta Lock face/hair/gingham-shirt identity lock)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png, moderation=low`
+- totalCostUsd: `0.127246`
+- verdict: `accepted`
+- notes: `Completes all 4 Wave 2 A-Ming transparent RGBA emotion sprites (cheerful, shy, curious, celebrate). Zero text on notebook, clean alpha channel, 100% consistent 1990s Ghibli linework and gingham shirt.`

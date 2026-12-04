@@ -1180,7 +1180,7 @@
       "featureId": "A-07",
       "track": "mvp",
       "tier": 3,
-      "status": "external_required",
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1213,7 +1213,7 @@
       "featureId": "A-07",
       "track": "mvp",
       "tier": 3,
-      "status": "external_required",
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
@@ -1246,7 +1246,7 @@
       "featureId": "A-07",
       "track": "mvp",
       "tier": 3,
-      "status": "external_required",
+      "status": "interim_prototype",
       "category": "sprite",
       "files": [
         {
