@@ -3230,6 +3230,138 @@
         "doc_character_sprites_spec"
       ],
       "notes": "[Wave 2] True RGBA 768x768 transparent sprite cutout for Sister Hsiu-Chin (水果店大姐) generated via APIMart (gpt-image-2.6-sunburst, background=transparent, task_01M8X2HYWW43T60SJK8VFKBWPT, runId 2026-12-02-20 in docs/assets/GENERATION-LOG.md)."
+    },
+    {
+      "id": "spr_auntie_encourage",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 3,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_auntie_encourage.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_auntie_encourage.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Auntie Lin encourage (open palm, take your time) transparent RGBA sprite, Delta Lock from spr_auntie_open (768x768, anchor [0.5, 0.85])."
+    },
+    {
+      "id": "spr_auntie_proud",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 3,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_auntie_proud.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_auntie_proud.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Auntie Lin proud (thumbs-up) transparent RGBA sprite, Delta Lock from spr_auntie_open (768x768, anchor [0.5, 0.85])."
+    },
+    {
+      "id": "spr_uncle_encourage",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 3,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_uncle_encourage.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_uncle_encourage.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Uncle Chen encourage (relaxed wave) transparent RGBA sprite, Delta Lock from spr_uncle_open (768x768, anchor [0.5, 0.85])."
+    },
+    {
+      "id": "spr_uncle_proud",
+      "featureId": "A-07",
+      "track": "mvp",
+      "tier": 3,
+      "status": "interim_prototype",
+      "category": "sprite",
+      "files": [
+        {
+          "path": "assets/sprites/spr_uncle_proud.webp",
+          "format": "webp",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "path": "assets/sprites/spr_uncle_proud.png",
+          "format": "png",
+          "width": 768,
+          "height": 768
+        }
+      ],
+      "safeZone": {
+        "anchor": [
+          0.5,
+          0.85
+        ]
+      },
+      "dependencies": [
+        "doc_art_bible",
+        "doc_character_sprites_spec"
+      ],
+      "notes": "[Wave 2] Uncle Chen proud (thumbs-up) transparent RGBA sprite, Delta Lock from spr_uncle_open (768x768, anchor [0.5, 0.85])."
     }
   ]
 }

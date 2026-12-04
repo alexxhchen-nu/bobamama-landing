@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { Lock } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { CompanionPostcard, FocusedActionFooter, SessionCompleteCard } from '@/components/app/FocusedFlowChrome';
+import {
+  CompanionPostcard,
+  FocusedActionFooter,
+  SessionCompleteCard,
+  resolveNeighborSprite,
+} from '@/components/app/FocusedFlowChrome';
 import { resolveBobamamaEmotionCard } from '@/lib/bobamama-emotions';
 import { VoicePracticeBar } from '@/components/app/VoicePracticeBar';
 import { resolveCastAvatarSrc, resolveSpeakerAvatarSrc } from '@/lib/cast-avatars.mjs';
@@ -344,9 +349,10 @@ export function ChapterStoryView({
                         companionEmotion,
                         !feedback ? 'idle' : feedback.ok ? 'ok' : 'warn'
                       )
-                    : companionCharacter === 'auntie'
-                      ? '/assets/sprites/spr_auntie_open.webp'
-                      : '/assets/sprites/spr_uncle_open.webp'
+                    : resolveNeighborSprite(
+                        companionCharacter,
+                        !feedback ? 'idle' : feedback.ok ? 'ok' : 'warn'
+                      )
                 }
                 alt=""
                 aria-hidden="true"

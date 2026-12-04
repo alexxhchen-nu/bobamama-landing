@@ -206,6 +206,16 @@ const COMPANION_CARDS = {
   },
 } as const;
 
+export function resolveNeighborSprite(
+  character: 'auntie' | 'driver',
+  reactState: 'idle' | 'ok' | 'warn' = 'idle'
+): string {
+  const prefix = character === 'auntie' ? 'spr_auntie' : 'spr_uncle';
+  if (reactState === 'ok') return `/assets/sprites/${prefix}_proud.webp`;
+  if (reactState === 'warn') return `/assets/sprites/${prefix}_encourage.webp`;
+  return `/assets/sprites/${prefix}_open.webp`;
+}
+
 export function CompanionPostcard({
   character,
   statusLabel,
@@ -216,7 +226,9 @@ export function CompanionPostcard({
 }: CompanionPostcardProps) {
   const info = COMPANION_CARDS[character];
   const cardSrc =
-    character === 'grandma' ? resolveBobamamaEmotionCard(emotion, reactState) : info.src;
+    character === 'grandma'
+      ? resolveBobamamaEmotionCard(emotion, reactState)
+      : resolveNeighborSprite(character, reactState);
   const backdropSrc = sceneBg || info.sceneBg;
   return (
     <aside

@@ -1338,3 +1338,12 @@ Constraints: Clean isolated character cutout on pure transparent background, zer
 - totalCostUsd: `0.127246`
 - verdict: `accepted`
 - notes: `Completes all 4 Wave 2 A-Ming transparent RGBA emotion sprites (cheerful, shy, curious, celebrate). Zero text on notebook, clean alpha channel, 100% consistent 1990s Ghibli linework and gingham shirt.`
+
+### Run `2026-12-03-19..22` (Wave 2 Neighbor Reaction Sprites, Delta Lock)
+- assetIds: `spr_auntie_encourage` (task_01M8ZMGZ9DVKY1QD1JVX5PZBXV, 0.042306, 39.4s, pureAlpha 46.6%), `spr_auntie_proud` (task_01M8ZMH02M9F6WKE213Q6FEA82, 0.04231, 51.7s, 46.1%), `spr_uncle_encourage` (task_01M8ZMH1SJQEMM5GF9D6Z0M13T, 0.042314, 62.7s, 44.8%), `spr_uncle_proud` (task_01M8ZMH3EZF5M7F0CEP81278R6, 0.042294, 75.7s, 41.5%)
+- provider: `APIMart`, model: `gpt-image-2.6-sunburst`
+- referenceImages: `assets/sprites/spr_auntie_open.png`, `assets/sprites/spr_uncle_open.png` (identity lock)
+- params: `size=1:1, resolution=1k, quality=medium, complexity=high, background=transparent, output_format=png`
+- totalCostUsd: `0.169224`
+- verdict: `accepted`
+- notes: `Wired into CompanionPostcard and ChapterStoryView: correct answer shows proud, wrong answer shows encourage, idle keeps open pose. Zero text, clean alpha.`
